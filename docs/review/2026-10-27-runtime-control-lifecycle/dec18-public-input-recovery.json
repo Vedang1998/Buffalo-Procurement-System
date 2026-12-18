@@ -1,0 +1,304 @@
+{
+  "observed_utc_date": "2026-12-18",
+  "purpose": "Recover original publisher evidence using exact historical snapshots. No metadata substitution or installation.",
+  "supersedes": "Current local availability only. Preserve all historical failed requests, verdicts and manifests.",
+  "inputs": [
+    {
+      "name": "nov3-status-evidence.json",
+      "bytes": 6324,
+      "sha256": "e99d124ae4aad300562051489a47ac37597cb4cb2c15b63cbe458b1bf0c8037c"
+    },
+    {
+      "name": "nov3-retention-package.json",
+      "bytes": 20682,
+      "sha256": "d8ce40daf1d41cc472aa78fb5dfaa6428887a1bd9d9249658badcebce57dfbe1"
+    },
+    {
+      "name": "nov3-artifact-recovery.json",
+      "bytes": 47711,
+      "sha256": "7153240ff8f257112255e393a63e7cbee56a9e95653b5ae153c8cc44ce374753"
+    },
+    {
+      "name": "nov3-storage-access-and-authority.json",
+      "bytes": 2732,
+      "sha256": "df6f152aab285387b506b6b62591db0defacfb62aa41f9b57931e16846da86d8"
+    },
+    {
+      "name": "dec18-retention-inventory.json",
+      "bytes": 4488,
+      "sha256": "a9bcf0f4adc1759a7254c72c8823ea3051a077ddd3bc1bdf4691198916dad08a"
+    },
+    {
+      "name": "nov3-replacement-metadata-candidate.json",
+      "bytes": 30232,
+      "sha256": "00616dfb9a91157da8f05a4c98740bc2b0cb96908b5fac50864482a7ec9e485e"
+    },
+    {
+      "name": "nov3-installation-decision-status.json",
+      "bytes": 22584,
+      "sha256": "dc82ac9d0b44a23a2dd09c80cb397e9c428c0820bfdc8539b75297201ff05e73"
+    }
+  ],
+  "unchanged_pins": [
+    {
+      "name": "hosted_native_proposed_inventory.json",
+      "bytes": 969351,
+      "sha256": "f392bb3d056b6b8bb33d71a555a282fd731283a05fde1d69057f20daae3fcdbc"
+    },
+    {
+      "name": "hosted_native_installation_manifest.json",
+      "bytes": 2092,
+      "sha256": "3923d1404aa5b780e4a026b33cca6570a1be0a7bcedded51c20da4dc8de4c070"
+    }
+  ],
+  "accepted_index": {
+    "path": "noble-updates-8e3c832a-Packages.xz",
+    "git_blob": "8f6ce3695236a1d42cf8dc88e284079ef57ed107",
+    "publisher_reads": [
+      {
+        "url": "https://snapshot.ubuntu.com/ubuntu/20261029T140000Z/dists/noble-updates/main/binary-amd64/Packages.xz",
+        "http_status": 200,
+        "bytes": 1406168,
+        "sha256": "8e3c832aed4bc99e14b0e501f578cd95db6bae0e6a435d46f292048696852c25",
+        "matches": true
+      },
+      {
+        "url": "https://snapshot.ubuntu.com/ubuntu/20261029T140000Z/dists/noble-updates/InRelease",
+        "http_status": 200,
+        "bytes": 126125,
+        "sha256": "1af76bea40c6b8ddbc51a51046c5a3e7912c9611536e97afc673a4b1c39d1886",
+        "matches": true
+      }
+    ],
+    "uncompressed_bytes": 7607567,
+    "uncompressed_sha256": "8c5e3ce08e29065193b930451b54c7c0f79a049632755010171d3179efbd863e",
+    "release_comparison": "Exact byte equality to the tracked oct29-native-noble-updates-InRelease",
+    "retention": "Public metadata only, like noble-2a6a199e-Packages.xz. Recover from Git as a separate original input outside the frozen November 3 package.",
+    "adoption": "The October 29 pin now resolves. Keep the original inputs. The alternate November 3 pair remains unadopted."
+  },
+  "local_verification": {
+    "source": "467c7f67a5c5a97e4e7b3bd6538d2f2625fe58e5",
+    "tree": "3e495186074a46ad258bce2d4a0bc285a2cb4c06",
+    "tool": "gpg",
+    "tool_version": "gpg (GnuPG) 2.4.7",
+    "tool_sha256": "7c9d2f9416aabcd10199e2984439f49612644a948279ac56bdf70d69c8958ddf",
+    "signer": "F6ECB3762474EDA9D21B7022871920D1991BC93C",
+    "pinned_keyring_sha256": "80a36b0a6de2f69f49d2df75ef473ccde121e9e190b9ea01d20a4f63778d5c31",
+    "cases": [
+      {
+        "label": "noble",
+        "signed_sha256": "cdb2f31d809f589719a53c6ad15f255b27569c4059542ada282aaa21b8e164b0",
+        "signed_bytes": 255850,
+        "payload_sha256": "26758a13cecfaff9ff274d31ea9a4633674a999bd130c09f6ecd66a4b8071184",
+        "payload_bytes": 254968,
+        "gpg_exit": 0,
+        "authenticated_index": "PASS",
+        "index_sha256": "2a6a199e1031a5c279cb346646d594993f35b1c03dd4a82aaa0323980dd92451",
+        "compressed_bytes": 1401160,
+        "uncompressed_bytes": 7165069,
+        "parsed_records": 6099,
+        "matched_complete_package_records": 18,
+        "matched_sha256_list_digest": "f42ae3b7eb6b0aba6343222ce6cc3f88765c2793b3f16c4ec5ae1c1a70a90c37"
+      },
+      {
+        "label": "noble-updates",
+        "signed_sha256": "1af76bea40c6b8ddbc51a51046c5a3e7912c9611536e97afc673a4b1c39d1886",
+        "signed_bytes": 126125,
+        "payload_sha256": "17ed1348ac084120c823fa5d81e848a96c67f4e6bf242cbaf6f05e1e3a3315c2",
+        "payload_bytes": 125243,
+        "gpg_exit": 0,
+        "authenticated_index": "PASS",
+        "index_sha256": "8e3c832aed4bc99e14b0e501f578cd95db6bae0e6a435d46f292048696852c25",
+        "compressed_bytes": 1406168,
+        "uncompressed_bytes": 7607567,
+        "parsed_records": 7038,
+        "matched_complete_package_records": 47,
+        "matched_sha256_list_digest": "61faa280e4c77cc43ab16dd47fa65a7b2f244fe11570ebc6184040bb450592ba"
+      },
+      {
+        "label": "unadopted-november-3",
+        "signed_sha256": "5f4cbfd1daf09c5c6af3eeb67fe923b15010f28d9189b64995e2c0f68eec7b77",
+        "signed_bytes": 126125,
+        "payload_sha256": "a79193f3fbeb3d71cd949a59de3e99b384e8e2b03d73538ed79a696b5aab2940",
+        "payload_bytes": 125243,
+        "gpg_exit": 0,
+        "authenticated_index": "PASS",
+        "index_sha256": "4292c6f61b84c8685c73f6db585fce9974f293a0e62fb070a4c7a2572e333996",
+        "compressed_bytes": 1407612,
+        "uncompressed_bytes": 7615549,
+        "parsed_records": 7047,
+        "matched_complete_package_records": 47,
+        "matched_sha256_list_digest": "61faa280e4c77cc43ab16dd47fa65a7b2f244fe11570ebc6184040bb450592ba"
+      }
+    ],
+    "artifact_count": 66,
+    "artifact_bytes": 175344809,
+    "python_publisher_digest": "MATCH_NOT_A_SIGNED_BUILD_ATTESTATION",
+    "temporary_gpg_homes_and_index_copies_removed": true,
+    "descriptor_sets_equal": true,
+    "gpgv": "NOT_RUN_ABSENT",
+    "installation": "NOT_AUTHORIZED_NOT_RUN",
+    "revocation_freshness": "NOT_ESTABLISHED"
+  },
+  "procedure": [
+    "Post-recovery, no network. Require the original two pinned raw releases and trust root. Use the held, sealed key and release descriptors and local gpg arguments from nov3-status-verify-retained-releases.py with an empty disposable home. No key retrieval.",
+    "Require the emitted plaintext hash, signer and status checks with hosted_synthetic_native_route._verified_release_payload and _release_index_binding. Feed the exact <sha256>.Packages.xz copies to verify_index_records. Matched-list digests cover sorted artifact SHA-256 strings, each followed by LF.",
+    "Check the November alternate separately using an in-memory copy. Require the Python publisher list digest, unique filename and selected digest. Open and hash all 66 artifact files via _artifact_fd. Leave every input and authorization gate unchanged.",
+    "The 82-object scratch inventory must exactly equal the original manifest keys plus its own hash. Require regular, single-link, no-follow reads, full sizes, SHA-256 and stable identity."
+  ],
+  "frozen_package": {
+    "expected_objects_including_manifest": 82,
+    "expected_bytes_including_manifest": 179277768,
+    "local_verified_objects": 82,
+    "local_verified_bytes": 179277768,
+    "ceiling_bytes": 209715200,
+    "headroom_bytes": 30437432,
+    "git_inputs_including_manifest": [
+      "noble-2a6a199e-Packages.xz",
+      "nov3-retention-package.json",
+      "native-python-publisher-hashes.txt",
+      "oct29-native-noble-InRelease",
+      "oct29-native-noble-updates-InRelease",
+      "nov3-artifact-recovery.json",
+      "nov3-candidate-route-record-verification.json",
+      "nov3-candidate-signature-verification.json",
+      "nov3-original-release-signature-verification.json",
+      "nov3-replacement-metadata-candidate.json"
+    ],
+    "pin_keyring_source": "https://archive.ubuntu.com/ubuntu/project/ubuntu-archive-keyring.gpg",
+    "alternate_snapshot": {
+      "release": "https://snapshot.ubuntu.com/ubuntu/20261103T130000Z/dists/noble-updates/InRelease",
+      "index": "https://snapshot.ubuntu.com/ubuntu/20261103T130000Z/dists/noble-updates/main/binary-amd64/Packages.xz",
+      "old_by_hash_url_status": 404
+    },
+    "verified_release_payloads": 3,
+    "runtime_artifacts": 66,
+    "retrieval": "Use exact records in nov3-artifact-recovery.json. The fallback list binds November 3 snapshot URLs to all 19 failed primary artifact requests. Require the pinned size and digest for every file.",
+    "artifact_fallbacks": [
+      {
+        "sha256": "066398a06ef1a218d4109461d4c636eafe83322ad19b179de9ef7af42b3fec58",
+        "primary_http_status": 404,
+        "verified_recovery_url": "https://snapshot.ubuntu.com/ubuntu/20261103T130000Z/pool/main/g/glibc/libc-bin_2.39-0ubuntu8.9_amd64.deb"
+      },
+      {
+        "sha256": "0d4a0187bcdbbe3e6a10bfa574100087d12052d0d0ef28614fd6210021c587b2",
+        "primary_http_status": 404,
+        "verified_recovery_url": "https://snapshot.ubuntu.com/ubuntu/20261103T130000Z/pool/main/k/krb5/libgssapi-krb5-2_1.20.1-6ubuntu2.10_amd64.deb"
+      },
+      {
+        "sha256": "219f43b1cd836a4da550938db5fda93160d269d39a4edcf1f1ce698a470db797",
+        "primary_http_status": 404,
+        "verified_recovery_url": "https://snapshot.ubuntu.com/ubuntu/20261103T130000Z/pool/main/o/openssl/libssl3t64_3.0.13-0ubuntu3.16_amd64.deb"
+      },
+      {
+        "sha256": "273f7cc95a68d927d7f71c3e78b7717a16a8d86e646a206bae7bf797150ae9db",
+        "primary_http_status": 404,
+        "verified_recovery_url": "https://snapshot.ubuntu.com/ubuntu/20261103T130000Z/pool/main/k/krb5/libk5crypto3_1.20.1-6ubuntu2.10_amd64.deb"
+      },
+      {
+        "sha256": "2f6794a7f31753fc947d9ac02ff03ea46510f34864f9d132a93d7b105e3c4447",
+        "primary_http_status": 404,
+        "verified_recovery_url": "https://snapshot.ubuntu.com/ubuntu/20261103T130000Z/pool/main/t/tzdata/tzdata_2026e-0ubuntu0.24.04.1_all.deb"
+      },
+      {
+        "sha256": "3f96dd36bcd7841172c1ead4965da20a193bb9ccf9a93a3f5a3ac7f56369dbb1",
+        "primary_http_status": 404,
+        "verified_recovery_url": "https://snapshot.ubuntu.com/ubuntu/20261103T130000Z/pool/main/p/postgresql-16/libpq5_16.15-0ubuntu0.24.04.1_amd64.deb"
+      },
+      {
+        "sha256": "4796f72e1a7270ad8c17b1ecb025cd453f692b42c10aaf89f6b476da61761eac",
+        "primary_http_status": 503,
+        "verified_recovery_url": "https://snapshot.ubuntu.com/ubuntu/20261103T130000Z/pool/main/p/postgresql-16/postgresql-client-16_16.15-0ubuntu0.24.04.1_amd64.deb"
+      },
+      {
+        "sha256": "494b8e672f722130c6bca6a7bc4cc31a43ca891a31d60d868bfdd699a3c20b13",
+        "primary_http_status": 404,
+        "verified_recovery_url": "https://snapshot.ubuntu.com/ubuntu/20261103T130000Z/pool/main/e/expat/libexpat1_2.6.1-2ubuntu0.6_amd64.deb"
+      },
+      {
+        "sha256": "60b48c5a3233f1d8caba30d6573edc8e131911ab6d63adcd664f7cbe62708362",
+        "primary_http_status": 404,
+        "verified_recovery_url": "https://snapshot.ubuntu.com/ubuntu/20261103T130000Z/pool/main/k/krb5/libkrb5-3_1.20.1-6ubuntu2.10_amd64.deb"
+      },
+      {
+        "sha256": "7e2992d3a79fc05514dc5966558ee9c66a7214a47edf2a36017b9e2777528665",
+        "primary_http_status": 404,
+        "verified_recovery_url": "https://snapshot.ubuntu.com/ubuntu/20261103T130000Z/pool/main/u/util-linux/libuuid1_2.39.3-9ubuntu6.6_amd64.deb"
+      },
+      {
+        "sha256": "9224ede3246a82a845ea97652ecfae57f88e8d8f520d8a186f9157167574fb34",
+        "primary_http_status": 404,
+        "verified_recovery_url": "https://snapshot.ubuntu.com/ubuntu/20261103T130000Z/pool/main/k/krb5/libkrb5support0_1.20.1-6ubuntu2.10_amd64.deb"
+      },
+      {
+        "sha256": "a51f8de7829211db961a31f02158058ad1a95f92ac6d0a5dff6350e2821c54c0",
+        "primary_http_status": 404,
+        "verified_recovery_url": "https://snapshot.ubuntu.com/ubuntu/20261103T130000Z/pool/main/g/gcc-14/libstdc++6_14.2.0-4ubuntu2~24.04.1_amd64.deb"
+      },
+      {
+        "sha256": "aa7fadbe33b78bcf99885318040601c550c208929565b179891d9a3cc2aa68cd",
+        "primary_http_status": 404,
+        "verified_recovery_url": "https://snapshot.ubuntu.com/ubuntu/20261103T130000Z/pool/main/g/gcc-14/libgcc-s1_14.2.0-4ubuntu2~24.04.1_amd64.deb"
+      },
+      {
+        "sha256": "b1190bb72359f5fcc47406aa46065eaf4f1ca208085c51224a52b04bedc0b4bb",
+        "primary_http_status": 404,
+        "verified_recovery_url": "https://snapshot.ubuntu.com/ubuntu/20261103T130000Z/pool/main/s/sqlite3/libsqlite3-0_3.45.1-1ubuntu2.8_amd64.deb"
+      },
+      {
+        "sha256": "c9a70989678660eed9a1e904c74fa043da8bec8e2036856fc16e31ced79b04f8",
+        "primary_http_status": 404,
+        "verified_recovery_url": "https://snapshot.ubuntu.com/ubuntu/20261103T130000Z/pool/main/i/icu/libicu74_74.2-1ubuntu3.1_amd64.deb"
+      },
+      {
+        "sha256": "d60ae76fb862cd4cca7bfdcdcdcc271c5e1d75f6b7915305ce2d962735a4b666",
+        "primary_http_status": 404,
+        "verified_recovery_url": "https://snapshot.ubuntu.com/ubuntu/20261103T130000Z/pool/main/p/postgresql-16/postgresql-16_16.15-0ubuntu0.24.04.1_amd64.deb"
+      },
+      {
+        "sha256": "dfcf25061e07aad7efd3f4f880ba5ad4d4d09ebe7fc8cc77ab6b8a161d6d4727",
+        "primary_http_status": 404,
+        "verified_recovery_url": "https://snapshot.ubuntu.com/ubuntu/20261103T130000Z/pool/main/libz/libzstd/libzstd1_1.5.5+dfsg2-2build1.1_amd64.deb"
+      },
+      {
+        "sha256": "eda097f98dcb3a08b9ce157d6191d140e4885c1cba47b683c94b8ca45e88f458",
+        "primary_http_status": 404,
+        "verified_recovery_url": "https://snapshot.ubuntu.com/ubuntu/20261103T130000Z/pool/main/c/cyrus-sasl2/libsasl2-2_2.1.28+dfsg1-5ubuntu3.1_amd64.deb"
+      },
+      {
+        "sha256": "ff5557d99b51f761c4b7c92368b9cc45565eda17df9bf9eb4b134d09825008be",
+        "primary_http_status": 404,
+        "verified_recovery_url": "https://snapshot.ubuntu.com/ubuntu/20261103T130000Z/pool/main/g/glibc/libc6_2.39-0ubuntu8.9_amd64.deb"
+      }
+    ],
+    "storage": "Disposable local cache. Remote retention remains incomplete. No package updates, no revised payloads and no new privileges."
+  },
+  "transfer": {
+    "approved_target": "As fixed in nov3-storage-access-and-authority.json",
+    "authorized_folders_rechecked": [
+      {
+        "folder": "native-runtime-evidence/",
+        "direct_keys": 0,
+        "folders": 0,
+        "has_more": false
+      },
+      {
+        "folder": "native-runtime-evidence/sha256/",
+        "direct_keys": 0,
+        "folders": 0,
+        "has_more": false
+      }
+    ],
+    "credential_release": false,
+    "create_if_absent_tool_available": false,
+    "remote_files_uploaded": 0,
+    "remote_bytes_written": 0,
+    "independent_download": "NOT_RUN",
+    "reason": "Listing support only for this task. No authenticated trusted conditional writer available."
+  },
+  "boundaries": [
+    "No current revocation or target gpgv proof",
+    "No lease, installation, dispatch, runtime activation, merge or production data",
+    "No independent reviewer verdict"
+  ]
+}

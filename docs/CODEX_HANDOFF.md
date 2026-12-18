@@ -10,6 +10,92 @@ This is an operational checkpoint, not a replacement for the canonical specifica
 
 ## Verified current state
 
+### 2026-12-18 · Monday order desk and recovery of the original signed index
+
+Continue on `codex/order-desk-review-20261218`. Codex is the sole writer.
+The material source was published and fetched back at
+`becee204ea0b6a6950ea9f20d841c515339d33ee`, tree
+`f2fb5b92221f080724eb738f8e425692e69ec209`. Its parent
+`467c7f67a5c5a97e4e7b3bd6538d2f2625fe58e5`, tree
+`3e495186074a46ad258bce2d4a0bc285a2cb4c06`, descends from
+`c24fba8c9e9938964391b18eae123e765b9ec9fc`. This incorporates the earlier
+retention checkpoint. October governance adoption verified at `d2c22ad6`.
+See the [existing plan](superpowers/plans/2026-10-10-hosted-synthetic-acceptance-plan.md),
+[validation evidence](review/2026-10-27-runtime-control-lifecycle/dec18-order-desk-evidence.json)
+and [one independent review request](review/2026-10-27-runtime-control-lifecycle/dec18-order-desk-review.md).
+This documentation and public metadata descendant has no inherited test verdict.
+
+**Local application.** The authenticated order desk shows the item, supplier,
+pack, frozen forecast and net need. It requires an explicit decision. An ACCEPT
+that conflicts with entered cases or loose units now refuses before preview or
+commit. The DRAFT preview reconciles each vendor against reviewed identities,
+quantities, prices and fees. The calendar check in the local single-vendor audit
+now uses the test database date. No change to offer eligibility or cutover.
+
+**Verified on the material source.** Python 3.13.5, PostgreSQL 16.14, disposable
+loopback fixtures, Chromium 143. Local focused 265/265 and startup 10/10.
+The V2 browser run verified 3 batches, 7 mapping decisions, 5 selections, 2
+excluded blockers, 4 item decisions, 2 DRAFTs and 3 lines. Southern $180 plus
+Western $102 and $7 fee equals $289. Source restart, distinct-cluster restore,
+recovery restart, 2 CSVs and a 14-member review packet reconciled. The separate
+single-vendor run confirmed a $60 material edit and restart. A separate phone
+and desktop check at 320, 390 and 1280 px produced $155.01 across two DRAFTs.
+These populations overlap. They do not establish hosted or commercial readiness.
+
+**Limits.** The parent application tree's authoritative run was non-green.
+2,813 discovered, 2,782 executed, 2,728 passed. The 54 nonpassing methods
+produced 19 failure and 38 error events. Three class setup errors raised total
+errors to 41 and left 31 methods unexecuted. The final delta has focused,
+startup and browser results only. Test directory modes, unavailable system
+Chromium, trusted Git and utility ownership, /run ownership, source binding
+and AF_UNIX are detailed in the manifest. With normal creation permissions,
+11 of 21 affected methods passed. A separate TCP-only fixture rerun reached
+20 of 31 database methods and passed 18. Backup and transfer setup refused
+the Git executable ownership. The dependent price assertion saw 9.5000
+instead of 30. Eleven transfer tests were still unexecuted. A real Chromium
+rerun passed two browser methods and timed out on nested targets.
+Keep the full gate open on a supported host. No test floor or safety check changed to force a pass.
+The two New York stock tests that require literal UTC evidence failed during
+development and passed on UTC. A separate New York two-location probe kept
+the original 2 units after recapture of 17 and exported the correct UTC instant.
+Keep the database zone consistent across a run. Switching it mid-run still
+refuses replay. No old hash was rewritten. The demo launcher used disposable
+loopback TCP and UTC because Unix sockets were unavailable. Test clusters,
+synthetic secrets and temporary downloads were removed. No new CI or workflow
+dispatch. No independent Claude or specialist verdict on the order desk.
+
+**Original metadata recovered.** The
+[public input receipt](review/2026-10-27-runtime-control-lifecycle/dec18-public-input-recovery.json)
+supersedes the local missing-byte conclusions below. The
+[October 29 updates index](review/2026-10-27-runtime-control-lifecycle/noble-updates-8e3c832a-Packages.xz)
+matches the existing `8e3c832a…` pin and signed release. Local gpg 2.4.7
+verified the two original releases and the separate November candidate. The
+original indexes matched 18/18 base and 47/47 updates package records including
+full stanza hashes. All 66 artifacts matched, including the Python publisher
+digest. Retain the original pins. The proposed November metadata substitution
+is unnecessary and remains unadopted. Target gpgv and current revocation
+freshness remain unproven. No installation or runtime authority follows.
+
+**Next actions.** All 82 objects in the unchanged November package were verified
+in disposable local storage, 179,277,768 bytes. The recovered original index is
+separate public Git evidence. No vendor executables were added to Git. The
+authorized Railway folders were empty on readback. No conditional writer was
+available. Zero bytes were sent and fresh download was not run. Use the existing
+[storage authorization](review/2026-10-27-runtime-control-lifecycle/nov3-storage-access-and-authority.json)
+in a trusted transfer context. Verify exact IDs and prefix, create only missing
+keys with `If-None-Match: *`, refuse conflicts and freshly download and verify
+all 82 objects. Use the exact original index from Git alongside those inputs.
+No repeat storage approval, credential disclosure or second login.
+
+Obtain the independent November signature-status and order-desk verdicts in the
+linked brief. No callable Claude Code channel was available. Keep the existing
+external findings scoped to their targets. Only after the retention and signature
+prerequisites pass bring the outstanding trust, freshness and native installation
+decision to the owner using the original pins. Target timing, cleanup, M1,
+hosted worker and browser proof remain open. Phase 6 is still paused on
+published-production Phase 4. No phase transition, merge, deployment, private
+business inputs, real supplier action or Shopify change.
+
 ### 2026-12-18 · Storage identity verified, retention still incomplete
 
 Isolated documentation checkpoint on `docs/retention-checkpoint-20261218` from

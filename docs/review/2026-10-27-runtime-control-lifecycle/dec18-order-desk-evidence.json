@@ -1,0 +1,906 @@
+{
+  "date": "2026-12-18",
+  "project": "Vedang1998/Buffalo-Procurement-System",
+  "branch": "codex/order-desk-review-20261218",
+  "role": "Codex sole writer. Local synthetic evidence. Independent Claude verdict pending.",
+  "baseline": {
+    "commit": "c24fba8c9e9938964391b18eae123e765b9ec9fc",
+    "tree": "e8db1ff03911b92a818b70e98de4fe3024032e6c"
+  },
+  "review_target": {
+    "commit": "becee204ea0b6a6950ea9f20d841c515339d33ee",
+    "tree": "f2fb5b92221f080724eb738f8e425692e69ec209"
+  },
+  "file_inventory": [
+    {
+      "path": "docs/superpowers/plans/2026-10-10-hosted-synthetic-acceptance-plan.md",
+      "blob": "f898f2c3cfb26a133702cae49c20a8be13bb154e",
+      "sha256": "06ff4fd04c55f776d02347f2ef2afde9153181c1e6b28fed4a7dedca45e2fd14"
+    },
+    {
+      "path": "procurement/src/procurement_os/api.py",
+      "blob": "3ad45c530f364f6c3b7bfe6673b17b574e6f42f5",
+      "sha256": "f0a3bc04ff5e145cd4d06caa949ec5f5e54048681de72e9bb8e561c6d4e5f50a"
+    },
+    {
+      "path": "procurement/src/procurement_os/order_desk.py",
+      "blob": "739192aff40dbf7c27748b1e123697fda1937eb0",
+      "sha256": "ab2ce6654c288d41cc03797753118470027f37488a93653061b3d251aa268b78"
+    },
+    {
+      "path": "procurement/src/procurement_os/procurement_review.py",
+      "blob": "70b3cd20801642ed704d499efe7dae6e5ebe0446",
+      "sha256": "8f44149dc6051bc1277a9ae5e6b6da36f5fd82e6e202c09563cceb130ae81279"
+    },
+    {
+      "path": "procurement/src/procurement_os/recommendations.py",
+      "blob": "9dc4c2f0edcd663098eb57b3a2464a23531b21dc",
+      "sha256": "46a6b7cb80b5c92018f0f460943776b2314f947af054561ae3eb20c0d6ef8f9e"
+    },
+    {
+      "path": "procurement/tests/test_hosted_synthetic_prepare_step.py",
+      "blob": "3c3de0995b1396149d8fa66672819fad1134c5f5",
+      "sha256": "bcf365d4427f24d3551662b962af5167cf9967ad69fbbb52dc10a0fc3f855576"
+    },
+    {
+      "path": "procurement/tests/test_hosted_synthetic_review_step.py",
+      "blob": "a74ff3b50b46eb77b13d03f434297548a1ee4349",
+      "sha256": "b056f94afca45ce4126031ecbb23eebba21ac3dd1071dde09cf736b0f9f9a4f1"
+    },
+    {
+      "path": "procurement/tests/test_monday_workflow.py",
+      "blob": "d480ca485dc02180c1bbf980d331f8400aba20e1",
+      "sha256": "d6c028812fc0057722fe70a976484b9789f23d15d237e589e81f1ecd9ac665a4"
+    },
+    {
+      "path": "procurement/tests/test_persistent_mapping_foundation_contract.py",
+      "blob": "78f96d3f69fb593f3ae173c1f88caed046406de6",
+      "sha256": "aa8a1e2c67d04dc154edbe15f139fab8c79c0ef632a57f3f337b846e5eec3f66"
+    },
+    {
+      "path": "procurement/tests/test_supplier_format_conformance.py",
+      "blob": "d58e60272fe21bd931d4141783166331346c3a9b",
+      "sha256": "4098e59a1b1f6fb732f19bfec2d1a702ef7ad5e890e4cd52b460a6efe908fa08"
+    },
+    {
+      "path": "procurement/tools/audit_local_purchasing_browser.mjs",
+      "blob": "e444025af3cab70236be93e9278d167d7254dd59",
+      "sha256": "92654ad605ed5fe218f204bbd02c38e5ec6a82b120d2f7917ec33c6de2eaede0"
+    },
+    {
+      "path": "procurement/tools/audit_local_purchasing_browser.py",
+      "blob": "1e30e8b6204e73d2214aaf6f5e3893f73d233791",
+      "sha256": "8b25b37c493f152d2d7a49289314534eae328ef9199883522b4f9763709c356e"
+    },
+    {
+      "path": "procurement/tools/run_tests.py",
+      "blob": "e2e4e3b61209504d9e2a1b2d2e3c8deb337e5dcf",
+      "sha256": "f03c7f33b663b9cb6c6f524801b0c9f46531de8b8ab3183e40c3c8291f9ca1d1"
+    }
+  ],
+  "runtime": {
+    "python": "3.13.5",
+    "uv": "0.12.3",
+    "postgresql": "16.14",
+    "node": "24.24.0",
+    "headless_chromium": "143.0.7499.0",
+    "database": "Disposable loopback PG16. UTC unless otherwise stated. No production URL. No system changes.",
+    "pg_source_sha256": "f6d077142737920858ce958ccdb75c6ee137a63b5b0853c70693d401ac7e3471",
+    "browser_transport": "System Chromium launcher target absent. Disposable Chromium via @sparticuz/chromium. The first multi-vendor launch failed before startup with the unavailable Unix socket. For the two demo audit programs a local pg_ctl argument adapter bound only the owned _demo test clusters to loopback TCP with timezone UTC and unix_socket_directories empty. No changes to repository startup, privileges or trust checks.",
+    "boundaries": "No staging worker, provider calls for purchasing, hosted acceptance, commercial prices, Shopify, deployment or vendor transmission."
+  },
+  "source_history": {
+    "parent": {
+      "commit": "467c7f67a5c5a97e4e7b3bd6538d2f2625fe58e5",
+      "tree": "3e495186074a46ad258bce2d4a0bc285a2cb4c06"
+    },
+    "source_bound_groups": {
+      "focused": {
+        "run": 240,
+        "passed": 240,
+        "abnormal": 0,
+        "local_log_sha256": "07a3452990a67f603c622a33ed2e8cff5fcee7e04e1074da5a57c9ddd34a6b48"
+      },
+      "startup": {
+        "run": 10,
+        "passed": 10,
+        "abnormal": 0,
+        "local_log_sha256": "67aa7963919dca08a76bd01fb733289c46d8c14503a4bbe7e4fe61a7b8301025"
+      }
+    },
+    "two_vendor": {
+      "source": {
+        "commit": "467c7f67a5c5a97e4e7b3bd6538d2f2625fe58e5",
+        "tree": "3e495186074a46ad258bce2d4a0bc285a2cb4c06"
+      },
+      "summary_sha256": "9d6de5c8022794e371fc6311b7c95dab2b0a27a4b0694647b49f2247444db362",
+      "browser": {
+        "multivendor": {
+          "assertions_passed": 86,
+          "console_errors": 0,
+          "runtime_exceptions": 0
+        },
+        "multivendor_recovery": {
+          "assertions_passed": 22,
+          "console_errors": 0,
+          "runtime_exceptions": 0
+        },
+        "multivendor_recovery_restart": {
+          "assertions_passed": 22,
+          "console_errors": 0,
+          "runtime_exceptions": 0
+        },
+        "multivendor_restart": {
+          "assertions_passed": 22,
+          "console_errors": 0,
+          "runtime_exceptions": 0
+        },
+        "price": {
+          "assertions_passed": 19,
+          "console_errors": 0,
+          "runtime_exceptions": 0
+        }
+      },
+      "profile": "development-forecast-v2",
+      "loopback_only": true,
+      "source_equals_recovery": true,
+      "different_physical_cluster": true,
+      "restored_state_sha256": "a38a9429bd05be35ad4922a129ff9976a82b032dadc60a0381aeb5c3ebac2102",
+      "input_fingerprint": "2b00e0219737402e1b65d96cd36b63607113b7b5e434ca986a53b66d3124aef1",
+      "stage": "PACKET_BUILT",
+      "counts": {
+        "mapping_batches": 3,
+        "candidates": 7,
+        "mapping_decisions": 7,
+        "selection_events": 5,
+        "selection_heads": 5,
+        "recommendations": 4,
+        "vendor_drafts": 2,
+        "draft_lines": 3,
+        "artifacts": 3
+      },
+      "forecasts": [
+        {
+          "baseline_replenishment_units": "34.0000",
+          "demand_regime": "REGULAR",
+          "evidence_sha256": "fb25641b60058084569941b336b2b80b04a012d879dde8372df55847073557ce",
+          "horizon_days": 17,
+          "method_version": "DEVELOPMENT_ROLLING_ORIGIN_V2",
+          "point_forecast_units": "34.0000",
+          "protection_units": "0.0000",
+          "recommended_cases": 6,
+          "recommended_loose_units": 0,
+          "recommended_units": 36,
+          "selected_model": "NAIVE",
+          "variant_id": "1001",
+          "xyz_class": "X"
+        },
+        {
+          "baseline_replenishment_units": "4.0000",
+          "demand_regime": "REGULAR",
+          "evidence_sha256": "ff67c3fc6399ebecc0624208e635421fdd913040690595a1a8def9dab89f2cc9",
+          "horizon_days": 3,
+          "method_version": "DEVELOPMENT_ROLLING_ORIGIN_V2",
+          "point_forecast_units": "4.0000",
+          "protection_units": "0.0000",
+          "recommended_cases": 1,
+          "recommended_loose_units": 0,
+          "recommended_units": 4,
+          "selected_model": "SEASONAL_NAIVE",
+          "variant_id": "4001",
+          "xyz_class": "X"
+        },
+        {
+          "baseline_replenishment_units": "4.0000",
+          "demand_regime": "REGULAR",
+          "evidence_sha256": "ff67c3fc6399ebecc0624208e635421fdd913040690595a1a8def9dab89f2cc9",
+          "horizon_days": 3,
+          "method_version": "DEVELOPMENT_ROLLING_ORIGIN_V2",
+          "point_forecast_units": "4.0000",
+          "protection_units": "0.0000",
+          "recommended_cases": 1,
+          "recommended_loose_units": 0,
+          "recommended_units": 4,
+          "selected_model": "SEASONAL_NAIVE",
+          "variant_id": "4002",
+          "xyz_class": "X"
+        },
+        {
+          "baseline_replenishment_units": "0.0000",
+          "demand_regime": "REGULAR",
+          "evidence_sha256": "092951520ffde26a7ec2556705c6071302b0062830c2195f3a60c66c41c6fb37",
+          "horizon_days": 3,
+          "method_version": "DEVELOPMENT_ROLLING_ORIGIN_V2",
+          "point_forecast_units": "6.0000",
+          "protection_units": "0.0000",
+          "recommended_cases": 0,
+          "recommended_loose_units": 0,
+          "recommended_units": 0,
+          "selected_model": "NAIVE",
+          "variant_id": "4005",
+          "xyz_class": "X"
+        }
+      ],
+      "exclusions": [
+        [
+          "4003",
+          "ROUTINE_SELECTED_OFFER_HEAD_REQUIRED",
+          "ACKNOWLEDGE_AND_EXCLUDE"
+        ],
+        [
+          "4004",
+          "LOOSE_UNIT_FEE_SEMANTICS_UNCONFIRMED",
+          "ACKNOWLEDGE_AND_EXCLUDE"
+        ]
+      ],
+      "review_decisions": [
+        [
+          "1001",
+          "ACCEPT"
+        ],
+        [
+          "4001",
+          "EDIT_QUANTITY"
+        ],
+        [
+          "4002",
+          "ACCEPT"
+        ],
+        [
+          "4005",
+          "REJECT"
+        ]
+      ],
+      "draft_line_fields": [
+        "variant_id",
+        "cases",
+        "loose_units",
+        "line_total"
+      ],
+      "draft_lines": [
+        [
+          "1001",
+          "6.0000",
+          "0.0000",
+          "180.00"
+        ],
+        [
+          "4001",
+          "2.0000",
+          "0.0000",
+          "84.00"
+        ],
+        [
+          "4002",
+          "1.0000",
+          "0.0000",
+          "18.00"
+        ]
+      ],
+      "vendor_fields": [
+        "synthetic_vendor",
+        "merchandise",
+        "fees",
+        "draft_total",
+        "line_count"
+      ],
+      "vendors": [
+        [
+          "Synthetic Southern",
+          "180.00",
+          "0.00",
+          "180.00",
+          1
+        ],
+        [
+          "Synthetic Western Acceptance",
+          "102.00",
+          "7.00",
+          "109.00",
+          2
+        ]
+      ],
+      "totals": {
+        "fees": "7.00",
+        "merchandise": "282.00",
+        "total": "289.00"
+      },
+      "packet_member_count": 14,
+      "artifacts": [
+        {
+          "type": "EMERGENCY_REVIEW_PACKET",
+          "bytes": 285631,
+          "sha256": "d2d0f3d6e1e941f2999f32ced1d95548911c68b8a06da9f1efd87ef2c57663b0",
+          "matching_downloads": 4
+        },
+        {
+          "type": "VENDOR_INTERNAL_CSV",
+          "bytes": 1176,
+          "sha256": "ad9c7faae59386868e206114e506dc55365a80773c42fbd789843beff02f50f4",
+          "matching_downloads": 4
+        },
+        {
+          "type": "VENDOR_INTERNAL_CSV",
+          "bytes": 1816,
+          "sha256": "2532920f8ff71d05a434fea61be00a73008d22ebe72893a1b54ad94f7f7cc54b",
+          "matching_downloads": 4
+        }
+      ],
+      "limitations": [
+        "138-day development fixture. Low confidence and limited availability coverage.",
+        "Southern uses the synthetic replacement book. Western uses the fixture baseline.",
+        "Internal CSV only. No Shopify import validation."
+      ]
+    },
+    "delta": "Visible forecast method on active and retired run detail. Exact date-dependent assertion for the local single-vendor fixture only. No changed purchasing or selection policy.",
+    "authoritative_wrapper": {
+      "command": "bash scripts/procurement-tests",
+      "source": {
+        "commit": "467c7f67a5c5a97e4e7b3bd6538d2f2625fe58e5",
+        "tree": "3e495186074a46ad258bce2d4a0bc285a2cb4c06"
+      },
+      "source_detail": "Staged tree was frozen and byte-identical to this published commit. The local checkout reference moved from the base to the verified commit during the run. No clean-HEAD proof for the entire invocation.",
+      "exit_code": 1,
+      "status": "NON_GREEN",
+      "modules": 137,
+      "elapsed_seconds": "1301.152",
+      "unexecuted": 31,
+      "summary": {
+        "discovered": 2813,
+        "executed": 2782,
+        "passes": 2728,
+        "failures": 19,
+        "errors": 41,
+        "skips": 0,
+        "expected_failures": 0,
+        "unexpected_successes": 0
+      },
+      "not_passed_methods": 54,
+      "setUpClass_errors": [
+        "test_synthetic_staging_database.SyntheticStagingDatabasePostgresTests",
+        "test_synthetic_staging_price_stage.SyntheticStagingPriceStagePostgresTests",
+        "test_synthetic_staging_transfer.SyntheticStagingTransferTests"
+      ],
+      "methods_by_class": {
+        "test_audit_private_research_browser.PrivateResearchBrowserAuditTests": [
+          "test_all_target_guard_blocks_nested_worker_second_listener_popup_and_timers",
+          "test_real_browser_rejects_auth_disabled_private_fixture",
+          "test_real_chromium_cdp_against_synthetic_read_only_fixture",
+          "test_source_binding_rejects_ignored_stale_bytecode",
+          "test_source_binding_rejects_missing_mismatched_dirty_and_changed_repo"
+        ],
+        "test_audit_staging_purchasing_browser.AuditStagingPurchasingBrowserTests": [
+          "test_node_driver_parses_and_does_not_persist_authenticated_html"
+        ],
+        "test_hosted_synthetic_account_preflight.AccountPreflightTests": [
+          "test_real_local_git_rehearsal_matches_exact_commit_tree",
+          "test_rehearsal_reuse_refuses_changed_destination_identity",
+          "test_rehearsal_reuse_still_checks_candidate_access",
+          "test_rehearsal_reused_once_with_candidate_access_and_source_drift_checks",
+          "test_copy_failure_refuses_without_source_permissions_change"
+        ],
+        "test_staging_bootstrap.StagingBootstrapContractTests": [
+          "test_listener_bind_failure_cleans_every_prior_socket"
+        ],
+        "test_staging_research_materializer.StagingResearchMaterializerTests": [
+          "test_ambiguous_post_publish_failure_is_observed_not_resubmitted",
+          "test_empty_volume_publishes_once_and_exact_replay_is_read_only",
+          "test_pre_publish_failure_restores_parent_and_retains_marker"
+        ],
+        "test_staging_research_release.StagingResearchReleaseTests": [
+          "test_application_member_or_directory_drift_fails_closed",
+          "test_cleanup_failure_occurs_before_irreversible_promotion",
+          "test_complete_release_is_validated_then_published_once",
+          "test_payload_hardlink_and_source_store_extra_fail_revalidation",
+          "test_restart_revalidation_covers_payload_store_and_application",
+          "test_bundle_source_is_rechecked_after_assembly",
+          "test_every_git_commitment_is_revalidated_before_publication",
+          "test_existing_release_is_never_replaced",
+          "test_host_source_is_rechecked_after_assembly",
+          "test_post_commit_durability_error_reports_published_state",
+          "test_public_stage_rechecks_image_at_publication_boundary"
+        ],
+        "test_staging_source_bundle.StagingSourceBundleTests": [
+          "test_exact_bundle_installs_one_sealed_bare_store",
+          "test_hostile_inherited_git_configuration_is_ignored",
+          "test_bundle_metadata_change_during_copy_fails_closed"
+        ],
+        "test_staging_supervisor.SupervisorChildTests": [
+          "test_key_lifecycle_generations_match_gateway_keyring_rotation",
+          "test_key_stage_preserves_preexisting_matching_file",
+          "test_partial_key_cleanup_failure_remains_owned_and_retryable",
+          "test_partial_key_copy_failure_burns_value_without_advancing_generation",
+          "test_stale_socket_requires_proof_the_owned_process_is_dead",
+          "test_worker_key_lifecycle_creates_two_private_copies_and_never_reuses",
+          "test_worker_key_lifecycle_destroys_only_the_requested_role"
+        ],
+        "test_staging_supervisor.SupervisorControlSocketTests": [
+          "test_real_unix_control_socket_uses_kernel_peer_and_one_frame"
+        ],
+        "test_staging_worker_transport.RealUdsPeerIntegrationTests": [
+          "test_programmatic_uvicorn_injects_kernel_peer_credentials"
+        ],
+        "test_staging_worker_transport.SocketContractTests": [
+          "test_exact_private_unix_socket_contract_passes",
+          "test_wrong_mode_owner_type_or_symlink_is_refused"
+        ],
+        "test_staging_worker_transport.UnixWorkerTransportConstructionTests": [
+          "test_worker_server_binds_descriptor_to_unique_current_endpoint",
+          "test_worker_server_rejects_bound_only_path_replacement",
+          "test_worker_server_rejects_bound_socket_that_is_not_listening",
+          "test_worker_server_requires_exact_inherited_socket_contract"
+        ],
+        "test_staging_worker_transport.UnixWorkerTransportTests": [
+          "test_exact_socket_request_forwards_only_bound_assertion",
+          "test_peer_credentials_come_from_af_unix_socket",
+          "test_tcp_socket_cannot_supply_worker_peer_credentials"
+        ],
+        "test_hosted_synthetic_workflow.HostedSyntheticWorkflowTests": [
+          "test_owned_launch_drops_extra_descriptor_preserving_parent_and_assertion"
+        ],
+        "test_phase4_published_production_reconciliation.CorrectiveBootstrapTests": [
+          "test_bootstrap_environment_cannot_select_preflight_mode",
+          "test_bootstrap_forwards_only_the_exact_literal_preflight_flag",
+          "test_bootstrap_two_argument_path_preserves_exact_normal_executor_argv",
+          "test_dirty_fresh_clone_never_invokes_repository_python",
+          "test_real_git_clone_ignores_hostile_inherited_configuration",
+          "test_writable_nix_parent_fails_before_git_or_python"
+        ]
+      },
+      "multiple_events": {
+        "test_staging_research_release.StagingResearchReleaseTests.test_every_git_commitment_is_revalidated_before_publication": 4
+      },
+      "local_log_sha256": "7663f09622e9f89d00504edf60973abce318bff64c2777cda0d0c878ab6df297",
+      "cause_notes": [
+        "The initial disposable launcher inherited a restrictive 0077 file-creation mask. Several directory-mode fixture requests became narrower than intended. See the separate 0022 rerun.",
+        "System Chromium launcher had no executable. The fixed Git and stat binaries had UID 65534. The required /run destination was not root-owned. Source binding refused before the expected post-drop identity branch.",
+        "The host denies AF_UNIX socket creation. The 3 staging database class setups could not start their PG servers with filesystem sockets. Worker listener, peer and transport proofs are still open.",
+        "Counts distinguish 54 methods from 57 method events and 3 setup errors. The four failing subtests under one research release method are retained."
+      ]
+    }
+  },
+  "final_groups": {
+    "focused": {
+      "run": 265,
+      "passed": 265,
+      "abnormal": 0,
+      "local_log_sha256": "62c72acd947aea99a87d687cc47710b1e600ddb32c90b0bc94f1f240b3b657f8"
+    },
+    "startup": {
+      "run": 10,
+      "passed": 10,
+      "abnormal": 0,
+      "local_log_sha256": "8cbc2321289aad482131291f1375331b42ef87afbd8e2b0aeabd20b734d71193"
+    },
+    "date_oracle": "Before, on and after 2026-10-05, plus six malformed or absent dates. On and after the boundary the multiple-active legacy comparison must still prevent cutover.",
+    "focused_command": "python -m unittest test_monday_workflow test_monday_forecast_retirement_postgres test_selected_offer_consumption_postgres test_phase5_foundation_ui test_local_access test_hosted_synthetic_review_step test_hosted_synthetic_prepare_step test_hosted_synthetic_download test_staging_gateway test_persistent_mapping_foundation_contract test_supplier_format_conformance test_local_purchasing_candidate test_persistent_mapping_http",
+    "startup_command": "python -m unittest discover -s scripts/tests -p test_replit_production_start.py -v",
+    "authoritative_wrapper": "NOT_RUN_ON_DELTA. Frozen parent wrapper NON_GREEN. Unchanged host restrictions preclude a green verification here. Full run on a supported host still required.",
+    "ci": "NOT_TRIGGERED",
+    "independent_review": "NOT_INVOKED"
+  },
+  "final_two_vendor": {
+    "source": {
+      "commit": "becee204ea0b6a6950ea9f20d841c515339d33ee",
+      "tree": "f2fb5b92221f080724eb738f8e425692e69ec209"
+    },
+    "summary_sha256": "57a0e2254349792aa9787617d9c219dc6901d5f6a645e4a2a5a5eec9ae97534c",
+    "browser": {
+      "multivendor": {
+        "assertions_passed": 86,
+        "console_errors": 0,
+        "runtime_exceptions": 0
+      },
+      "multivendor_recovery": {
+        "assertions_passed": 22,
+        "console_errors": 0,
+        "runtime_exceptions": 0
+      },
+      "multivendor_recovery_restart": {
+        "assertions_passed": 22,
+        "console_errors": 0,
+        "runtime_exceptions": 0
+      },
+      "multivendor_restart": {
+        "assertions_passed": 22,
+        "console_errors": 0,
+        "runtime_exceptions": 0
+      },
+      "price": {
+        "assertions_passed": 19,
+        "console_errors": 0,
+        "runtime_exceptions": 0
+      }
+    },
+    "profile": "development-forecast-v2",
+    "loopback_only": true,
+    "source_equals_recovery": true,
+    "different_physical_cluster": true,
+    "restored_state_sha256": "73efa054d77905db735a1b448df79ff36debac39923de73c9a561710600b43a6",
+    "input_fingerprint": "5b55fa3a5b194f05b04257a7e225f061a6b00977d91c54a72e0aea6a51e93fd7",
+    "stage": "PACKET_BUILT",
+    "counts": {
+      "mapping_batches": 3,
+      "candidates": 7,
+      "mapping_decisions": 7,
+      "selection_events": 5,
+      "selection_heads": 5,
+      "recommendations": 4,
+      "vendor_drafts": 2,
+      "draft_lines": 3,
+      "artifacts": 3
+    },
+    "forecasts": [
+      {
+        "baseline_replenishment_units": "34.0000",
+        "demand_regime": "REGULAR",
+        "evidence_sha256": "fb25641b60058084569941b336b2b80b04a012d879dde8372df55847073557ce",
+        "horizon_days": 17,
+        "method_version": "DEVELOPMENT_ROLLING_ORIGIN_V2",
+        "point_forecast_units": "34.0000",
+        "protection_units": "0.0000",
+        "recommended_cases": 6,
+        "recommended_loose_units": 0,
+        "recommended_units": 36,
+        "selected_model": "NAIVE",
+        "variant_id": "1001",
+        "xyz_class": "X"
+      },
+      {
+        "baseline_replenishment_units": "4.0000",
+        "demand_regime": "REGULAR",
+        "evidence_sha256": "ff67c3fc6399ebecc0624208e635421fdd913040690595a1a8def9dab89f2cc9",
+        "horizon_days": 3,
+        "method_version": "DEVELOPMENT_ROLLING_ORIGIN_V2",
+        "point_forecast_units": "4.0000",
+        "protection_units": "0.0000",
+        "recommended_cases": 1,
+        "recommended_loose_units": 0,
+        "recommended_units": 4,
+        "selected_model": "SEASONAL_NAIVE",
+        "variant_id": "4001",
+        "xyz_class": "X"
+      },
+      {
+        "baseline_replenishment_units": "4.0000",
+        "demand_regime": "REGULAR",
+        "evidence_sha256": "ff67c3fc6399ebecc0624208e635421fdd913040690595a1a8def9dab89f2cc9",
+        "horizon_days": 3,
+        "method_version": "DEVELOPMENT_ROLLING_ORIGIN_V2",
+        "point_forecast_units": "4.0000",
+        "protection_units": "0.0000",
+        "recommended_cases": 1,
+        "recommended_loose_units": 0,
+        "recommended_units": 4,
+        "selected_model": "SEASONAL_NAIVE",
+        "variant_id": "4002",
+        "xyz_class": "X"
+      },
+      {
+        "baseline_replenishment_units": "0.0000",
+        "demand_regime": "REGULAR",
+        "evidence_sha256": "092951520ffde26a7ec2556705c6071302b0062830c2195f3a60c66c41c6fb37",
+        "horizon_days": 3,
+        "method_version": "DEVELOPMENT_ROLLING_ORIGIN_V2",
+        "point_forecast_units": "6.0000",
+        "protection_units": "0.0000",
+        "recommended_cases": 0,
+        "recommended_loose_units": 0,
+        "recommended_units": 0,
+        "selected_model": "NAIVE",
+        "variant_id": "4005",
+        "xyz_class": "X"
+      }
+    ],
+    "exclusions": [
+      [
+        "4003",
+        "ROUTINE_SELECTED_OFFER_HEAD_REQUIRED",
+        "ACKNOWLEDGE_AND_EXCLUDE"
+      ],
+      [
+        "4004",
+        "LOOSE_UNIT_FEE_SEMANTICS_UNCONFIRMED",
+        "ACKNOWLEDGE_AND_EXCLUDE"
+      ]
+    ],
+    "review_decisions": [
+      [
+        "1001",
+        "ACCEPT"
+      ],
+      [
+        "4001",
+        "EDIT_QUANTITY"
+      ],
+      [
+        "4002",
+        "ACCEPT"
+      ],
+      [
+        "4005",
+        "REJECT"
+      ]
+    ],
+    "draft_line_fields": [
+      "variant_id",
+      "cases",
+      "loose_units",
+      "line_total"
+    ],
+    "draft_lines": [
+      [
+        "1001",
+        "6.0000",
+        "0.0000",
+        "180.00"
+      ],
+      [
+        "4001",
+        "2.0000",
+        "0.0000",
+        "84.00"
+      ],
+      [
+        "4002",
+        "1.0000",
+        "0.0000",
+        "18.00"
+      ]
+    ],
+    "vendor_fields": [
+      "synthetic_vendor",
+      "merchandise",
+      "fees",
+      "draft_total",
+      "line_count"
+    ],
+    "vendors": [
+      [
+        "Synthetic Southern",
+        "180.00",
+        "0.00",
+        "180.00",
+        1
+      ],
+      [
+        "Synthetic Western Acceptance",
+        "102.00",
+        "7.00",
+        "109.00",
+        2
+      ]
+    ],
+    "totals": {
+      "fees": "7.00",
+      "merchandise": "282.00",
+      "total": "289.00"
+    },
+    "packet_member_count": 14,
+    "artifacts": [
+      {
+        "type": "EMERGENCY_REVIEW_PACKET",
+        "bytes": 285631,
+        "sha256": "d5409a00256fee3f8684c780fcc9fe07c86f647cbf70865d2f52081727212054",
+        "matching_downloads": 4
+      },
+      {
+        "type": "VENDOR_INTERNAL_CSV",
+        "bytes": 1176,
+        "sha256": "658fb909cbd0fcd5bb70af2385f30cc9ff791e73fb47d781471fd5306fcfefad",
+        "matching_downloads": 4
+      },
+      {
+        "type": "VENDOR_INTERNAL_CSV",
+        "bytes": 1816,
+        "sha256": "4b1cf17c6c54fc176b7544457ed50199576f06979f137569004ed9a4ebacdcee",
+        "matching_downloads": 4
+      }
+    ],
+    "limitations": [
+      "138-day development fixture. Low confidence and limited availability coverage.",
+      "Southern uses the synthetic replacement book. Western uses the fixture baseline.",
+      "Internal CSV only. No Shopify import validation."
+    ]
+  },
+  "final_single_vendor": {
+    "source": {
+      "commit": "becee204ea0b6a6950ea9f20d841c515339d33ee",
+      "tree": "f2fb5b92221f080724eb738f8e425692e69ec209"
+    },
+    "summary_sha256": "f944ce90505a57efddce28f44130fa3dbcbe2fbbdbf9dc5d74ec1ff4b995e4c0",
+    "browser": {
+      "phase1": {
+        "assertions_passed": 167,
+        "console_errors": 0,
+        "runtime_exceptions": 0
+      },
+      "phase2": {
+        "assertions_passed": 24,
+        "console_errors": 0,
+        "runtime_exceptions": 0
+      },
+      "price": {
+        "assertions_passed": 19,
+        "console_errors": 0,
+        "runtime_exceptions": 0
+      }
+    },
+    "state_sha256": "220e5c2ba776bc9e13fb83f4e25a01003b69d26419b483ec17332d8ee0e88ac9",
+    "packet_members": 12,
+    "draft_only": {
+      "drafts": 1,
+      "non_drafts": 0
+    },
+    "merchandise": "60.00",
+    "total": "60.00",
+    "cases": "2",
+    "case_price": "30.0000",
+    "spoof_actor_persisted_rows": 0,
+    "release": false,
+    "shopify_calls": 0,
+    "checks": [
+      "Retire the unbuilt V1 fixture only after confirmation",
+      "Recover the business date with a distinct V2 run",
+      "Unresolved item excluded only from the test run",
+      "Material edit confirmed separately with the exact break tier",
+      "Replay and authenticated restart preserve state and artifact hashes"
+    ],
+    "shadow_date": "2026-12-18",
+    "shadow": "SELECTED_ACTIVE / LEGACY_HAS_MULTIPLE_ACTIVE_STANDARD",
+    "cutover": false
+  },
+  "phone_and_desktop": {
+    "source": {
+      "commit": "becee204ea0b6a6950ea9f20d841c515339d33ee",
+      "tree": "f2fb5b92221f080724eb738f8e425692e69ec209"
+    },
+    "widths_css_px": [
+      320,
+      390,
+      1280
+    ],
+    "tool": "Chromium and Playwright with Uvicorn on loopback. MondayWorkflowPostgresTests fixed clock, random schema and test contract seam, local auth and disposable storage.",
+    "database_timezone": "America/New_York",
+    "stages": [
+      "List",
+      "Prepared run",
+      "Decision card",
+      "Accept preview",
+      "Edit preview",
+      "Vendor preview",
+      "Packet built"
+    ],
+    "horizontal_page_overflows": 0,
+    "external_requests": 0,
+    "page_errors": 0,
+    "conflicting_accept_http_status": {
+      "preview": 409,
+      "confirmation_with_real_preview_fingerprint": 409
+    },
+    "saved_decisions": 2,
+    "vendor_drafts": 2,
+    "merchandise": "150.01",
+    "fees": "5.00",
+    "total": "155.01",
+    "packet_members": 13,
+    "artifacts": [
+      {
+        "sha256": "1dd245cc59447cb3b4d240a1c656730ad1f9d02f141d4d9e3a475c7fddac4c68",
+        "bytes": 1159
+      },
+      {
+        "sha256": "88533fc82aec015c49b65d73ae008a9a0dd5a5d82f2193103aaa867b4981df54",
+        "bytes": 19445
+      },
+      {
+        "sha256": "d15b1cc1d44495e99073415e0a180f95ecd1197a627f76c62371cd11916d4ffd",
+        "bytes": 1171
+      }
+    ],
+    "replay": "Same three hashes and byte counts before and after replay. Equal to database metadata. ZIP integrity checked.",
+    "local_log_sha256": "3332f72d4696c4dddf52bdab2c4814ac00e57353bee646ed6f045f243948a68a"
+  },
+  "diagnostic_history": [
+    "Base on New York PostgreSQL failed 2 of 3 service/HTTP probes. A UTC clock and its returned offset encoded the same instant differently. Reproduced along with four ACCEPT quantity subcases. Failures preserved at the level of the failing cases and their source conditions.",
+    "New York development run of 240 tests had 1 failure and 1 error. test_historical_multi_location_capture_is_unknown_and_exactly_traceable expects UTC text. test_nonzero_multilocation_stock_stays_frozen_through_actual_csv passes the UTC literal to the exact frozen-source helper. Both pass on a UTC database. Neither assertion nor comparison was loosened.",
+    "Independent same-zone New York probe on the final source kept point-in-time history UNKNOWN, original stock 2 after newer stock 17, two locations and UTC CSV capture at 2026-09-07T13:17:00+00:00. Changing a live session from New York to UTC made replay refuse. Returning it to New York restored exact replay. Cross-zone portability remains unproven.",
+    "Single-vendor run on 467c7f6 failed the hard-coded future-date assertion. Read-only fixture readback on 2026-12-18 found selection effective 2026-10-05 with two open-ended active standard offers and cutover false. The corrected check uses current_date from the validated test database and requires the matching selection state, exact comparison, SHADOW_ONLY and both activation flags false.",
+    "An auxiliary mobile request probe initially read a form control named action instead of the URL. The rerun used the action attribute, checked loopback and exercised both real HTTP refusals."
+  ],
+  "supplemental_diagnostics": {
+    "chromium": {
+      "source": {
+        "commit": "467c7f67a5c5a97e4e7b3bd6538d2f2625fe58e5",
+        "tree": "3e495186074a46ad258bce2d4a0bc285a2cb4c06"
+      },
+      "summary": {
+        "executed": 3,
+        "passes": 2,
+        "failures": 0,
+        "errors": 1
+      },
+      "not_passed_methods": 1,
+      "setUpClass_errors": [],
+      "methods_by_class": {
+        "test_audit_private_research_browser.PrivateResearchBrowserAuditTests": [
+          "test_all_target_guard_blocks_nested_worker_second_listener_popup_and_timers"
+        ]
+      },
+      "multiple_events": {},
+      "local_log_sha256": "f423d78f10fdfaf6170db908321e6dc665c8776564fe4b1d6ba72463e314c266",
+      "outcome": "Real disposable Chromium instead of the missing system executable. The two synthetic viewer tests passed. The nested worker and popup test exceeded its 300-second timeout. No increase to the limit."
+    },
+    "normal_fixture_mask": {
+      "source": {
+        "commit": "becee204ea0b6a6950ea9f20d841c515339d33ee",
+        "tree": "f2fb5b92221f080724eb738f8e425692e69ec209"
+      },
+      "summary": {
+        "executed": 21,
+        "passes": 11,
+        "failures": 9,
+        "errors": 4
+      },
+      "not_passed_methods": 10,
+      "setUpClass_errors": [],
+      "methods_by_class": {
+        "test_staging_bootstrap.StagingBootstrapContractTests": [
+          "test_listener_bind_failure_cleans_every_prior_socket"
+        ],
+        "test_staging_research_release.StagingResearchReleaseTests": [
+          "test_complete_release_is_validated_then_published_once",
+          "test_payload_hardlink_and_source_store_extra_fail_revalidation",
+          "test_restart_revalidation_covers_payload_store_and_application",
+          "test_cleanup_failure_occurs_before_irreversible_promotion",
+          "test_bundle_source_is_rechecked_after_assembly",
+          "test_every_git_commitment_is_revalidated_before_publication",
+          "test_host_source_is_rechecked_after_assembly",
+          "test_post_commit_durability_error_reports_published_state",
+          "test_public_stage_rechecks_image_at_publication_boundary"
+        ]
+      },
+      "multiple_events": {
+        "test_staging_research_release.StagingResearchReleaseTests.test_every_git_commitment_is_revalidated_before_publication": 4
+      },
+      "local_log_sha256": "4f818ecd6ca926680d376f620a29c6a70c40bb1857a7ca9e41bf5b8d15db148a",
+      "outcome": "Only the affected permission cases with normal 0022 creation mask. Eleven methods passed. Remaining refusals include AF_UNIX, trusted Git, and a cleanup assertion. No host permission or product changes."
+    },
+    "postgres_tcp": {
+      "source": {
+        "commit": "becee204ea0b6a6950ea9f20d841c515339d33ee",
+        "tree": "f2fb5b92221f080724eb738f8e425692e69ec209"
+      },
+      "summary": {
+        "executed": 20,
+        "passes": 18,
+        "failures": 1,
+        "errors": 2
+      },
+      "not_passed_methods": 2,
+      "setUpClass_errors": [
+        "test_synthetic_staging_transfer.SyntheticStagingTransferTests"
+      ],
+      "methods_by_class": {
+        "test_synthetic_staging_database.SyntheticStagingDatabasePostgresTests": [
+          "test_09_runtime_backup_v2_price_apply_and_retry_attestation",
+          "test_10_restricted_runtime_completes_selected_price_draft_packet"
+        ]
+      },
+      "multiple_events": {},
+      "local_log_sha256": "804d3a777d46d5618bbd501b280aeaba32e6cc6db9d18b3a444ce961371d4299",
+      "outcome": "Suppress only the unsupported PostgreSQL filesystem socket on disposable loopback test clusters. Preserve UTC, HBA, SCRAM, role and runtime checks. Of 31 previously unexecuted methods, 20 ran and 18 passed. The backup and the transfer class setup both refused the untrusted Git executable. The dependent price assertion then observed 9.5000 instead of 30. Eleven transfer tests remain unexecuted. This host does not supply a supported container engine.",
+      "classes": [
+        "test_synthetic_staging_database.SyntheticStagingDatabasePostgresTests",
+        "test_synthetic_staging_price_stage.SyntheticStagingPriceStagePostgresTests",
+        "test_synthetic_staging_transfer.SyntheticStagingTransferTests"
+      ]
+    }
+  },
+  "review_boundaries": [
+    "Codex business checks only. No Claude Code invocation or Cursor review.",
+    "No hosted activation or real order authority. Separate invocations cannot be combined into a PASS.",
+    "No CI, credentials or Git history change outside the isolated work branch."
+  ],
+  "cleanup": "All disposable demo clusters, test secret files, download folders and backup roots removed. No active test service. Only the public evidence cache is retained for the restricted transfer."
+}
