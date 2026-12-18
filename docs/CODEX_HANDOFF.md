@@ -10,6 +10,108 @@ This is an operational checkpoint, not a replacement for the canonical specifica
 
 ## Verified current state
 
+### 2026-12-18 · Reconnect, product selection and guarded browser checks
+
+Use `codex/order-desk-review-20261218`. Codex is the sole writer. The
+[continuation manifest](review/2026-10-27-runtime-control-lifecycle/dec18-order-desk-continuation.json)
+binds the scans, commits, controls and failures. Use the existing
+[plan](superpowers/plans/2026-10-10-hosted-synthetic-acceptance-plan.md)
+and [one independent review request](review/2026-10-27-runtime-control-lifecycle/dec18-order-desk-continuation.md).
+Earlier entries are historical. Only older unmarked runs still require the
+original database time zone. Published, fetched and byte-verified sources follow.
+
+| Change | Commit | Tree |
+| --- | --- | --- |
+| Baseline | `1e4a76aa95076cab1035fddafc4741db38d92555` | `e4dcafd9671748f46560ed0384072757908d8127` |
+| Reconnect | `2c5e6ef6be338dee425f72016e879b4e7ba53384` | `c25a62973ad0bd7daac0ee6dcee96fe5af959ace` |
+| App | `371a2c4575627f9115539b2407363e255b9e967d` | `ea7ce9a46b9b914f8b7eaf1c026278244c4688fe` |
+| Browser audit | `c48f8d3f8583556c91c327febb1d2e1f586a4332` | `499cf5ea003d245d685a524e10a8068f87d87a32` |
+| Cleanup and final material candidate | `fb0923c6073b45583cda7f048dc174c103eeae3c` | `a1d5ba9b61623dbf798aec2a0183afe443e4a8a0` |
+
+**Application.** The authenticated local desk offers checkboxes for a complete
+attested synthetic catalog of at most 100 products. The desk shows names, sizes and
+SKUs and verifies each exact Variant ID. It rejects stale choices and mixed
+entry. Larger catalogs keep manual IDs. Run history shows remaining
+blockers. Draft review distinguishes quoted cases, loose units and fees.
+New runs preserve the same input hash on reconnect across five tested time
+zones. Old runs retained their original bytes and refused a different zone in
+the compatibility probe. Changes to the synthetic stock or price inputs still block review.
+
+**Local proof.** The reconnect tree passed 270 focused checks and 10 startup
+checks. The app tree passed 272 focused checks and 10 startup checks. A
+six-product V2 browser run produced 4 decisions, 2 exclusions, 2 DRAFTs and
+3 lines. Southern $180 plus Western $102 and one $7 fee yielded $289. The two
+CSVs and 14-entry packet matched across restart, a distinct restored cluster
+and its restart. The separate one-vendor edit yielded $60. These were synthetic
+loopback fixtures, with a TCP-only adapter for the demo database launcher.
+
+On a fresh checkout of the final material commit, the frozen lock and local
+package cache reproduced the six-product result in Chromium 156. Business
+totals, reviews and exclusions matched. The 14-member packet and both CSVs
+matched by hash across four downloads within that run. This was a new
+checkout on the same host, with the same local TCP adapter.
+
+On the browser repair, two mobile Chromium sessions used 31 synthetic
+connections across five zones. A confirmed edit caused a stale acceptance
+to return HTTP 409. Repeated confirmations and builds left two decisions, two DRAFTs,
+$150.01 merchandise, $5 fee and three matching files across sessions. An
+in-process gateway test verified the exact signed bodies for manual entry,
+7 choices and 100 choices. No hosted worker was involved.
+
+**Validation.** The private audit now verifies an inherited socket guard and
+opens its separate test page blank until the guard is active. The three synthetic
+cases passed in Chromium 143, 156 and 158. Node syntax also passed.
+The 156 browser module had 15 passes and 2 Git ownership errors. Startup
+passed 10/10 on the material repair. These groups overlap.
+
+**Cleanup.** An early source refusal and an injected cleanup error left both
+private staging directories. The final repair attempts both cleanups, pins
+the directory identity across one retry and still reports failure. A lasting
+refusal can leave the affected directory for guarded recovery. The focused
+group passed 44/44, including nine cleanup cases. Startup passed 10/10.
+No hosted release was staged.
+
+**Authoritative runs on separate source trees.** Each wrapper exited 1.
+The browser fix cleared the timeout. The cleanup repair cleared one failure
+and its four new regression tests passed. Counts are per run.
+
+| Source | Discovered | Executed | Passed | Nonpassing methods | Failure events | Error events |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| `371a2c45` | 2,820 | 2,789 | 2,748 | 41 | 18 | 29 |
+| `c48f8d3f` | 2,820 | 2,789 | 2,749 | 40 | 18 | 28 |
+| `fb0923c6` | 2,824 | 2,793 | 2,754 | 39 | 17 | 28 |
+
+Three class setup errors per run left 31 methods unexecuted. One method
+had four failing subtests. The final source passed all 73 Monday workflow,
+39 PostgreSQL mapping, 42 price book, 35 PO ledger and 49 gateway methods.
+The remaining failures include trusted Git and ownership checks, the /run
+owner, source binding and local socket permissions. PostgreSQL started on
+loopback TCP, but the three staging fixtures required filesystem sockets.
+Neither the affected downstream checks nor a hosted run can be called passed.
+
+The full gate remains blocked. Hosted evidence and CI are unproven. GitHub
+reported zero push and pull-request workflow runs and no commit statuses for
+the four material commits. No dispatch or PR created. The evidence-only
+descendant receives no test verdict. The temporary test servers, synthetic
+secret roots, downloads and databases from the runs were removed.
+
+**Next actions and limits.** Run on a supported isolated host with the required
+trusted ownership, system paths and socket support. Obtain the independent
+review in the linked brief. No callable Claude or specialist review channel
+was available. Prior external findings remain scoped to their exact commits.
+All 82 public objects matched their hashes and sizes, totaling 179,277,768 bytes. This is
+volatile storage. Zero were uploaded. A trusted conditional writer is still
+unavailable. Follow the [existing storage authority](review/2026-10-27-runtime-control-lifecycle/nov3-storage-access-and-authority.json)
+to create missing keys only and verify a fresh download of all objects.
+Keep the recovered original signed index and pins. No repeat storage approval.
+
+After storage verification and independent signature review, confirm current
+trust and freshness and obtain explicit owner approval for native installation.
+Target measurements and hosted proof still require those prerequisites. No live price,
+inventory, commercial inputs or purchasing readiness was established. No
+merge, deployment, operational release, supplier transmission or Shopify
+change. Phase 6 remains paused on published-production Phase 4.
+
 ### 2026-12-18 · Monday order desk and recovery of the original signed index
 
 Continue on `codex/order-desk-review-20261218`. Codex is the sole writer.

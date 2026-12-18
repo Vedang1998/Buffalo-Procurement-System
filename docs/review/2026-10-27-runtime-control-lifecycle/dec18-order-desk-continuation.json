@@ -1,0 +1,1853 @@
+{
+  "date": "2026-12-18",
+  "project": "Vedang1998/Buffalo-Procurement-System",
+  "branch": "codex/order-desk-review-20261218",
+  "writer": "Codex, sole implementation writer",
+  "baseline": {
+    "commit": "1e4a76aa95076cab1035fddafc4741db38d92555",
+    "tree": "e4dcafd9671748f46560ed0384072757908d8127"
+  },
+  "review_target": {
+    "commit": "fb0923c6073b45583cda7f048dc174c103eeae3c",
+    "tree": "a1d5ba9b61623dbf798aec2a0183afe443e4a8a0"
+  },
+  "source_and_additions_scans": [
+    {
+      "commit": "2c5e6ef6be338dee425f72016e879b4e7ba53384",
+      "parent": "1e4a76aa95076cab1035fddafc4741db38d92555",
+      "basetree": "e4dcafd9671748f46560ed0384072757908d8127",
+      "tree": "c25a62973ad0bd7daac0ee6dcee96fe5af959ace",
+      "added": 294,
+      "scan": "no detected matches in additions",
+      "files": [
+        {
+          "path": "docs/superpowers/plans/2026-10-10-hosted-synthetic-acceptance-plan.md",
+          "sha": "0294df8e23b07f7444c938925d743916d5ed54e2",
+          "mode": "100644",
+          "bytes": 17056,
+          "sha256": "faa713006740942380c4f5d0434ff3657075beb06b5bdcae59044556e61936ad"
+        },
+        {
+          "path": "procurement/src/procurement_os/draft_po.py",
+          "sha": "6f1c0f9ac4e9fa71ffdd543dace4e6f639ba718c",
+          "mode": "100644",
+          "bytes": 29401,
+          "sha256": "3d7de00407107b553aee65a1207528eb6327371eee6b46017be1129f7249602a"
+        },
+        {
+          "path": "procurement/src/procurement_os/inventory.py",
+          "sha": "d4dacc14c0ac82d818854de8fffa911f8d380117",
+          "mode": "100644",
+          "bytes": 24669,
+          "sha256": "bdbf0108a0826899d13ed9dea547cdf2028ef98b2ed070c511eefd280e3dfea1"
+        },
+        {
+          "path": "procurement/src/procurement_os/recommendations.py",
+          "sha": "e55b4041a4c312c6efa97479dc3f415541f13c64",
+          "mode": "100644",
+          "bytes": 115289,
+          "sha256": "91bbdb3cdd75c8e5794942619225ca489b7c39e8ec212e2f7c1b757257371a95"
+        },
+        {
+          "path": "procurement/src/procurement_os/synthetic_selected_offer.py",
+          "sha": "ea0bc6498450697ea6a83bcc3fdbbfdafed2bfb2",
+          "mode": "100644",
+          "bytes": 74405,
+          "sha256": "24c5f17aa6687f5e9d062805c7d9623aeab9e19fdec6bcfdfdb885f01688260d"
+        },
+        {
+          "path": "procurement/tests/test_monday_workflow.py",
+          "sha": "b4205f92ca62c52d5eeb143b5d763523a4be81f8",
+          "mode": "100644",
+          "bytes": 168894,
+          "sha256": "ad4e99a9de41e7cb4387802ad1d4f34d0390f4211eca635756fd67021d4dd883"
+        },
+        {
+          "path": "procurement/tests/test_persistent_mapping_foundation_contract.py",
+          "sha": "776b04e2441e80dfc9e12a0ddde9c647769d380a",
+          "mode": "100644",
+          "bytes": 45057,
+          "sha256": "35bb3c44e296fb712799a53b4afc0c1fef0acc382b2854a7d1ab3b94efbaab91"
+        },
+        {
+          "path": "procurement/tests/test_selected_offer_consumption_postgres.py",
+          "sha": "2004a89e0e69453be02db8b820606d8a40064696",
+          "mode": "100644",
+          "bytes": 51251,
+          "sha256": "6aa42755d30950a05cf67c8309d6207b8c5a166562d1eb3aa028b86f294c17e2"
+        },
+        {
+          "path": "procurement/tests/test_supplier_format_conformance.py",
+          "sha": "48952edee25f88460066e3239bc48eecc54d7a36",
+          "mode": "100644",
+          "bytes": 11241,
+          "sha256": "f012b560b979baeb4b0889854ef376ee1b3fffd8697bcca4d2135a524ca437f7"
+        },
+        {
+          "path": "procurement/tools/run_tests.py",
+          "sha": "877f4f3d19fe17f9b5b72263a222582554fa5cf3",
+          "mode": "100755",
+          "bytes": 18071,
+          "sha256": "f0a3e787049df52d54b55c14251c82722d9a4877bd647c15ea1a6424294966ff"
+        }
+      ]
+    },
+    {
+      "commit": "371a2c4575627f9115539b2407363e255b9e967d",
+      "parent": "2c5e6ef6be338dee425f72016e879b4e7ba53384",
+      "basetree": "c25a62973ad0bd7daac0ee6dcee96fe5af959ace",
+      "tree": "ea7ce9a46b9b914f8b7eaf1c026278244c4688fe",
+      "added": 263,
+      "scan": "no detected matches in additions",
+      "files": [
+        {
+          "path": "docs/superpowers/plans/2026-10-10-hosted-synthetic-acceptance-plan.md",
+          "sha": "ca27a71aa7bef375daa8a9ca51f914ac8ab73ccd",
+          "mode": "100644",
+          "bytes": 18200,
+          "sha256": "f410767709e53c9e9d9189f1c84c912fb5f047aa0cd88f3b1983fce79035109a"
+        },
+        {
+          "path": "procurement/src/procurement_os/api.py",
+          "sha": "e7369d22dfc583fd0ebdf6829e22e117e28a6a19",
+          "mode": "100644",
+          "bytes": 178961,
+          "sha256": "4fb985fa0bdadf41828d50be03d716d25be1ce91f15bfd560dd525cb561f73a6"
+        },
+        {
+          "path": "procurement/src/procurement_os/monday_run.py",
+          "sha": "93b818368d33f0b17fa4a60d0d17a76d3a7d630e",
+          "mode": "100644",
+          "bytes": 1781,
+          "sha256": "07c3eed0078f1b61f52f3daea0657b12c471c198cfd9520ceadb07e437bef0f4"
+        },
+        {
+          "path": "procurement/src/procurement_os/order_desk.py",
+          "sha": "95f7d6532bc81d5f20b3cc48f740d08e682b2fa0",
+          "mode": "100644",
+          "bytes": 22182,
+          "sha256": "e71c3be49b3edeed7192741d94967dc3e44669a9474cf98a6a02a0ccebcd08e1"
+        },
+        {
+          "path": "procurement/src/procurement_os/recommendations.py",
+          "sha": "2ee3cc1f25822d0142739d61a5160e07a14f6ff1",
+          "mode": "100644",
+          "bytes": 117718,
+          "sha256": "016005b93e82a77b4b498965c8ee70d5d706bdfbb06b784b9324d8bea987fe7a"
+        },
+        {
+          "path": "procurement/tests/test_monday_workflow.py",
+          "sha": "036240f3d1ec405bb83e57d2dcc99c1b011434a9",
+          "mode": "100644",
+          "bytes": 174008,
+          "sha256": "7203745d6517f744840a3112369c272826ac3603c1331c99016052c958079d97"
+        },
+        {
+          "path": "procurement/tests/test_persistent_mapping_foundation_contract.py",
+          "sha": "a8813fadd432973654f87148600d079a194e1b21",
+          "mode": "100644",
+          "bytes": 45057,
+          "sha256": "1de1de6a21ca3e934ecb62cfcf01b238efcd44dea81ed99f3b517503caacb791"
+        },
+        {
+          "path": "procurement/tests/test_selected_offer_consumption_postgres.py",
+          "sha": "f5b87574185ae65bfe240119b58a665d5c9823e4",
+          "mode": "100644",
+          "bytes": 52347,
+          "sha256": "fb1f975a7251db6450e2369ced6de1164a2fe68a6c834d5e5ecbc74fe071da7a"
+        },
+        {
+          "path": "procurement/tests/test_supplier_format_conformance.py",
+          "sha": "6b815b4e5ffbf40a14378d00a3966290bee25ef1",
+          "mode": "100644",
+          "bytes": 11241,
+          "sha256": "1b92343b92ae20592a12d2cb5678221bfda04ddfd19ff309c33c24f9f6eba7d2"
+        },
+        {
+          "path": "procurement/tools/audit_local_purchasing_browser.mjs",
+          "sha": "8cb4ae97524f41692d07ab89557da5a559d1300c",
+          "mode": "100644",
+          "bytes": 100169,
+          "sha256": "47901562db035113815e0231bbbacd9b3e04857a3f762833c1e312339a88a293"
+        },
+        {
+          "path": "procurement/tools/run_tests.py",
+          "sha": "84f5b88fe0f2d90d61cd6ef7154abc03e2376fa9",
+          "mode": "100755",
+          "bytes": 18071,
+          "sha256": "efb5e64170eb98833e572d7709cfd4a1746d3f98c3eeeb7a12adf772d96d5599"
+        }
+      ]
+    },
+    {
+      "commit": "c48f8d3f8583556c91c327febb1d2e1f586a4332",
+      "parent": "371a2c4575627f9115539b2407363e255b9e967d",
+      "basetree": "ea7ce9a46b9b914f8b7eaf1c026278244c4688fe",
+      "tree": "499cf5ea003d245d685a524e10a8068f87d87a32",
+      "added": 61,
+      "scan": "no detected matches in additions",
+      "files": [
+        {
+          "path": "docs/superpowers/plans/2026-10-10-hosted-synthetic-acceptance-plan.md",
+          "sha": "e3bd27e85661ea366ee197b4018565e4720e2944",
+          "mode": "100644",
+          "bytes": 19423,
+          "sha256": "9ead7e9d9740f26d5ec4d340d7917a79f28d254a93dae8e2dbf7a65d4c8251b6"
+        },
+        {
+          "path": "procurement/tests/test_audit_private_research_browser.py",
+          "sha": "1e8761780377df7965451cae4fe896890f9e4c21",
+          "mode": "100644",
+          "bytes": 74343,
+          "sha256": "3c73fb88e85bb56ba5988ee40b358bd6352e4fd50d52866cd4979fe472453ae9"
+        },
+        {
+          "path": "procurement/tools/audit_private_research_browser.mjs",
+          "sha": "286358400f9080932b75c7a699324151362f0273",
+          "mode": "100644",
+          "bytes": 50962,
+          "sha256": "3b98acb158b6de2dc5000b4418004ed8d85ca61e2b72e6d9e9e3aa913fda41e9"
+        }
+      ]
+    },
+    {
+      "commit": "fb0923c6073b45583cda7f048dc174c103eeae3c",
+      "parent": "c48f8d3f8583556c91c327febb1d2e1f586a4332",
+      "basetree": "499cf5ea003d245d685a524e10a8068f87d87a32",
+      "tree": "a1d5ba9b61623dbf798aec2a0183afe443e4a8a0",
+      "added": 170,
+      "scan": "no detected matches in additions",
+      "files": [
+        {
+          "path": "docs/superpowers/plans/2026-10-10-hosted-synthetic-acceptance-plan.md",
+          "sha": "94c40cc3cfab7bd482cd40bc890b6ec27ccc1aac",
+          "mode": "100644",
+          "bytes": 20711,
+          "sha256": "c5d94a3a92592d8c6751cc686019ab170e306d93c04090929cb051aa4e63cd87"
+        },
+        {
+          "path": "procurement/src/procurement_os/staging_research_release.py",
+          "sha": "40133e3a47e78b3c1974272fdaf146a4104ac8de",
+          "mode": "100644",
+          "bytes": 48470,
+          "sha256": "97a5c15c48cd66b646302bd6f7764e65ab842deb6b6a9be462a14a21ecb2ad2a"
+        },
+        {
+          "path": "procurement/tests/test_persistent_mapping_foundation_contract.py",
+          "sha": "06134726a448703713afaf1dec3c9e73627868da",
+          "mode": "100644",
+          "bytes": 45057,
+          "sha256": "4632634562028e79f5e3fb1e3a53a16632b7234ba874a08c01b43f74eab9785f"
+        },
+        {
+          "path": "procurement/tests/test_staging_research_release.py",
+          "sha": "94c0d22118b5f3a65623766f414a8818b2562b7c",
+          "mode": "100644",
+          "bytes": 54287,
+          "sha256": "ad70d65fbd9cf1dce5acdf97e95107f113df0cb4f2f2baac69669b26b8c27b78"
+        },
+        {
+          "path": "procurement/tests/test_supplier_format_conformance.py",
+          "sha": "e810c5d0d3b1a69467fcadcf297bf0a39ef2a2af",
+          "mode": "100644",
+          "bytes": 11241,
+          "sha256": "5ceb80f0fd1866131710eb278780d1dfa459f7108ecb5aabf26b76427a1f2ff5"
+        },
+        {
+          "path": "procurement/tools/run_tests.py",
+          "sha": "1641d16bacc2e50511d23eb82f381ed0e6f4dbc6",
+          "mode": "100755",
+          "bytes": 18071,
+          "sha256": "5bc9115607af454603ab01b29fb2cff05599085c95dc77f24035fb19d97135fe"
+        }
+      ]
+    }
+  ],
+  "prior_evidence": [
+    {
+      "name": "dec18-order-desk-evidence.json",
+      "sha256": "bfe8f574f3c2e1edb195a35ba42aaf14f283ed2403778098d8f076eb615bc1b8"
+    },
+    {
+      "name": "dec18-order-desk-review.md",
+      "sha256": "c9a1c052a96e6591e865dae2a063fb936470b83bd0444657fca2a70041e26d6c"
+    },
+    {
+      "name": "nov3-status-evidence.json",
+      "sha256": "e99d124ae4aad300562051489a47ac37597cb4cb2c15b63cbe458b1bf0c8037c"
+    },
+    {
+      "name": "dec18-public-input-recovery.json",
+      "sha256": "2b05fd9340e669cda30982037ca87c7a4ae0598d1dd6889db6f1ddbe876e41f0"
+    },
+    {
+      "name": "nov3-storage-access-and-authority.json",
+      "sha256": "df6f152aab285387b506b6b62591db0defacfb62aa41f9b57931e16846da86d8"
+    },
+    {
+      "name": "findings.json",
+      "sha256": "5beb2348d29834a7a395a6f5d3be9beab645f612f0410b7af320f16872495f8b"
+    }
+  ],
+  "environment": {
+    "runtime": "CPython 3.13.5, PostgreSQL 16.14, locked uv 0.12.3, Node 24.24.0",
+    "scope": "Disposable loopback synthetic fixtures only. Unprivileged. Independent runs overlap. Counts must not be added.",
+    "postgres": "Temporary UTC TCP test cluster, database procurement_test. Application demos used the previous local pg_ctl adapter for TCP without a filesystem socket. Authoritative child fixture commands were not adapted.",
+    "browser": "Purchasing demos used Chromium 143.0.7499.0 and the new checkout used Chromium 156.0.8078.79. Full runs used the same 156 build from a local Debian headless shell extraction. The four-method private browser subset also ran on Chromium 158.0.8127.0.",
+    "validation": "Each published material tree was checked against staged bytes and then fetched from the isolated branch. Evidence-only commits receive no test verdict."
+  },
+  "diagnostics_during_development": [
+    {
+      "check": "resume-base",
+      "purpose": "Baseline checks before extending the reconnect cases.",
+      "executed": 4,
+      "passes": 4,
+      "failures": 0,
+      "errors": 0,
+      "seconds": "5.232",
+      "local_log_sha256": "0d53872dfe43be2e432eede70583ec2b99a54e7eb7ff0854c0f50097c9e83f6d"
+    },
+    {
+      "check": "clock-red",
+      "purpose": "Prior behavior under the new assertions. Both ordinary and selected-offer retries reported conflicting frozen inputs for the same data, alongside three failed clock assertions.",
+      "executed": 7,
+      "passes": 2,
+      "failures": 3,
+      "errors": 2,
+      "seconds": "5.616",
+      "local_log_sha256": "b18ce98bf83780036c36286ac54711da4ccd0691be18a6c693410a5451b18660",
+      "failed_or_errored_methods": [
+        "test_selected_nonlowest_noncheapest_offer_drives_monday_and_snapshot_ladder",
+        "test_zone_change_replays_review_build_and_packet_without_rewriting_history",
+        "test_desk_clock_round_trip_preserves_the_instant_and_refuses_real_drift",
+        "test_new_capture_after_reconnect_still_blocks_review",
+        "test_failed_clock_read_restores_the_session_and_leaves_no_run"
+      ]
+    },
+    {
+      "check": "clock-1",
+      "purpose": "Focused repairs.",
+      "executed": 7,
+      "passes": 7,
+      "failures": 0,
+      "errors": 0,
+      "seconds": "6.410",
+      "local_log_sha256": "d51d05a26ee39eafff9cd159189d9844e555be03c8e576892936f2054a55b4f0"
+    },
+    {
+      "check": "clock-ny",
+      "purpose": "With the New York database zone including stock and replay cases.",
+      "executed": 10,
+      "passes": 10,
+      "failures": 0,
+      "errors": 0,
+      "seconds": "7.683",
+      "local_log_sha256": "80c0b9f85ee53e3933653a36e7fe4704d621643688df5e7818018c7aca72e5da"
+    },
+    {
+      "check": "reconnect-focus",
+      "purpose": "Two assertions still referred to 2813 after five new methods.",
+      "executed": 270,
+      "passes": 268,
+      "failures": 2,
+      "errors": 0,
+      "seconds": "115.974",
+      "local_log_sha256": "572df9d3d734a6f9199a57dac214c92c4a31cae5c96aec9b1b1ff957a96381e4",
+      "failed_or_errored_methods": [
+        "test_persistent_mapping_modules_are_registered_at_exact_discovery_floors",
+        "test_presence_comparison_and_new_module_floor_fail_closed"
+      ]
+    },
+    {
+      "check": "floors-repaired",
+      "purpose": "Updated both exact count assertions to 2818.",
+      "executed": 2,
+      "passes": 2,
+      "failures": 0,
+      "errors": 0,
+      "seconds": "1.733",
+      "local_log_sha256": "9cc1be6325036b7674683dda2b01271d4043c7b4e9788b63c1bf8800a3f56776"
+    },
+    {
+      "check": "pick-red",
+      "purpose": "Pre-fix product selection, open blocker and quoted case display regressions.",
+      "executed": 6,
+      "passes": 2,
+      "failures": 3,
+      "errors": 1,
+      "seconds": "4.224",
+      "local_log_sha256": "d275c758d944a1eece2847687e5a6e363602a99da3f7680ce0094e46d4d1ff4a",
+      "failed_or_errored_methods": [
+        "test_desk_keeps_blockers_separate_from_reviewed_items",
+        "test_picker_checks_identity_excludes_unavailable_items_and_preserves_manual_entry",
+        "test_picker_cannot_read_catalog_or_prepare_without_synthetic_attestation",
+        "test_desk_draft_preview_binds_display_lines_to_vendor_and_decision"
+      ]
+    },
+    {
+      "check": "pick-1",
+      "purpose": "Focused picker and display cases.",
+      "executed": 6,
+      "passes": 6,
+      "failures": 0,
+      "errors": 0,
+      "seconds": "4.109",
+      "local_log_sha256": "fb09d76dc0dfe2b0e2b874b3fcdc25e9519bde9b8cb82cf9711af2bb9eea8c84"
+    },
+    {
+      "check": "pick-2",
+      "purpose": "Included locked re-check under the synthetic selected-offer path.",
+      "executed": 9,
+      "passes": 9,
+      "failures": 0,
+      "errors": 0,
+      "seconds": "7.304",
+      "local_log_sha256": "9e3dd3de99b28146c098aef3ecd7ccb2534614ccc5825669e95f10541f4fe9ec"
+    },
+    {
+      "check": "chrome-158",
+      "purpose": "Before fixing the private browser audit. Nested worker and popup reached the 300 second process timeout.",
+      "executed": 1,
+      "passes": 0,
+      "failures": 0,
+      "errors": 1,
+      "seconds": "302.116",
+      "local_log_sha256": "235e76c27a01dfa2aabd46b0d3d5e712125a3e46b65c9ac70085c17bc85f745f",
+      "failed_or_errored_methods": [
+        "test_all_target_guard_blocks_nested_worker_second_listener_popup_and_timers"
+      ]
+    },
+    {
+      "check": "new-popup",
+      "purpose": "Same nested-target method with the additional blocked popup check.",
+      "executed": 1,
+      "passes": 1,
+      "failures": 0,
+      "errors": 0,
+      "seconds": "4.043",
+      "local_log_sha256": "0bdf8b814afd08647efcf0d0fa52d80f8bce5d209668d2ce26ec6c83f199fb20"
+    }
+  ],
+  "commands": {
+    "focused": "python -m unittest test_monday_workflow test_monday_forecast_retirement_postgres test_selected_offer_consumption_postgres test_phase5_foundation_ui test_local_access test_hosted_synthetic_review_step test_hosted_synthetic_prepare_step test_hosted_synthetic_download test_staging_gateway test_persistent_mapping_foundation_contract test_supplier_format_conformance test_local_purchasing_candidate test_persistent_mapping_http",
+    "startup": "python -m unittest discover -s scripts/tests -p test_replit_production_start.py -v",
+    "authoritative": "bash scripts/procurement-tests",
+    "private_browser": "python -m unittest -v test_audit_private_research_browser",
+    "browser_subset": "python -m unittest -v test_audit_private_research_browser.PrivateResearchBrowserAuditTests.test_all_target_guard_blocks_nested_worker_second_listener_popup_and_timers test_audit_private_research_browser.PrivateResearchBrowserAuditTests.test_real_browser_rejects_auth_disabled_private_fixture test_audit_private_research_browser.PrivateResearchBrowserAuditTests.test_real_chromium_cdp_against_synthetic_read_only_fixture test_audit_private_research_browser.PrivateResearchBrowserAuditTests.test_node_script_is_dependency_free_and_syntax_valid",
+    "fixtures": "Use the locked environment and a disposable loopback PostgreSQL 16 test database. The ordinary database test helper requires a test suffix. Keep trust and source checks enabled.",
+    "cleanup_and_neighbors": "python -m unittest -v test_staging_research_release.StagingResearchReleaseTests.test_second_directory_failure_removes_only_the_first_allocation test_staging_research_release.StagingResearchReleaseTests.test_early_refusal_and_one_cleanup_failure_remove_both_roots test_staging_research_release.StagingResearchReleaseTests.test_persistent_control_failure_still_removes_unpublished_payload test_staging_research_release.StagingResearchReleaseTests.test_cleanup_retry_refuses_replaced_directory_and_preserves_sibling test_staging_research_release.StagingResearchReleaseTests.test_cleanup_failure_occurs_before_irreversible_promotion test_staging_research_release.StagingResearchReleaseTests.test_bundle_failure_leaves_no_partial_release test_staging_research_release.StagingResearchReleaseTests.test_recovery_retries_after_cleanup_normalized_a_0755_directory test_staging_research_release.StagingResearchReleaseTests.test_recovery_never_touches_published_release_parent test_staging_research_release.StagingResearchReleaseTests.test_existing_release_is_never_replaced test_staging_research_materializer test_staging_research_transfer test_persistent_mapping_foundation_contract test_supplier_format_conformance"
+  },
+  "checks_by_material_commit": {
+    "2c5e6ef6be338dee425f72016e879b4e7ba53384": {
+      "focused": {
+        "executed": 270,
+        "passes": 270,
+        "failures": 0,
+        "errors": 0,
+        "seconds": "128.396",
+        "local_log_sha256": "6b9817dafa8713e4bbcfa3d698debf50836701de187abd3626a7f94067425161"
+      },
+      "startup": {
+        "executed": 10,
+        "passes": 10,
+        "failures": 0,
+        "errors": 0,
+        "seconds": "0.003",
+        "local_log_sha256": "6f1aee17904511979dbbb3f1f548c5fb00c5a00c523f88644ec27d2cdd758ae7"
+      },
+      "monday_floor": 71,
+      "global_floor": 2818
+    },
+    "371a2c4575627f9115539b2407363e255b9e967d": {
+      "focused": {
+        "executed": 272,
+        "passes": 272,
+        "failures": 0,
+        "errors": 0,
+        "seconds": "111.008",
+        "local_log_sha256": "dbc4393d586f6640efa47cc702c5e1733024f48b151c719a4bbb34bb7b754df2"
+      },
+      "startup": {
+        "executed": 10,
+        "passes": 10,
+        "failures": 0,
+        "errors": 0,
+        "seconds": "0.004",
+        "local_log_sha256": "8cbc2321289aad482131291f1375331b42ef87afbd8e2b0aeabd20b734d71193"
+      },
+      "monday_floor": 73,
+      "global_floor": 2820
+    },
+    "c48f8d3f8583556c91c327febb1d2e1f586a4332": {
+      "startup": {
+        "executed": 10,
+        "passes": 10,
+        "failures": 0,
+        "errors": 0,
+        "seconds": "0.003",
+        "local_log_sha256": "6f1aee17904511979dbbb3f1f548c5fb00c5a00c523f88644ec27d2cdd758ae7"
+      },
+      "chromium_143_subset": {
+        "executed": 4,
+        "passes": 4,
+        "failures": 0,
+        "errors": 0,
+        "seconds": "12.544",
+        "local_log_sha256": "e0466b4621bc8b1a695ab02e2c17d89a3ac8cb1040edf2abd5bc2743792fd9cd"
+      },
+      "chromium_156_entire_browser_module": {
+        "executed": 17,
+        "passes": 15,
+        "failures": 0,
+        "errors": 2,
+        "seconds": "14.449",
+        "local_log_sha256": "0eae3a9d86a7186f07dcde1cad3e13a41f193da8fe94dff72875b848a1065665",
+        "failed_or_errored_methods": [
+          "test_source_binding_rejects_ignored_stale_bytecode",
+          "test_source_binding_rejects_missing_mismatched_dirty_and_changed_repo"
+        ]
+      },
+      "chromium_158_subset": {
+        "executed": 4,
+        "passes": 4,
+        "failures": 0,
+        "errors": 0,
+        "seconds": "12.489",
+        "local_log_sha256": "1e6712b1b004068497e74c244840b70ad31ca69bb26b3b29df9ca7352344186c"
+      },
+      "monday_floor": 73,
+      "global_floor": 2820
+    },
+    "fb0923c6073b45583cda7f048dc174c103eeae3c": {
+      "targeted": {
+        "executed": 9,
+        "passes": 9,
+        "failures": 0,
+        "errors": 0,
+        "seconds": "1.011",
+        "local_log_sha256": "9fae9477efab3af660b0801eaa8dd8ca37ffaa5fa6ca5d6607a3c18b97c6901b"
+      },
+      "focused_including_targeted": {
+        "executed": 44,
+        "passes": 44,
+        "failures": 0,
+        "errors": 0,
+        "seconds": "2.690",
+        "local_log_sha256": "e4f2a0707ab021e283af309d4d3bcbc2f38101eae8f799698c3a7fe85e55c858"
+      },
+      "startup": {
+        "executed": 10,
+        "passes": 10,
+        "failures": 0,
+        "errors": 0,
+        "seconds": "0.008",
+        "local_log_sha256": "969ab710430bfd3073f16f3d796b4b4a72ae442bc7d01ed47ef07a6be1e4bc18"
+      },
+      "staging_research_release_floor": 25,
+      "global_floor": 2824
+    }
+  },
+  "clock": {
+    "source": "2c5e6ef6be338dee425f72016e879b4e7ba53384",
+    "new_manifests": "UTC marker, canonical instant including nested evidence, restore SQL setting. Original business calendar and immutable fingerprints remain in force.",
+    "legacy_replay": "Loaded the original recommendations module from the baseline, checked byte for byte, with candidate dependencies in two synthetic schemas. The original fixtures used a fixed clock and the test retirement verifier. For both America/New_York and UTC, one prior run replays, original bytes and SHA-256 stay unchanged, two DRAFTs total 155.01, and Asia/Kathmandu validation refuses. This was a compatibility probe, not a full prior installation.",
+    "legacy_log_sha256": "faa578106c9649c62eb1c1f4571108211c5bd0e3ab57bad4f7fc1e5ffa5025d1"
+  },
+  "demos": {
+    "multi": {
+      "source": {
+        "commit": "371a2c4575627f9115539b2407363e255b9e967d",
+        "tree": "ea7ce9a46b9b914f8b7eaf1c026278244c4688fe"
+      },
+      "summary_sha256": "19087a93f4540cda51c2912648c986d81d3dcd922e2d3fe13f3b135f1eace574",
+      "browser": {
+        "multivendor": {
+          "assertions_passed": 87,
+          "console_errors": 0,
+          "runtime_exceptions": 0
+        },
+        "multivendor_recovery": {
+          "assertions_passed": 22,
+          "console_errors": 0,
+          "runtime_exceptions": 0
+        },
+        "multivendor_recovery_restart": {
+          "assertions_passed": 22,
+          "console_errors": 0,
+          "runtime_exceptions": 0
+        },
+        "multivendor_restart": {
+          "assertions_passed": 22,
+          "console_errors": 0,
+          "runtime_exceptions": 0
+        },
+        "price": {
+          "assertions_passed": 19,
+          "console_errors": 0,
+          "runtime_exceptions": 0
+        }
+      },
+      "profile": "development-forecast-v2",
+      "loopback_only": true,
+      "source_equals_recovery": true,
+      "different_physical_cluster": true,
+      "restored_state_sha256": "7f9dde8814f496f10a3c928afc2de2116c859ef6fb5a2dacb33634fad0963f17",
+      "input_fingerprint": "f13004a1445e23ce7394000cfacc31ac27ac6ee0cd6732c2c26b787780b6a71e",
+      "stage": "PACKET_BUILT",
+      "counts": {
+        "mapping_batches": 3,
+        "candidates": 7,
+        "mapping_decisions": 7,
+        "selection_events": 5,
+        "selection_heads": 5,
+        "recommendations": 4,
+        "vendor_drafts": 2,
+        "draft_lines": 3,
+        "artifacts": 3
+      },
+      "forecasts": [
+        {
+          "baseline_replenishment_units": "34.0000",
+          "demand_regime": "REGULAR",
+          "evidence_sha256": "fb25641b60058084569941b336b2b80b04a012d879dde8372df55847073557ce",
+          "horizon_days": 17,
+          "method_version": "DEVELOPMENT_ROLLING_ORIGIN_V2",
+          "point_forecast_units": "34.0000",
+          "protection_units": "0.0000",
+          "recommended_cases": 6,
+          "recommended_loose_units": 0,
+          "recommended_units": 36,
+          "selected_model": "NAIVE",
+          "variant_id": "1001",
+          "xyz_class": "X"
+        },
+        {
+          "baseline_replenishment_units": "4.0000",
+          "demand_regime": "REGULAR",
+          "evidence_sha256": "ff67c3fc6399ebecc0624208e635421fdd913040690595a1a8def9dab89f2cc9",
+          "horizon_days": 3,
+          "method_version": "DEVELOPMENT_ROLLING_ORIGIN_V2",
+          "point_forecast_units": "4.0000",
+          "protection_units": "0.0000",
+          "recommended_cases": 1,
+          "recommended_loose_units": 0,
+          "recommended_units": 4,
+          "selected_model": "SEASONAL_NAIVE",
+          "variant_id": "4001",
+          "xyz_class": "X"
+        },
+        {
+          "baseline_replenishment_units": "4.0000",
+          "demand_regime": "REGULAR",
+          "evidence_sha256": "ff67c3fc6399ebecc0624208e635421fdd913040690595a1a8def9dab89f2cc9",
+          "horizon_days": 3,
+          "method_version": "DEVELOPMENT_ROLLING_ORIGIN_V2",
+          "point_forecast_units": "4.0000",
+          "protection_units": "0.0000",
+          "recommended_cases": 1,
+          "recommended_loose_units": 0,
+          "recommended_units": 4,
+          "selected_model": "SEASONAL_NAIVE",
+          "variant_id": "4002",
+          "xyz_class": "X"
+        },
+        {
+          "baseline_replenishment_units": "0.0000",
+          "demand_regime": "REGULAR",
+          "evidence_sha256": "092951520ffde26a7ec2556705c6071302b0062830c2195f3a60c66c41c6fb37",
+          "horizon_days": 3,
+          "method_version": "DEVELOPMENT_ROLLING_ORIGIN_V2",
+          "point_forecast_units": "6.0000",
+          "protection_units": "0.0000",
+          "recommended_cases": 0,
+          "recommended_loose_units": 0,
+          "recommended_units": 0,
+          "selected_model": "NAIVE",
+          "variant_id": "4005",
+          "xyz_class": "X"
+        }
+      ],
+      "exclusions": [
+        [
+          "4003",
+          "ROUTINE_SELECTED_OFFER_HEAD_REQUIRED",
+          "ACKNOWLEDGE_AND_EXCLUDE"
+        ],
+        [
+          "4004",
+          "LOOSE_UNIT_FEE_SEMANTICS_UNCONFIRMED",
+          "ACKNOWLEDGE_AND_EXCLUDE"
+        ]
+      ],
+      "review_decisions": [
+        [
+          "1001",
+          "ACCEPT"
+        ],
+        [
+          "4001",
+          "EDIT_QUANTITY"
+        ],
+        [
+          "4002",
+          "ACCEPT"
+        ],
+        [
+          "4005",
+          "REJECT"
+        ]
+      ],
+      "draft_line_fields": [
+        "variant_id",
+        "cases",
+        "loose_units",
+        "line_total"
+      ],
+      "draft_lines": [
+        [
+          "1001",
+          "6.0000",
+          "0.0000",
+          "180.00"
+        ],
+        [
+          "4001",
+          "2.0000",
+          "0.0000",
+          "84.00"
+        ],
+        [
+          "4002",
+          "1.0000",
+          "0.0000",
+          "18.00"
+        ]
+      ],
+      "vendor_fields": [
+        "synthetic_vendor",
+        "merchandise",
+        "fees",
+        "draft_total",
+        "line_count"
+      ],
+      "vendors": [
+        [
+          "Synthetic Southern",
+          "180.00",
+          "0.00",
+          "180.00",
+          1
+        ],
+        [
+          "Synthetic Western Acceptance",
+          "102.00",
+          "7.00",
+          "109.00",
+          2
+        ]
+      ],
+      "totals": {
+        "fees": "7.00",
+        "merchandise": "282.00",
+        "total": "289.00"
+      },
+      "packet_member_count": 14,
+      "artifacts": [
+        {
+          "type": "EMERGENCY_REVIEW_PACKET",
+          "bytes": 285681,
+          "sha256": "26b21fb20d50b6e0fdaa8a0d13a6d9b25a7121a1bc9fc195bb0443dc8aaac1a1",
+          "matching_downloads": 4
+        },
+        {
+          "type": "VENDOR_INTERNAL_CSV",
+          "bytes": 1176,
+          "sha256": "ea2ed6098e807cf03e6258c669b7b35e6ed19065894c9cfaa222ca9161b004c8",
+          "matching_downloads": 4
+        },
+        {
+          "type": "VENDOR_INTERNAL_CSV",
+          "bytes": 1816,
+          "sha256": "a896e19c82c0790352543957da5ab25167f774ff390d2c49b6591e73e0ad9081",
+          "matching_downloads": 4
+        }
+      ],
+      "limitations": [
+        "138-day development fixture. Low confidence and limited availability coverage.",
+        "Southern uses the synthetic replacement book. Western uses the fixture baseline.",
+        "Internal CSV only. No Shopify import validation."
+      ]
+    },
+    "single": {
+      "source": {
+        "commit": "371a2c4575627f9115539b2407363e255b9e967d",
+        "tree": "ea7ce9a46b9b914f8b7eaf1c026278244c4688fe"
+      },
+      "summary_sha256": "0f110e5dc54a57b1bc982492974fc41e1eb5a115a55140ee8aeaef1c9dcdcfc9",
+      "browser": {
+        "phase1": {
+          "assertions_passed": 167,
+          "console_errors": 0,
+          "runtime_exceptions": 0
+        },
+        "phase2": {
+          "assertions_passed": 24,
+          "console_errors": 0,
+          "runtime_exceptions": 0
+        },
+        "price": {
+          "assertions_passed": 19,
+          "console_errors": 0,
+          "runtime_exceptions": 0
+        }
+      },
+      "state_sha256": "6869c2fa4d755828af385e5a58b5ff6a48a9c622ebd08a933a38e9cd70eacccb",
+      "packet_members": 12,
+      "draft_only": {
+        "drafts": 1,
+        "non_drafts": 0
+      },
+      "merchandise": "60.00",
+      "total": "60.00",
+      "cases": "2",
+      "case_price": "30.0000",
+      "spoof_actor_persisted_rows": 0,
+      "release": false,
+      "shopify_calls": 0,
+      "checks": [
+        "Retire the unbuilt V1 fixture only after confirmation",
+        "Recover the business date with a distinct V2 run",
+        "Unresolved item excluded only from the test run",
+        "Material edit confirmed separately with the exact break tier",
+        "Replay and authenticated restart preserve state and artifact hashes"
+      ],
+      "shadow_date": "2026-12-18",
+      "shadow": "SELECTED_ACTIVE / LEGACY_HAS_MULTIPLE_ACTIVE_STANDARD",
+      "cutover": false
+    },
+    "picker": "Seven synthetic choices. Six selected by the browser using checkboxes. No manual IDs entered."
+  },
+  "picker_validation": {
+    "source": "371a2c4575627f9115539b2407363e255b9e967d",
+    "local_log_sha256": "8a5ca4fe64bd1dacd05ad85794884a40fef53916ca29093eda9694eec832ca89",
+    "widths_css_px": [
+      320,
+      390,
+      1280
+    ],
+    "visible_choices": 7,
+    "selected": 2,
+    "manual_field_initially_empty": true,
+    "refusals": {
+      "403": "invalid review token",
+      "400": "mixed input",
+      "409": "stale choice"
+    },
+    "state_unchanged": true,
+    "page_errors_or_external_requests": 0,
+    "limitation": "Only explicitly attested synthetic selected-offer mode, no more than 100 current live products. Larger lists use manual exact IDs. No inferred product mappings."
+  },
+  "gateway_validation": {
+    "source": "c48f8d3f8583556c91c327febb1d2e1f586a4332",
+    "local_log_sha256": "f0da3fc319134b5fa20be32a7f6494c6046a20f10661bddf2f0487aba6ffa849",
+    "scope": "Actual Monday form renderer, authenticated staging gateway and assertion verifier with synthetic recording transport. No hosted worker or HTTP deployment.",
+    "selections_fields_bytes": [
+      [
+        0,
+        5,
+        181
+      ],
+      [
+        7,
+        12,
+        730
+      ],
+      [
+        100,
+        105,
+        8170
+      ]
+    ],
+    "checks": "Manual IDs and checked products retained exact signed body and repeated values. All 9 invalid missing or repeated CSRF or bad-origin submissions blocked before forwarding."
+  },
+  "reconnect_browser": [
+    {
+      "source": "2c5e6ef6be338dee425f72016e879b4e7ba53384",
+      "scope": "Widths 320, 390 and 1280. Altered ACCEPT refused at preview and at confirmation. Checked replay after build.",
+      "fixture": "Real Uvicorn and Chromium. Monday synthetic fixture and clock with injected test schema, disposable storage and connection factory rotating zones. Exact manual Variant IDs. Independent of the six-product picker run.",
+      "connections": 23,
+      "zones": [
+        "America/New_York",
+        "Asia/Kathmandu",
+        "UTC",
+        "America/Los_Angeles",
+        "Pacific/Auckland"
+      ],
+      "decisions": 2,
+      "vendors": 2,
+      "drafts": 2,
+      "case_quote": "10.0100",
+      "edited_case_and_two_loose": "140.00",
+      "merchandise": "150.01",
+      "fee": "5.00",
+      "total": "155.01",
+      "packet_members": 13,
+      "download_sha256_and_bytes": [
+        [
+          "43e42d5fe013e4a0a0335bae4e1fc9b68722acfb9a674accc9a0dd0914595bdd",
+          19450
+        ],
+        [
+          "9fb2b203dfb3da385086ed2f735429c4edb550ed7baea9f20faa97820f59db2d",
+          1159
+        ],
+        [
+          "ebb3215987ab757a4236260871e694dbd0e59e9f8f6d7943644e35a86329cb50",
+          1171
+        ]
+      ],
+      "local_log_sha256": "a17208124604e818d80bb74228a2cb24afcae0ee02309ee27c55a04b09b69cd7"
+    },
+    {
+      "source": "c48f8d3f8583556c91c327febb1d2e1f586a4332",
+      "scope": "Two independently signed-in touch contexts at 390 and 320 CSS px. Duplicate preparation and identical confirmation returned the same run. After a separately confirmed material edit the other open ACCEPT failed with 409. Both open draft previews submitted. No additional orders. Both sessions downloaded the same files.",
+      "fixture": "Real Uvicorn and Chromium. Monday synthetic fixture and clock with injected test schema, disposable storage and connection factory rotating zones. Exact manual Variant IDs. Independent of the six-product picker run.",
+      "connections": 31,
+      "zones": [
+        "America/New_York",
+        "Asia/Kathmandu",
+        "UTC",
+        "America/Los_Angeles",
+        "Pacific/Auckland"
+      ],
+      "decisions": 2,
+      "vendors": 2,
+      "drafts": 2,
+      "case_quote": "10.0100",
+      "edited_case_and_two_loose": "140.00",
+      "merchandise": "150.01",
+      "fee": "5.00",
+      "total": "155.01",
+      "packet_members": 13,
+      "download_sha256_and_bytes": [
+        [
+          "44cc335af90babb46f5cfff7b3c740e0a4dbe788f226b139900f9af21be4865c",
+          1159
+        ],
+        [
+          "7ffc1146cf284ae4d5d21334c58b564258541b6fc23b267e5b6b25bb71ca60e9",
+          19495
+        ],
+        [
+          "d261ccb6e9fde04b8d478a3643666b35c91557faaef19590a824dac6cafda4ab",
+          1171
+        ]
+      ],
+      "local_log_sha256": "13e072da6ccd6ad047adce1db11a8db38605e2104ff00006bb8c7a1da6d3a3a7"
+    }
+  ],
+  "private_browser_diagnostics": {
+    "source": "c48f8d3f8583556c91c327febb1d2e1f586a4332",
+    "stage": "Synthetic CDP only",
+    "before": "A new page inherited a locked socket blocker and the second installation raised a property-redefinition exception. A diagnostic reusing only the original function then reached the separate paused page and stalled on Network.enable.",
+    "intermediate": "Instrumented trace had a 25 second fail-only diagnostic cutoff. Opening a blank target then navigating after guard verification completed the diagnostic in 4.035s. Production audit deadlines and required assertion catalog remain unchanged.",
+    "after": "Same-audit lexical identity and fixed descriptor checked before reuse. The deliberate live disconnect still fails the audit as required. Empty second listener, blocked popup timer, worker timer and socket activity checked. Two trusted Git errors remain in the full 17-method module.",
+    "scope": "Synthetic real browser checks and a separate disposable Node VM control. No private workspace accessed.",
+    "vm_checks": "Verified fresh install and same-realm reuse, reporting and refusal of socket attempts. Another audit, absent reporter, locked lookalike and mutable descriptors cannot pass the same check.",
+    "diagnostic_log_hashes": {
+      "nested-methods2": "39ceecbf88b156499062c0c11f494bf43b30eb90c3325ac6a10e1765c57e403a",
+      "nested-probe": "78553abfb7c2f84d42c40eceafea0ccad996bfbf0e3c45fcd5d24f547e6be84e",
+      "nested-blank": "0f15f8b412f9364ea41628fd5e063f3d624833a1ee566fb426ca9cb1bcc161d9",
+      "socket-assert": "8e6a21658709924f59b9c38de3dae7d2a9eb137402d236a78fe935b7fbef6a3b"
+    }
+  },
+  "review_boundaries": [
+    "Internal writer validation only. No callable independent Claude or specialist session. Existing findings stay attached to their own exact targets.",
+    "Hosted proof, commercial readiness and real purchasing remain blocked. No new workflow dispatch, deployment, merge, price promotion, or live Shopify action. No native installation or private inputs.",
+    "Prior storage authorization retained. Volatile local evidence only. Zero transferred and no fresh remote download verified. No change to the paused canonical phase."
+  ],
+  "ci_readback": [
+    {
+      "commit": "2c5e6ef6be338dee425f72016e879b4e7ba53384",
+      "push": 0,
+      "pull_request": 0,
+      "statuses": 0
+    },
+    {
+      "commit": "371a2c4575627f9115539b2407363e255b9e967d",
+      "push": 0,
+      "pull_request": 0,
+      "statuses": 0
+    },
+    {
+      "commit": "c48f8d3f8583556c91c327febb1d2e1f586a4332",
+      "push": 0,
+      "pull_request": 0,
+      "statuses": 0
+    },
+    {
+      "commit": "fb0923c6073b45583cda7f048dc174c103eeae3c",
+      "push": 0,
+      "pull_request": 0,
+      "statuses": 0
+    }
+  ],
+  "cleanup_diagnostics": {
+    "parent": "c48f8d3f8583556c91c327febb1d2e1f586a4332",
+    "before": "On both earlier full runs the early source refusal followed by a deliberately failed control cleanup left both directories. Failure during the second allocation could also strand the first. The new focused regression cases failed before repair.",
+    "before_events": {
+      "executed": 9,
+      "passes": 4,
+      "failures": 5,
+      "errors": 1,
+      "non_passing_methods": 5,
+      "local_log_sha256": "f2195d49fdffb7f65ba46dd81cf4f21ae173d216bdb943dbbec595c1d24f97df",
+      "note": "Control and release subcases failed under one method. This is a different test population from the prior full wrappers."
+    },
+    "after": "Only the original private directory may be retried. One open handle pins it across the retry and closes on exit. Cleanup failure stays visible even if the retry succeeds. An independent finalizer attempts to clean the unpublished payload. Permanent failure can leave the refused directory for existing guarded recovery. No operational recovery was invoked.",
+    "supplement": "Isolated directory probe on the final helper covered removal and replacement, symlink, moved directory, transient failure, and disappearance. No extra open descriptors remained. This check does not simulate a privileged installation.",
+    "probe_log_sha256": "cf299bac198aa95174abd9ed00fbb842054b7e186c339a3cce977a77bf1b2713",
+    "limit": "The existing cleanup test encounters the trusted Git refusal early on this host. Its cleanup result cannot establish successful pre-publication validation on a supported host."
+  },
+  "fresh_checkout_demo": {
+    "source": {
+      "commit": "fb0923c6073b45583cda7f048dc174c103eeae3c",
+      "tree": "a1d5ba9b61623dbf798aec2a0183afe443e4a8a0"
+    },
+    "summary_sha256": "95cc7d80c5e075f5d4d4ffb7802c96e8029062fecfcbafecb80b2c6c606019b1",
+    "browser": {
+      "multivendor": {
+        "assertions_passed": 87,
+        "console_errors": 0,
+        "runtime_exceptions": 0
+      },
+      "multivendor_recovery": {
+        "assertions_passed": 22,
+        "console_errors": 0,
+        "runtime_exceptions": 0
+      },
+      "multivendor_recovery_restart": {
+        "assertions_passed": 22,
+        "console_errors": 0,
+        "runtime_exceptions": 0
+      },
+      "multivendor_restart": {
+        "assertions_passed": 22,
+        "console_errors": 0,
+        "runtime_exceptions": 0
+      },
+      "price": {
+        "assertions_passed": 19,
+        "console_errors": 0,
+        "runtime_exceptions": 0
+      }
+    },
+    "profile": "development-forecast-v2",
+    "loopback_only": true,
+    "source_equals_recovery": true,
+    "different_physical_cluster": true,
+    "restored_state_sha256": "7693ea26e1e6de0c0d5c3883e0a29a0d894aceed17cf25ff3b310213e32e4414",
+    "input_fingerprint": "6d6f89320b1a19f2fba801bc4eb0e6c8eacf14263739ef11f84c58d6a913e70f",
+    "stage": "PACKET_BUILT",
+    "counts": {
+      "mapping_batches": 3,
+      "candidates": 7,
+      "mapping_decisions": 7,
+      "selection_events": 5,
+      "selection_heads": 5,
+      "recommendations": 4,
+      "vendor_drafts": 2,
+      "draft_lines": 3,
+      "artifacts": 3
+    },
+    "forecasts": [
+      {
+        "baseline_replenishment_units": "34.0000",
+        "demand_regime": "REGULAR",
+        "evidence_sha256": "fb25641b60058084569941b336b2b80b04a012d879dde8372df55847073557ce",
+        "horizon_days": 17,
+        "method_version": "DEVELOPMENT_ROLLING_ORIGIN_V2",
+        "point_forecast_units": "34.0000",
+        "protection_units": "0.0000",
+        "recommended_cases": 6,
+        "recommended_loose_units": 0,
+        "recommended_units": 36,
+        "selected_model": "NAIVE",
+        "variant_id": "1001",
+        "xyz_class": "X"
+      },
+      {
+        "baseline_replenishment_units": "4.0000",
+        "demand_regime": "REGULAR",
+        "evidence_sha256": "ff67c3fc6399ebecc0624208e635421fdd913040690595a1a8def9dab89f2cc9",
+        "horizon_days": 3,
+        "method_version": "DEVELOPMENT_ROLLING_ORIGIN_V2",
+        "point_forecast_units": "4.0000",
+        "protection_units": "0.0000",
+        "recommended_cases": 1,
+        "recommended_loose_units": 0,
+        "recommended_units": 4,
+        "selected_model": "SEASONAL_NAIVE",
+        "variant_id": "4001",
+        "xyz_class": "X"
+      },
+      {
+        "baseline_replenishment_units": "4.0000",
+        "demand_regime": "REGULAR",
+        "evidence_sha256": "ff67c3fc6399ebecc0624208e635421fdd913040690595a1a8def9dab89f2cc9",
+        "horizon_days": 3,
+        "method_version": "DEVELOPMENT_ROLLING_ORIGIN_V2",
+        "point_forecast_units": "4.0000",
+        "protection_units": "0.0000",
+        "recommended_cases": 1,
+        "recommended_loose_units": 0,
+        "recommended_units": 4,
+        "selected_model": "SEASONAL_NAIVE",
+        "variant_id": "4002",
+        "xyz_class": "X"
+      },
+      {
+        "baseline_replenishment_units": "0.0000",
+        "demand_regime": "REGULAR",
+        "evidence_sha256": "092951520ffde26a7ec2556705c6071302b0062830c2195f3a60c66c41c6fb37",
+        "horizon_days": 3,
+        "method_version": "DEVELOPMENT_ROLLING_ORIGIN_V2",
+        "point_forecast_units": "6.0000",
+        "protection_units": "0.0000",
+        "recommended_cases": 0,
+        "recommended_loose_units": 0,
+        "recommended_units": 0,
+        "selected_model": "NAIVE",
+        "variant_id": "4005",
+        "xyz_class": "X"
+      }
+    ],
+    "exclusions": [
+      [
+        "4003",
+        "ROUTINE_SELECTED_OFFER_HEAD_REQUIRED",
+        "ACKNOWLEDGE_AND_EXCLUDE"
+      ],
+      [
+        "4004",
+        "LOOSE_UNIT_FEE_SEMANTICS_UNCONFIRMED",
+        "ACKNOWLEDGE_AND_EXCLUDE"
+      ]
+    ],
+    "review_decisions": [
+      [
+        "1001",
+        "ACCEPT"
+      ],
+      [
+        "4001",
+        "EDIT_QUANTITY"
+      ],
+      [
+        "4002",
+        "ACCEPT"
+      ],
+      [
+        "4005",
+        "REJECT"
+      ]
+    ],
+    "draft_line_fields": [
+      "variant_id",
+      "cases",
+      "loose_units",
+      "line_total"
+    ],
+    "draft_lines": [
+      [
+        "1001",
+        "6.0000",
+        "0.0000",
+        "180.00"
+      ],
+      [
+        "4001",
+        "2.0000",
+        "0.0000",
+        "84.00"
+      ],
+      [
+        "4002",
+        "1.0000",
+        "0.0000",
+        "18.00"
+      ]
+    ],
+    "vendor_fields": [
+      "synthetic_vendor",
+      "merchandise",
+      "fees",
+      "draft_total",
+      "line_count"
+    ],
+    "vendors": [
+      [
+        "Synthetic Southern",
+        "180.00",
+        "0.00",
+        "180.00",
+        1
+      ],
+      [
+        "Synthetic Western Acceptance",
+        "102.00",
+        "7.00",
+        "109.00",
+        2
+      ]
+    ],
+    "totals": {
+      "fees": "7.00",
+      "merchandise": "282.00",
+      "total": "289.00"
+    },
+    "packet_member_count": 14,
+    "artifacts": [
+      {
+        "type": "EMERGENCY_REVIEW_PACKET",
+        "bytes": 285730,
+        "sha256": "eba3035a621c9edddf6d14298e7e735a35389dff1ddea93772ce16e4a3305bef",
+        "matching_downloads": 4
+      },
+      {
+        "type": "VENDOR_INTERNAL_CSV",
+        "bytes": 1176,
+        "sha256": "937dac471991de747498408234c3b285e6c9d7ecc94f27175f370a016f8930c3",
+        "matching_downloads": 4
+      },
+      {
+        "type": "VENDOR_INTERNAL_CSV",
+        "bytes": 1816,
+        "sha256": "ecfe231d039eeca5510d5970176ed05fcb85c3b21fef85be2827a0b6b5245e11",
+        "matching_downloads": 4
+      }
+    ],
+    "limitations": [
+      "138-day development fixture. Low confidence and limited availability coverage.",
+      "Southern uses the synthetic replacement book. Western uses the fixture baseline.",
+      "Internal CSV only. No Shopify import validation."
+    ],
+    "checkout": "Fresh Git clone and connectivity check at the material commit. New virtual environment from the frozen lock and existing local package cache. Chromium 156.0.8078.79. Same machine, loopback-only PostgreSQL via the local TCP adapter. No independent host or fresh task environment claimed.",
+    "comparison": "Six checkbox choices in the browser. Business counts, decisions, exclusions, line quantities, vendor economics, packet member count and all phase assertion counts match the separate Chromium 143 application run. Artifacts compared by digest within each run only."
+  },
+  "fresh_launch_note": "First shell command stopped on a syntax error before invoking the demo. The new working folder was checked empty before the corrected launch. All app checks reported here ran after that correction.",
+  "authoritative_runs": {
+    "371a2c4575627f9115539b2407363e255b9e967d": {
+      "summary": {
+        "discovered": 2820,
+        "executed": 2789,
+        "passes": 2748,
+        "failures": 18,
+        "errors": 29,
+        "skips": 0,
+        "expected_failures": 0,
+        "unexpected_successes": 0
+      },
+      "seconds": "1901.109",
+      "not_passed_methods": 41,
+      "setUpClass_errors_and_unexecuted_methods": {
+        "test_synthetic_staging_database.SyntheticStagingDatabasePostgresTests": [
+          "test_01_exact_transition_and_transactional_rollback",
+          "test_02_successor_reapplication_is_verified_noop",
+          "test_03_sql_assertion_rejects_missing_wrong_and_malformed_markers",
+          "test_04_transfer_provenance_is_required_by_both_attestations",
+          "test_05_runtime_has_only_the_exact_nonowner_authority",
+          "test_06_unrelated_database_role_and_objects_are_unchanged",
+          "test_07_runtime_backup_state_facade_matches_owner_projection",
+          "test_08_price_preflight_rechecks_full_target_attestation",
+          "test_09_runtime_backup_v2_price_apply_and_retry_attestation",
+          "test_10_restricted_runtime_completes_selected_price_draft_packet",
+          "test_11_fresh_mapping_write_connection_rechecks_full_attestation",
+          "test_12_unknown_commit_recovery_reattests_before_lookup",
+          "test_13_core_global_privilege_drift_fails_every_runtime_attestation",
+          "test_14_database_default_resists_cluster_replication_reload",
+          "test_15_deciding_write_rechecks_effective_postgres_safety",
+          "test_16_durability_settings_refuse_attestation_and_write",
+          "test_17_restart_only_corruption_and_prepared_xact_modes_refuse",
+          "test_18_shared_lifecycle_lock_excludes_two_real_sessions"
+        ],
+        "test_synthetic_staging_price_stage.SyntheticStagingPriceStagePostgresTests": [
+          "test_01_refusals_and_real_ambiguous_commit_recovery",
+          "test_02_exact_stage_replay_tamper_and_advanced_refusal"
+        ],
+        "test_synthetic_staging_transfer.SyntheticStagingTransferTests": [
+          "test_01_artifact_is_canonical_private_and_source_bound",
+          "test_02_dump_restore_crosses_distinct_cluster_system_identities",
+          "test_03_runtime_attestation_repeats_after_transfer",
+          "test_04_role_credentials_are_distinct_and_scram_authenticated",
+          "test_05_unexpected_destination_object_was_refused_before_restore",
+          "test_06_second_restore_is_refused_without_destructive_fallback",
+          "test_07_second_target_preparation_is_refused_without_reset",
+          "test_08_unrelated_destination_database_is_unchanged",
+          "test_09_wrong_or_noncanonical_manifest_digest_is_refused",
+          "test_10_manifest_and_dump_mutation_are_refused",
+          "test_11_custom_rule_and_final_hidden_schema_are_refused"
+        ]
+      },
+      "method_events": {
+        "test_audit_private_research_browser.PrivateResearchBrowserAuditTests.test_all_target_guard_blocks_nested_worker_second_listener_popup_and_timers": [
+          "ERROR"
+        ],
+        "test_audit_private_research_browser.PrivateResearchBrowserAuditTests.test_source_binding_rejects_ignored_stale_bytecode": [
+          "ERROR"
+        ],
+        "test_audit_private_research_browser.PrivateResearchBrowserAuditTests.test_source_binding_rejects_missing_mismatched_dirty_and_changed_repo": [
+          "ERROR"
+        ],
+        "test_audit_staging_purchasing_browser.AuditStagingPurchasingBrowserTests.test_node_driver_parses_and_does_not_persist_authenticated_html": [
+          "ERROR"
+        ],
+        "test_hosted_synthetic_account_preflight.AccountPreflightTests.test_real_local_git_rehearsal_matches_exact_commit_tree": [
+          "ERROR"
+        ],
+        "test_hosted_synthetic_account_preflight.AccountPreflightTests.test_rehearsal_reuse_refuses_changed_destination_identity": [
+          "ERROR"
+        ],
+        "test_hosted_synthetic_account_preflight.AccountPreflightTests.test_rehearsal_reuse_still_checks_candidate_access": [
+          "ERROR"
+        ],
+        "test_hosted_synthetic_account_preflight.AccountPreflightTests.test_rehearsal_reused_once_with_candidate_access_and_source_drift_checks": [
+          "ERROR"
+        ],
+        "test_staging_bootstrap.StagingBootstrapContractTests.test_listener_bind_failure_cleans_every_prior_socket": [
+          "ERROR"
+        ],
+        "test_staging_research_release.StagingResearchReleaseTests.test_complete_release_is_validated_then_published_once": [
+          "ERROR"
+        ],
+        "test_staging_research_release.StagingResearchReleaseTests.test_payload_hardlink_and_source_store_extra_fail_revalidation": [
+          "ERROR"
+        ],
+        "test_staging_research_release.StagingResearchReleaseTests.test_restart_revalidation_covers_payload_store_and_application": [
+          "ERROR"
+        ],
+        "test_staging_source_bundle.StagingSourceBundleTests.test_exact_bundle_installs_one_sealed_bare_store": [
+          "ERROR"
+        ],
+        "test_staging_source_bundle.StagingSourceBundleTests.test_hostile_inherited_git_configuration_is_ignored": [
+          "ERROR"
+        ],
+        "test_staging_supervisor.SupervisorChildTests.test_stale_socket_requires_proof_the_owned_process_is_dead": [
+          "ERROR"
+        ],
+        "test_staging_supervisor.SupervisorControlSocketTests.test_real_unix_control_socket_uses_kernel_peer_and_one_frame": [
+          "ERROR"
+        ],
+        "test_staging_worker_transport.RealUdsPeerIntegrationTests.test_programmatic_uvicorn_injects_kernel_peer_credentials": [
+          "ERROR"
+        ],
+        "test_staging_worker_transport.SocketContractTests.test_exact_private_unix_socket_contract_passes": [
+          "ERROR"
+        ],
+        "test_staging_worker_transport.SocketContractTests.test_wrong_mode_owner_type_or_symlink_is_refused": [
+          "ERROR"
+        ],
+        "test_staging_worker_transport.UnixWorkerTransportConstructionTests.test_worker_server_binds_descriptor_to_unique_current_endpoint": [
+          "ERROR"
+        ],
+        "test_staging_worker_transport.UnixWorkerTransportConstructionTests.test_worker_server_rejects_bound_only_path_replacement": [
+          "ERROR"
+        ],
+        "test_staging_worker_transport.UnixWorkerTransportConstructionTests.test_worker_server_rejects_bound_socket_that_is_not_listening": [
+          "ERROR"
+        ],
+        "test_staging_worker_transport.UnixWorkerTransportConstructionTests.test_worker_server_requires_exact_inherited_socket_contract": [
+          "ERROR"
+        ],
+        "test_staging_worker_transport.UnixWorkerTransportTests.test_exact_socket_request_forwards_only_bound_assertion": [
+          "ERROR"
+        ],
+        "test_staging_worker_transport.UnixWorkerTransportTests.test_peer_credentials_come_from_af_unix_socket": [
+          "ERROR"
+        ],
+        "test_staging_worker_transport.UnixWorkerTransportTests.test_tcp_socket_cannot_supply_worker_peer_credentials": [
+          "ERROR"
+        ],
+        "test_hosted_synthetic_account_preflight.AccountPreflightTests.test_copy_failure_refuses_without_source_permissions_change": [
+          "FAIL"
+        ],
+        "test_hosted_synthetic_workflow.HostedSyntheticWorkflowTests.test_owned_launch_drops_extra_descriptor_preserving_parent_and_assertion": [
+          "FAIL"
+        ],
+        "test_phase4_published_production_reconciliation.CorrectiveBootstrapTests.test_bootstrap_environment_cannot_select_preflight_mode": [
+          "FAIL"
+        ],
+        "test_phase4_published_production_reconciliation.CorrectiveBootstrapTests.test_bootstrap_forwards_only_the_exact_literal_preflight_flag": [
+          "FAIL"
+        ],
+        "test_phase4_published_production_reconciliation.CorrectiveBootstrapTests.test_bootstrap_two_argument_path_preserves_exact_normal_executor_argv": [
+          "FAIL"
+        ],
+        "test_phase4_published_production_reconciliation.CorrectiveBootstrapTests.test_dirty_fresh_clone_never_invokes_repository_python": [
+          "FAIL"
+        ],
+        "test_phase4_published_production_reconciliation.CorrectiveBootstrapTests.test_real_git_clone_ignores_hostile_inherited_configuration": [
+          "FAIL"
+        ],
+        "test_phase4_published_production_reconciliation.CorrectiveBootstrapTests.test_writable_nix_parent_fails_before_git_or_python": [
+          "FAIL"
+        ],
+        "test_staging_research_release.StagingResearchReleaseTests.test_bundle_source_is_rechecked_after_assembly": [
+          "FAIL"
+        ],
+        "test_staging_research_release.StagingResearchReleaseTests.test_cleanup_failure_occurs_before_irreversible_promotion": [
+          "FAIL"
+        ],
+        "test_staging_research_release.StagingResearchReleaseTests.test_every_git_commitment_is_revalidated_before_publication": [
+          "FAIL",
+          "FAIL",
+          "FAIL",
+          "FAIL"
+        ],
+        "test_staging_research_release.StagingResearchReleaseTests.test_host_source_is_rechecked_after_assembly": [
+          "FAIL"
+        ],
+        "test_staging_research_release.StagingResearchReleaseTests.test_post_commit_durability_error_reports_published_state": [
+          "FAIL"
+        ],
+        "test_staging_research_release.StagingResearchReleaseTests.test_public_stage_rechecks_image_at_publication_boundary": [
+          "FAIL"
+        ],
+        "test_staging_source_bundle.StagingSourceBundleTests.test_bundle_metadata_change_during_copy_fails_closed": [
+          "FAIL"
+        ]
+      },
+      "multiple_events": {
+        "test_staging_research_release.StagingResearchReleaseTests.test_every_git_commitment_is_revalidated_before_publication": 4
+      },
+      "local_log_sha256": "c6a06d26dfa104b95730b05c923429bc6823af62a3c1fbcd61e3130fcabb23c6",
+      "exit_status": 1,
+      "creation_mask": "0022",
+      "verified_module_passes_within_run": {
+        "test_monday_workflow": 73,
+        "test_monday_forecast_retirement_postgres": 9,
+        "test_selected_offer_consumption_postgres": 7,
+        "test_persistent_mapping_foundation_postgres": 39,
+        "test_price_book": 42,
+        "test_po_ledger": 35,
+        "test_supplier_mapping_review": 30,
+        "test_staging_gateway": 49,
+        "test_synthetic_price_replacement_postgres": 14
+      },
+      "unexecuted": 31
+    },
+    "c48f8d3f8583556c91c327febb1d2e1f586a4332": {
+      "summary": {
+        "discovered": 2820,
+        "executed": 2789,
+        "passes": 2749,
+        "failures": 18,
+        "errors": 28,
+        "skips": 0,
+        "expected_failures": 0,
+        "unexpected_successes": 0
+      },
+      "seconds": "1573.783",
+      "not_passed_methods": 40,
+      "setUpClass_errors_and_unexecuted_methods": {
+        "test_synthetic_staging_database.SyntheticStagingDatabasePostgresTests": [
+          "test_01_exact_transition_and_transactional_rollback",
+          "test_02_successor_reapplication_is_verified_noop",
+          "test_03_sql_assertion_rejects_missing_wrong_and_malformed_markers",
+          "test_04_transfer_provenance_is_required_by_both_attestations",
+          "test_05_runtime_has_only_the_exact_nonowner_authority",
+          "test_06_unrelated_database_role_and_objects_are_unchanged",
+          "test_07_runtime_backup_state_facade_matches_owner_projection",
+          "test_08_price_preflight_rechecks_full_target_attestation",
+          "test_09_runtime_backup_v2_price_apply_and_retry_attestation",
+          "test_10_restricted_runtime_completes_selected_price_draft_packet",
+          "test_11_fresh_mapping_write_connection_rechecks_full_attestation",
+          "test_12_unknown_commit_recovery_reattests_before_lookup",
+          "test_13_core_global_privilege_drift_fails_every_runtime_attestation",
+          "test_14_database_default_resists_cluster_replication_reload",
+          "test_15_deciding_write_rechecks_effective_postgres_safety",
+          "test_16_durability_settings_refuse_attestation_and_write",
+          "test_17_restart_only_corruption_and_prepared_xact_modes_refuse",
+          "test_18_shared_lifecycle_lock_excludes_two_real_sessions"
+        ],
+        "test_synthetic_staging_price_stage.SyntheticStagingPriceStagePostgresTests": [
+          "test_01_refusals_and_real_ambiguous_commit_recovery",
+          "test_02_exact_stage_replay_tamper_and_advanced_refusal"
+        ],
+        "test_synthetic_staging_transfer.SyntheticStagingTransferTests": [
+          "test_01_artifact_is_canonical_private_and_source_bound",
+          "test_02_dump_restore_crosses_distinct_cluster_system_identities",
+          "test_03_runtime_attestation_repeats_after_transfer",
+          "test_04_role_credentials_are_distinct_and_scram_authenticated",
+          "test_05_unexpected_destination_object_was_refused_before_restore",
+          "test_06_second_restore_is_refused_without_destructive_fallback",
+          "test_07_second_target_preparation_is_refused_without_reset",
+          "test_08_unrelated_destination_database_is_unchanged",
+          "test_09_wrong_or_noncanonical_manifest_digest_is_refused",
+          "test_10_manifest_and_dump_mutation_are_refused",
+          "test_11_custom_rule_and_final_hidden_schema_are_refused"
+        ]
+      },
+      "method_events": {
+        "test_audit_private_research_browser.PrivateResearchBrowserAuditTests.test_source_binding_rejects_ignored_stale_bytecode": [
+          "ERROR"
+        ],
+        "test_audit_private_research_browser.PrivateResearchBrowserAuditTests.test_source_binding_rejects_missing_mismatched_dirty_and_changed_repo": [
+          "ERROR"
+        ],
+        "test_audit_staging_purchasing_browser.AuditStagingPurchasingBrowserTests.test_node_driver_parses_and_does_not_persist_authenticated_html": [
+          "ERROR"
+        ],
+        "test_hosted_synthetic_account_preflight.AccountPreflightTests.test_real_local_git_rehearsal_matches_exact_commit_tree": [
+          "ERROR"
+        ],
+        "test_hosted_synthetic_account_preflight.AccountPreflightTests.test_rehearsal_reuse_refuses_changed_destination_identity": [
+          "ERROR"
+        ],
+        "test_hosted_synthetic_account_preflight.AccountPreflightTests.test_rehearsal_reuse_still_checks_candidate_access": [
+          "ERROR"
+        ],
+        "test_hosted_synthetic_account_preflight.AccountPreflightTests.test_rehearsal_reused_once_with_candidate_access_and_source_drift_checks": [
+          "ERROR"
+        ],
+        "test_staging_bootstrap.StagingBootstrapContractTests.test_listener_bind_failure_cleans_every_prior_socket": [
+          "ERROR"
+        ],
+        "test_staging_research_release.StagingResearchReleaseTests.test_complete_release_is_validated_then_published_once": [
+          "ERROR"
+        ],
+        "test_staging_research_release.StagingResearchReleaseTests.test_payload_hardlink_and_source_store_extra_fail_revalidation": [
+          "ERROR"
+        ],
+        "test_staging_research_release.StagingResearchReleaseTests.test_restart_revalidation_covers_payload_store_and_application": [
+          "ERROR"
+        ],
+        "test_staging_source_bundle.StagingSourceBundleTests.test_exact_bundle_installs_one_sealed_bare_store": [
+          "ERROR"
+        ],
+        "test_staging_source_bundle.StagingSourceBundleTests.test_hostile_inherited_git_configuration_is_ignored": [
+          "ERROR"
+        ],
+        "test_staging_supervisor.SupervisorChildTests.test_stale_socket_requires_proof_the_owned_process_is_dead": [
+          "ERROR"
+        ],
+        "test_staging_supervisor.SupervisorControlSocketTests.test_real_unix_control_socket_uses_kernel_peer_and_one_frame": [
+          "ERROR"
+        ],
+        "test_staging_worker_transport.RealUdsPeerIntegrationTests.test_programmatic_uvicorn_injects_kernel_peer_credentials": [
+          "ERROR"
+        ],
+        "test_staging_worker_transport.SocketContractTests.test_exact_private_unix_socket_contract_passes": [
+          "ERROR"
+        ],
+        "test_staging_worker_transport.SocketContractTests.test_wrong_mode_owner_type_or_symlink_is_refused": [
+          "ERROR"
+        ],
+        "test_staging_worker_transport.UnixWorkerTransportConstructionTests.test_worker_server_binds_descriptor_to_unique_current_endpoint": [
+          "ERROR"
+        ],
+        "test_staging_worker_transport.UnixWorkerTransportConstructionTests.test_worker_server_rejects_bound_only_path_replacement": [
+          "ERROR"
+        ],
+        "test_staging_worker_transport.UnixWorkerTransportConstructionTests.test_worker_server_rejects_bound_socket_that_is_not_listening": [
+          "ERROR"
+        ],
+        "test_staging_worker_transport.UnixWorkerTransportConstructionTests.test_worker_server_requires_exact_inherited_socket_contract": [
+          "ERROR"
+        ],
+        "test_staging_worker_transport.UnixWorkerTransportTests.test_exact_socket_request_forwards_only_bound_assertion": [
+          "ERROR"
+        ],
+        "test_staging_worker_transport.UnixWorkerTransportTests.test_peer_credentials_come_from_af_unix_socket": [
+          "ERROR"
+        ],
+        "test_staging_worker_transport.UnixWorkerTransportTests.test_tcp_socket_cannot_supply_worker_peer_credentials": [
+          "ERROR"
+        ],
+        "test_hosted_synthetic_account_preflight.AccountPreflightTests.test_copy_failure_refuses_without_source_permissions_change": [
+          "FAIL"
+        ],
+        "test_hosted_synthetic_workflow.HostedSyntheticWorkflowTests.test_owned_launch_drops_extra_descriptor_preserving_parent_and_assertion": [
+          "FAIL"
+        ],
+        "test_phase4_published_production_reconciliation.CorrectiveBootstrapTests.test_bootstrap_environment_cannot_select_preflight_mode": [
+          "FAIL"
+        ],
+        "test_phase4_published_production_reconciliation.CorrectiveBootstrapTests.test_bootstrap_forwards_only_the_exact_literal_preflight_flag": [
+          "FAIL"
+        ],
+        "test_phase4_published_production_reconciliation.CorrectiveBootstrapTests.test_bootstrap_two_argument_path_preserves_exact_normal_executor_argv": [
+          "FAIL"
+        ],
+        "test_phase4_published_production_reconciliation.CorrectiveBootstrapTests.test_dirty_fresh_clone_never_invokes_repository_python": [
+          "FAIL"
+        ],
+        "test_phase4_published_production_reconciliation.CorrectiveBootstrapTests.test_real_git_clone_ignores_hostile_inherited_configuration": [
+          "FAIL"
+        ],
+        "test_phase4_published_production_reconciliation.CorrectiveBootstrapTests.test_writable_nix_parent_fails_before_git_or_python": [
+          "FAIL"
+        ],
+        "test_staging_research_release.StagingResearchReleaseTests.test_bundle_source_is_rechecked_after_assembly": [
+          "FAIL"
+        ],
+        "test_staging_research_release.StagingResearchReleaseTests.test_cleanup_failure_occurs_before_irreversible_promotion": [
+          "FAIL"
+        ],
+        "test_staging_research_release.StagingResearchReleaseTests.test_every_git_commitment_is_revalidated_before_publication": [
+          "FAIL",
+          "FAIL",
+          "FAIL",
+          "FAIL"
+        ],
+        "test_staging_research_release.StagingResearchReleaseTests.test_host_source_is_rechecked_after_assembly": [
+          "FAIL"
+        ],
+        "test_staging_research_release.StagingResearchReleaseTests.test_post_commit_durability_error_reports_published_state": [
+          "FAIL"
+        ],
+        "test_staging_research_release.StagingResearchReleaseTests.test_public_stage_rechecks_image_at_publication_boundary": [
+          "FAIL"
+        ],
+        "test_staging_source_bundle.StagingSourceBundleTests.test_bundle_metadata_change_during_copy_fails_closed": [
+          "FAIL"
+        ]
+      },
+      "multiple_events": {
+        "test_staging_research_release.StagingResearchReleaseTests.test_every_git_commitment_is_revalidated_before_publication": 4
+      },
+      "local_log_sha256": "8de37cf1af90b62a350f2d6ac9997ff93a3a365c0c27e67e8f560986d6eca4af",
+      "exit_status": 1,
+      "creation_mask": "0022",
+      "verified_module_passes_within_run": {
+        "test_monday_workflow": 73,
+        "test_monday_forecast_retirement_postgres": 9,
+        "test_selected_offer_consumption_postgres": 7,
+        "test_persistent_mapping_foundation_postgres": 39,
+        "test_price_book": 42,
+        "test_po_ledger": 35,
+        "test_supplier_mapping_review": 30,
+        "test_staging_gateway": 49,
+        "test_synthetic_price_replacement_postgres": 14
+      },
+      "unexecuted": 31
+    },
+    "fb0923c6073b45583cda7f048dc174c103eeae3c": {
+      "summary": {
+        "discovered": 2824,
+        "executed": 2793,
+        "passes": 2754,
+        "failures": 17,
+        "errors": 28,
+        "skips": 0,
+        "expected_failures": 0,
+        "unexpected_successes": 0
+      },
+      "seconds": "1257.806",
+      "not_passed_methods": 39,
+      "setUpClass_errors_and_unexecuted_methods": {
+        "test_synthetic_staging_database.SyntheticStagingDatabasePostgresTests": [
+          "test_01_exact_transition_and_transactional_rollback",
+          "test_02_successor_reapplication_is_verified_noop",
+          "test_03_sql_assertion_rejects_missing_wrong_and_malformed_markers",
+          "test_04_transfer_provenance_is_required_by_both_attestations",
+          "test_05_runtime_has_only_the_exact_nonowner_authority",
+          "test_06_unrelated_database_role_and_objects_are_unchanged",
+          "test_07_runtime_backup_state_facade_matches_owner_projection",
+          "test_08_price_preflight_rechecks_full_target_attestation",
+          "test_09_runtime_backup_v2_price_apply_and_retry_attestation",
+          "test_10_restricted_runtime_completes_selected_price_draft_packet",
+          "test_11_fresh_mapping_write_connection_rechecks_full_attestation",
+          "test_12_unknown_commit_recovery_reattests_before_lookup",
+          "test_13_core_global_privilege_drift_fails_every_runtime_attestation",
+          "test_14_database_default_resists_cluster_replication_reload",
+          "test_15_deciding_write_rechecks_effective_postgres_safety",
+          "test_16_durability_settings_refuse_attestation_and_write",
+          "test_17_restart_only_corruption_and_prepared_xact_modes_refuse",
+          "test_18_shared_lifecycle_lock_excludes_two_real_sessions"
+        ],
+        "test_synthetic_staging_price_stage.SyntheticStagingPriceStagePostgresTests": [
+          "test_01_refusals_and_real_ambiguous_commit_recovery",
+          "test_02_exact_stage_replay_tamper_and_advanced_refusal"
+        ],
+        "test_synthetic_staging_transfer.SyntheticStagingTransferTests": [
+          "test_01_artifact_is_canonical_private_and_source_bound",
+          "test_02_dump_restore_crosses_distinct_cluster_system_identities",
+          "test_03_runtime_attestation_repeats_after_transfer",
+          "test_04_role_credentials_are_distinct_and_scram_authenticated",
+          "test_05_unexpected_destination_object_was_refused_before_restore",
+          "test_06_second_restore_is_refused_without_destructive_fallback",
+          "test_07_second_target_preparation_is_refused_without_reset",
+          "test_08_unrelated_destination_database_is_unchanged",
+          "test_09_wrong_or_noncanonical_manifest_digest_is_refused",
+          "test_10_manifest_and_dump_mutation_are_refused",
+          "test_11_custom_rule_and_final_hidden_schema_are_refused"
+        ]
+      },
+      "method_events": {
+        "test_audit_private_research_browser.PrivateResearchBrowserAuditTests.test_source_binding_rejects_ignored_stale_bytecode": [
+          "ERROR"
+        ],
+        "test_audit_private_research_browser.PrivateResearchBrowserAuditTests.test_source_binding_rejects_missing_mismatched_dirty_and_changed_repo": [
+          "ERROR"
+        ],
+        "test_audit_staging_purchasing_browser.AuditStagingPurchasingBrowserTests.test_node_driver_parses_and_does_not_persist_authenticated_html": [
+          "ERROR"
+        ],
+        "test_hosted_synthetic_account_preflight.AccountPreflightTests.test_real_local_git_rehearsal_matches_exact_commit_tree": [
+          "ERROR"
+        ],
+        "test_hosted_synthetic_account_preflight.AccountPreflightTests.test_rehearsal_reuse_refuses_changed_destination_identity": [
+          "ERROR"
+        ],
+        "test_hosted_synthetic_account_preflight.AccountPreflightTests.test_rehearsal_reuse_still_checks_candidate_access": [
+          "ERROR"
+        ],
+        "test_hosted_synthetic_account_preflight.AccountPreflightTests.test_rehearsal_reused_once_with_candidate_access_and_source_drift_checks": [
+          "ERROR"
+        ],
+        "test_staging_bootstrap.StagingBootstrapContractTests.test_listener_bind_failure_cleans_every_prior_socket": [
+          "ERROR"
+        ],
+        "test_staging_research_release.StagingResearchReleaseTests.test_complete_release_is_validated_then_published_once": [
+          "ERROR"
+        ],
+        "test_staging_research_release.StagingResearchReleaseTests.test_payload_hardlink_and_source_store_extra_fail_revalidation": [
+          "ERROR"
+        ],
+        "test_staging_research_release.StagingResearchReleaseTests.test_restart_revalidation_covers_payload_store_and_application": [
+          "ERROR"
+        ],
+        "test_staging_source_bundle.StagingSourceBundleTests.test_exact_bundle_installs_one_sealed_bare_store": [
+          "ERROR"
+        ],
+        "test_staging_source_bundle.StagingSourceBundleTests.test_hostile_inherited_git_configuration_is_ignored": [
+          "ERROR"
+        ],
+        "test_staging_supervisor.SupervisorChildTests.test_stale_socket_requires_proof_the_owned_process_is_dead": [
+          "ERROR"
+        ],
+        "test_staging_supervisor.SupervisorControlSocketTests.test_real_unix_control_socket_uses_kernel_peer_and_one_frame": [
+          "ERROR"
+        ],
+        "test_staging_worker_transport.RealUdsPeerIntegrationTests.test_programmatic_uvicorn_injects_kernel_peer_credentials": [
+          "ERROR"
+        ],
+        "test_staging_worker_transport.SocketContractTests.test_exact_private_unix_socket_contract_passes": [
+          "ERROR"
+        ],
+        "test_staging_worker_transport.SocketContractTests.test_wrong_mode_owner_type_or_symlink_is_refused": [
+          "ERROR"
+        ],
+        "test_staging_worker_transport.UnixWorkerTransportConstructionTests.test_worker_server_binds_descriptor_to_unique_current_endpoint": [
+          "ERROR"
+        ],
+        "test_staging_worker_transport.UnixWorkerTransportConstructionTests.test_worker_server_rejects_bound_only_path_replacement": [
+          "ERROR"
+        ],
+        "test_staging_worker_transport.UnixWorkerTransportConstructionTests.test_worker_server_rejects_bound_socket_that_is_not_listening": [
+          "ERROR"
+        ],
+        "test_staging_worker_transport.UnixWorkerTransportConstructionTests.test_worker_server_requires_exact_inherited_socket_contract": [
+          "ERROR"
+        ],
+        "test_staging_worker_transport.UnixWorkerTransportTests.test_exact_socket_request_forwards_only_bound_assertion": [
+          "ERROR"
+        ],
+        "test_staging_worker_transport.UnixWorkerTransportTests.test_peer_credentials_come_from_af_unix_socket": [
+          "ERROR"
+        ],
+        "test_staging_worker_transport.UnixWorkerTransportTests.test_tcp_socket_cannot_supply_worker_peer_credentials": [
+          "ERROR"
+        ],
+        "test_hosted_synthetic_account_preflight.AccountPreflightTests.test_copy_failure_refuses_without_source_permissions_change": [
+          "FAIL"
+        ],
+        "test_hosted_synthetic_workflow.HostedSyntheticWorkflowTests.test_owned_launch_drops_extra_descriptor_preserving_parent_and_assertion": [
+          "FAIL"
+        ],
+        "test_phase4_published_production_reconciliation.CorrectiveBootstrapTests.test_bootstrap_environment_cannot_select_preflight_mode": [
+          "FAIL"
+        ],
+        "test_phase4_published_production_reconciliation.CorrectiveBootstrapTests.test_bootstrap_forwards_only_the_exact_literal_preflight_flag": [
+          "FAIL"
+        ],
+        "test_phase4_published_production_reconciliation.CorrectiveBootstrapTests.test_bootstrap_two_argument_path_preserves_exact_normal_executor_argv": [
+          "FAIL"
+        ],
+        "test_phase4_published_production_reconciliation.CorrectiveBootstrapTests.test_dirty_fresh_clone_never_invokes_repository_python": [
+          "FAIL"
+        ],
+        "test_phase4_published_production_reconciliation.CorrectiveBootstrapTests.test_real_git_clone_ignores_hostile_inherited_configuration": [
+          "FAIL"
+        ],
+        "test_phase4_published_production_reconciliation.CorrectiveBootstrapTests.test_writable_nix_parent_fails_before_git_or_python": [
+          "FAIL"
+        ],
+        "test_staging_research_release.StagingResearchReleaseTests.test_bundle_source_is_rechecked_after_assembly": [
+          "FAIL"
+        ],
+        "test_staging_research_release.StagingResearchReleaseTests.test_every_git_commitment_is_revalidated_before_publication": [
+          "FAIL",
+          "FAIL",
+          "FAIL",
+          "FAIL"
+        ],
+        "test_staging_research_release.StagingResearchReleaseTests.test_host_source_is_rechecked_after_assembly": [
+          "FAIL"
+        ],
+        "test_staging_research_release.StagingResearchReleaseTests.test_post_commit_durability_error_reports_published_state": [
+          "FAIL"
+        ],
+        "test_staging_research_release.StagingResearchReleaseTests.test_public_stage_rechecks_image_at_publication_boundary": [
+          "FAIL"
+        ],
+        "test_staging_source_bundle.StagingSourceBundleTests.test_bundle_metadata_change_during_copy_fails_closed": [
+          "FAIL"
+        ]
+      },
+      "multiple_events": {
+        "test_staging_research_release.StagingResearchReleaseTests.test_every_git_commitment_is_revalidated_before_publication": 4
+      },
+      "local_log_sha256": "f7c23faa58eb5ed99a65838abd8783de5568779ef6637b5a1a574ad35d3121ae",
+      "exit_status": 1,
+      "creation_mask": "0022",
+      "verified_module_passes_within_run": {
+        "test_monday_workflow": 73,
+        "test_monday_forecast_retirement_postgres": 9,
+        "test_selected_offer_consumption_postgres": 7,
+        "test_persistent_mapping_foundation_postgres": 39,
+        "test_price_book": 42,
+        "test_po_ledger": 35,
+        "test_supplier_mapping_review": 30,
+        "test_staging_gateway": 49,
+        "test_synthetic_price_replacement_postgres": 14
+      },
+      "unexecuted": 31
+    }
+  },
+  "retention_recheck": {
+    "package_sha256": "d8ce40daf1d41cc472aa78fb5dfaa6428887a1bd9d9249658badcebce57dfbe1",
+    "local_objects": 82,
+    "local_bytes": 179277768,
+    "transferred_objects": 0,
+    "transferred_bytes": 0,
+    "remote_download": "not run",
+    "scope": "Volatile cache only. The original signed index in Git is separate from these objects. Publisher review and current trust remain separate."
+  },
+  "comparison": {
+    "browser_fix": "test_audit_private_research_browser.PrivateResearchBrowserAuditTests.test_all_target_guard_blocks_nested_worker_second_listener_popup_and_timers no longer timed out. The injected audit detachment was rejected and every original target check remained active.",
+    "cleanup_fix": "test_staging_research_release.StagingResearchReleaseTests.test_cleanup_failure_occurs_before_irreversible_promotion now cleans both unpublished directories. The four new regression methods pass. Earlier source refusal still blocks the positive assembly path on this host.",
+    "limits": "Each wrapper failed on its own source. Benchmark timing is not comparable. The app and audit wrappers overlapped on separate synthetic databases and checkouts. Never aggregate their results."
+  },
+  "remaining_failures": [
+    "The fixed Git and stat executables have UID 65534 here. Source identification, staging bundle, staging release and Phase 4 bootstrap checks refused or failed before expected later assertions.",
+    "The required /run destination has UID 1000 rather than root ownership. Staging account copy checks refused before rehearsal.",
+    "A hosted workflow test saw SOURCE_BINDING where it expected POSTDROP_IDENTITY. This remains an unresolved source proof.",
+    "Staging bootstrap, supervisor and worker transport encountered local socket permission errors. The three disposable staging database setups could not start PostgreSQL with filesystem sockets. The primary TCP test database succeeded. No caller ownership, sockets or source checks were bypassed.",
+    "The earlier supplemental TCP-only run is historical. On that prior source, an untrusted Git refusal prevented backup before price application, a later price assertion saw 9.5000 instead of 30, and transfer setup refused. No staging price or transfer result is inferred.",
+    "Run the complete wrapper on a supported isolated host before considering acceptance. A Git refusal is not proof of the checks behind it."
+  ],
+  "cleanup": "Temporary demo and test clusters stopped and removed. Synthetic secret directories, backup roots and downloads removed. The protected volatile public cache remains separate from Git. No installation or persistent process.",
+  "observation_utc": "2026-12-18T20:42:03+00:00"
+}
