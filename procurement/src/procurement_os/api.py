@@ -2476,8 +2476,8 @@ and performs no PO release or Shopify action.</p>
 {selected_banner}{progress}
 <h1 class='run-id'>Monday run {run_id}</h1>
 <div class='run-meta'>Status: <b>{_html_escape(run['status'])}</b> · stage: <b>{_html_escape(run['workflow_stage'])}</b> · business date: {_html_escape(run['business_date'])}
-<div class='split'><details><summary>Run details</summary>
-Method <b>{_html_escape(run['model_version'])}</b><br>Input fingerprint <code>{_html_escape(run['input_fingerprint'])}</code>
+<br>Method <b>{_html_escape(run['model_version'])}</b>
+<div class='split'><details><summary>Input fingerprint</summary><code>{_html_escape(run['input_fingerprint'])}</code>
 </details><a href='../monday-runs'>Back to Monday runs</a></div></div>
 {retirement_form}
 {blockers}

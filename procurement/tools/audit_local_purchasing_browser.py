@@ -259,7 +259,10 @@ def _run_phase(
     downloads: Path,
     runtime_root: Path,
     state_path: Path,
+    shadow_as_of: date | None = None,
 ) -> dict[str, Any]:
+    if (phase == "phase1") != (shadow_as_of is not None):
+        raise BrowserAcceptanceError("Only the single-vendor shadow check requires a database date")
     completed = subprocess.run(
         (
             node,
@@ -274,6 +277,7 @@ def _run_phase(
             str(runtime_root / "price-token.secret"),
             str(REPO_ROOT / "procurement" / "config" / "synthetic_price_replacement_book.csv"),
             str(state_path),
+            *((shadow_as_of.isoformat(),) if shadow_as_of is not None else ()),
         ),
         cwd=REPO_ROOT,
         env={
@@ -1642,9 +1646,15 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
                     log_path=server_log,
                     price_apply_backup_label=apply_backup_label,
                 )
+                # The diagnostics view uses PostgreSQL current_date. The
+                # historical Monday evaluation clock is a separate input.
+                with psycopg.connect(args.database_url, connect_timeout=5) as conn:
+                    conn.execute("SET TRANSACTION READ ONLY")
+                    shadow_as_of = conn.execute("SELECT current_date").fetchone()[0]
                 phase1 = _run_phase(
                     node=node,
                     phase="phase1",
+                    shadow_as_of=shadow_as_of,
                     base_url=base_url,
                     cdp_endpoint=cdp_endpoint,
                     evidence=args.evidence_root,

@@ -2520,6 +2520,8 @@ class MondayWorkflowPostgresTests(unittest.TestCase):
         ):
             detail = client.get(f"/monday-runs/{run['run_id']}")
             self.assertIn("2 left to review", detail.text)
+            metadata = detail.text.split("class='run-meta'>", 1)[1].split("<details>", 1)[0]
+            self.assertIn("EMERGENCY_TRANSPARENT_V2", metadata)
             self.assertIn("<option value='' selected>Choose a decision</option>", detail.text)
             self.assertNotIn("<sample>", detail.text)
             page = client.post(path, data=data)

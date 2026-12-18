@@ -5,7 +5,7 @@ import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 
-const [phase, BASE, CDP, EVIDENCE, DOWNLOADS, AUTH_SECRET_PATH, REVIEW_TOKEN_PATH, PRICE_TOKEN_PATH, PRICE_BOOK_PATH, STATE_PATH] =
+const [phase, BASE, CDP, EVIDENCE, DOWNLOADS, AUTH_SECRET_PATH, REVIEW_TOKEN_PATH, PRICE_TOKEN_PATH, PRICE_BOOK_PATH, STATE_PATH, SHADOW_AS_OF] =
   process.argv.slice(2);
 
 if (!phase || !BASE || !CDP || !EVIDENCE || !DOWNLOADS || !AUTH_SECRET_PATH || !REVIEW_TOKEN_PATH || !PRICE_TOKEN_PATH || !PRICE_BOOK_PATH || !STATE_PATH) {
@@ -21,6 +21,19 @@ const RETIREMENT_REASON = "Synthetic retired forecast method requires V2 re-prep
 const DEVELOPMENT_V1_CONTRACT = "BUFFALO_DEVELOPMENT_FORECAST_EVIDENCE_V1";
 const DEVELOPMENT_V2_CONTRACT = "BUFFALO_DEVELOPMENT_FORECAST_EVIDENCE_V2";
 const sleep = (milliseconds) => new Promise((resolve) => setTimeout(resolve, milliseconds));
+
+// Variant 1001 has two active, open-ended standard offers in this fixture.
+// Its confirmed selection starts on October 5. Neither state grants cutover.
+function expectedShadow(asOf) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(asOf) ||
+      !Number.isFinite(Date.parse(asOf)) ||
+      new Date(asOf).toISOString().slice(0, 10) !== asOf) {
+    throw new Error("shadow check requires an exact database date");
+  }
+  return asOf < "2026-10-05"
+    ? "Variant 1001: OUTSIDE_VALIDITY; legacy comparison HEAD_STALE_OR_INELIGIBLE"
+    : "Variant 1001: SELECTED_ACTIVE; legacy comparison LEGACY_HAS_MULTIPLE_ACTIVE_STANDARD";
+}
 
 class CdpClient {
   constructor(url, allowedOrigin) {
@@ -1264,7 +1277,9 @@ async function audit(client) {
     await submit(formScript("document.querySelector('form[method=\"post\"]')"));
     await assertRedirect(transitionMark, "POST", new URL(valid.href, BASE).pathname + "/selection", new URL(valid.href, BASE).pathname, "confirmed selection POST returns HTTP 303");
     text = await body();
-    check(text.includes("legacy comparison HEAD_STALE_OR_INELIGIBLE"), "current-date shadow diagnostics keep the future-effective selection non-operational");
+    const shadow = expectedShadow(SHADOW_AS_OF);
+    check(text.includes(shadow), "shadow state and legacy comparison match the selection date",
+      {databaseDate: SHADOW_AS_OF, expected: shadow});
     status = await jsonFetch("/supplier-mapping/status");
     check(
       status.body.decision_count === 2 &&
@@ -1272,6 +1287,7 @@ async function audit(client) {
         status.body.selection_head_count === 1 &&
         status.body.shadow_match_count === 0 &&
         status.body.shadow_nonmatch_count === 1 &&
+        status.body.authority === "SHADOW_ONLY" &&
         status.body.recommendation_cutover_enabled === false &&
         status.body.offer_activation_enabled === false,
       "mapping stays SHADOW_ONLY while the distinct synthetic Monday consumer is isolated and real activation/cutover stay disabled",
