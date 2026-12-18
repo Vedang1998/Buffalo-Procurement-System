@@ -38,6 +38,41 @@ def header(title: str, *, home: str, nav: str = "") -> str:
 END = "</main></body></html>"
 
 
+def product_picker(products: dict) -> str:
+    rows = "".join(
+        f"""<label class="choice-row">
+<input type="checkbox" name='picked_product' value='{text(key)}' data-variant-id='{text(variant_id)}' autocomplete="off">
+<span><strong>{text(name)} · {text(size)}</strong>
+<small>Variant {text(variant_id)} · SKU {text(sku)}</small></span></label>"""
+        for key, (variant_id, name, size, sku) in products.items()
+    )
+    manual = """<label class="wide">Shopify Variant IDs
+<small>Separate exact IDs with commas.</small>
+<input name='variant_ids' autocomplete='off'"""
+    if not rows:
+        return manual + " required></label>"
+    return f"""<fieldset class="wide pick"><legend>Choose products</legend>
+<p class="detail">Select the items to review. Supplier, pack and price checks follow.</p>
+<div class="choice-list">{rows}</div></fieldset>
+<details class="wide manual"><summary>Or enter exact Variant IDs</summary>
+<p class="detail">Leave the product list unchecked when entering IDs.</p>
+{manual}></label></details>"""
+
+
+def price_basis(cases: int, loose: int, units: int, case_price: object, unit_cost: object) -> str:
+    """Describe the recorded price basis. Do not recalculate or round the line."""
+    if not units:
+        return "No units ordered"
+    if cases and case_price is None:
+        return f"{text(units)} units × ${text(unit_cost)}"
+    parts = []
+    if cases:
+        parts.append(f"{text(cases)} case{'s' if cases != 1 else ''} × ${text(case_price)}")
+    if loose:
+        parts.append(f"{text(loose)} loose × ${text(unit_cost)}")
+    return " + ".join(parts)
+
+
 def progress(run: dict, review: dict, drafts: dict, *, can_review: bool, can_build: bool) -> str:
     open_blocks = [b for b in run["blockers"] if not b.get("excluded")]
     pending = [i for i in review["items"] if i["decision_id"] is None]
@@ -170,7 +205,8 @@ def draft_breakdown(run_id: object, preview: dict, queue: dict) -> str:
             lines.append(f"""<li><div><strong>{text(item['product_title'])} · {text(item['variant_title'])}</strong>
 <small>Variant {text(line['variant_id'])} · Supplier SKU {text(item['supplier_sku'])}</small></div>
 <span>{text(line['cases'])} case(s) + {text(line['loose_units'])} loose · {text(line['ordered_units'])} units
-<small>Unit cost ${text(line['unit_cost'])} · Loose fee ${text(line['loose_order_fee'])}</small></span>
+<small>{price_basis(line["cases"], line["loose_units"], line["ordered_units"], line["case_price"], line["unit_cost"])}</small>
+<small>Loose fee ${text(line['loose_order_fee'])}</small></span>
 <strong>${text(line['line_total'])}</strong></li>""")
         if len(names) != 1:
             raise DraftPoError("Vendor name differs across reviewed draft lines.")
@@ -265,6 +301,16 @@ button:hover {background:var(--blue)}
 button:active,.cta:active {transform:translate(2px,2px); box-shadow:none}
 .prepare {grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; align-items:end}
 .wide {grid-column:1/-1}
+.pick {min-width:0; padding:0; margin:0; border:0}
+.pick legend {padding:0; font-size:17px; font-weight:760}
+.choice-list {display:grid; grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr));
+  gap:8px; max-height:332px; overflow:auto; padding:4px}
+.choice-row {display:flex; gap:12px; align-items:center; min-width:0; background:var(--paper);
+  border:1px solid #bcc0cd; border-radius:12px; padding:12px; min-height:60px; cursor:pointer}
+.choice-row input {min-height:0; width:20px; height:20px; flex:none; margin:0; accent-color:var(--ink)}
+.choice-row small {display:block; font-size:13px; font-weight:500; margin-top:3px}
+.choice-row:has(:checked) {background:#e7f3fa; border-color:var(--ink); box-shadow:inset 0 0 0 1px var(--ink)}
+.manual summary {padding:2px 0}
 .amounts {align-items:flex-end}
 .amounts label {flex:1}
 .choice small {font-size:13px; font-weight:480}

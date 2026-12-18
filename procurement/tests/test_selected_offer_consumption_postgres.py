@@ -617,11 +617,26 @@ class SelectedOfferConsumptionPostgresTests(unittest.TestCase):
                 with psycopg.connect(self.fixture.mapping_url) as conn:
                     conn.execute("SET TIME ZONE 'America/New_York'")
                     conn.commit()
+                    choices = recommendations.monday_product_choices(conn)
+                    clicked, = [key for key, product in choices.items() if product[0] == "1001"]
+                    # A changed product between the form read and the locked
+                    # snapshot must fail before the run or any line is inserted.
+                    with self.assertRaisesRegex(recommendations.MondayRecommendationError,
+                                                "product selection changed"):
+                        recommendations.prepare_monday_run(
+                            conn, business_date=mapping_matrix.BUSINESS_DATE,
+                            idempotency_key="stale-form", variant_ids=("1001",),
+                            actor="synthetic:matrix-owner:01", picked_products=frozenset({"0" * 64}),
+                        )
+                    self.assertEqual(conn.execute(
+                        "SELECT count(*) FROM runs WHERE idempotency_key='stale-form'"
+                    ).fetchone()[0], 0)
+                    conn.commit()
                     run = recommendations.prepare_monday_run(
                         conn,
                         business_date=mapping_matrix.BUSINESS_DATE,
                         idempotency_key="selected-offer-discriminating-alternative",
-                        variant_ids=("1001",),
+                        variant_ids=("1001",), picked_products=frozenset({clicked}),
                         actor="synthetic:matrix-owner:01",
                     )
                 with psycopg.connect(self.fixture.mapping_url) as other:

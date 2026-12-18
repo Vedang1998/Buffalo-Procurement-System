@@ -1,3 +1,20 @@
+## December 18, 2026 · Product selection and accurate order summaries
+
+Codex alone owns this Level 3 offline order desk delta from
+`2c5e6ef6be338dee425f72016e879b4e7ba53384`. Picking a product by name must
+resolve to its exact Variant ID before entering the existing Monday workflow.
+A list is available only in the attested synthetic selected-offer context.
+Keep the exact-ID path. No preselected products, mixed entry, inferred mapping,
+incomplete list, new endpoint, client script, price decision or private access.
+Retain the existing form security, local limits, deadlines and review gates.
+Test stale names, repeated choices, escaping, changed identity, authentication,
+unavailable context, pure GETs and the same run replay. The run list must show
+remaining blockers while retaining original counts. Explain the quoted case
+rate on the $10.01 line and reconcile $155.01 and the V2 $289 workflow.
+Use the same lock and synthetic fixtures. Freeze source and independent review
+evidence, run focused, startup and authoritative checks and stop short of all
+hosted and purchasing transitions. The original external ledger remains in force.
+
 ## December 18, 2026 · Resume the same internal order after reconnecting
 
 On the same isolated order desk branch, Codex alone owns this Level 3 delta

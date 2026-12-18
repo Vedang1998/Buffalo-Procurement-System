@@ -1360,6 +1360,35 @@ def _read_input_manifest(
     return manifest
 
 
+# A complete small synthetic catalog fits under the gateway's 128 form fields.
+# Never offer a truncated list that looks like the whole catalog.
+PICKER_LIMIT = 100
+STALE_PRODUCT = "The product selection changed. Reopen Monday runs and choose again."
+
+
+def monday_product_choices(conn: Any) -> dict[str, tuple[str, ...]]:
+    """Return presentation fingerprints bound to exact synthetic Variant IDs."""
+    try:
+        if not selected_mode_requested():
+            return {}
+        with conn.transaction():
+            require_attested_selected_mode(conn)
+            rows = conn.execute(
+                """SELECT variant_id,product_title,variant_title,sku
+                     FROM variants
+                    WHERE active AND identity_scope='CURRENT' AND catalog_state='LIVE'
+                    ORDER BY product_title,variant_title,variant_id LIMIT %s""",
+                (PICKER_LIMIT + 1,),
+            ).fetchall()
+    except SyntheticSelectedOfferError as exc:
+        raise MondayRecommendationError("Product selection is unavailable.") from exc
+    if len(rows) > PICKER_LIMIT or any(
+        not row[0] or row[0] != row[0].strip() or "," in row[0] for row in rows
+    ):
+        return {}
+    return {_fingerprint(row): row for row in rows}
+
+
 def _prepare_monday_run_impl(
     conn: Any,
     *,
@@ -1370,6 +1399,7 @@ def _prepare_monday_run_impl(
     offer_resolution_contract: str | None = None,
     _inject_failure_after_persistence: bool = False,
     _operation_deadline: float | None = None,
+    picked_products: frozenset[str] | None = None,
 ) -> dict[str, Any]:
     """Freeze source evidence and persist deterministic recommendations."""
 
@@ -1525,6 +1555,17 @@ def _prepare_monday_run_impl(
             utc_evidence=existing is None or stored_manifest.get("evidence_timezone") == "UTC",
         )
         contexts = frozen_manifest["contexts"]
+        # The form read precedes the locks. Re-check all four displayed fields
+        # in this serializable snapshot, including every serialization retry.
+        if picked_products is not None and (
+            len(picked_products) != len(contexts)
+            or any(
+                not context.get("variant")
+                or _fingerprint(context["variant"][:4]) not in picked_products
+                for context in contexts
+            )
+        ):
+            raise MondayRecommendationError(STALE_PRODUCT)
         evaluation_at = frozen_manifest["evaluation_at"]
         if not validate_frozen_manifest_inventory_sources(conn, frozen_manifest):
             raise MondayRecommendationError(
@@ -1869,6 +1910,7 @@ def prepare_monday_run(
     idempotency_key: str,
     variant_ids: Iterable[str],
     actor: str,
+    picked_products: frozenset[str] | None = None,
     _inject_failure_after_persistence: bool = False,
 ) -> dict[str, Any]:
     """Prepare legacy inputs unchanged or the attested synthetic selected path."""
@@ -1878,6 +1920,8 @@ def prepare_monday_run(
     except SyntheticSelectedOfferError as exc:
         raise MondayRecommendationError(str(exc)) from exc
     if not selected:
+        if picked_products is not None:
+            raise MondayRecommendationError(STALE_PRODUCT)
         return _prepare_monday_run_impl(
             conn,
             business_date=business_date,
@@ -1930,6 +1974,7 @@ def prepare_monday_run(
                     offer_resolution_contract=SYNTHETIC_SELECTED_OFFER_CONTRACT,
                     _inject_failure_after_persistence=_inject_failure_after_persistence,
                     _operation_deadline=operation_deadline,
+                    picked_products=picked_products,
                 )
                 if not isinstance(attempt_result, _PreparedRunReference):
                     raise MondayRecommendationError(
@@ -2598,7 +2643,13 @@ def list_monday_runs(conn: Any) -> list[dict[str, Any]]:
             """SELECT run_id,business_date,status,workflow_stage,input_fingerprint,
                       exception_count,started_at,model_version,
                       (procurement_input_manifest::jsonb
-                         ->> 'offer_resolution_contract') = %s
+                         ->> 'offer_resolution_contract') = %s,
+                      (SELECT count(*) FROM exceptions e
+                         WHERE e.run_id=runs.run_id AND e.status='OPEN'
+                           AND NOT EXISTS (
+                               SELECT 1 FROM monday_run_blocker_exclusions x
+                                WHERE x.run_id=e.run_id AND x.exception_id=e.exception_id
+                           ))
                  FROM runs
                 WHERE run_type='MONDAY_PROCUREMENT'
                   AND procurement_output_mode='INTERNAL_DRAFT_ONLY'
@@ -2610,7 +2661,7 @@ def list_monday_runs(conn: Any) -> list[dict[str, Any]]:
             "run_id": str(row[0]), "business_date": row[1], "status": row[2],
             "workflow_stage": row[3], "input_fingerprint": row[4],
             "exception_count": int(row[5]), "started_at": row[6],
-            "model_version": row[7],
+            "model_version": row[7], "open_blockers": int(row[9]),
             "safety_label": SAFETY_LABEL,
         } | ({"synthetic_selected_offer_inputs": True} if row[8] else {})
         for row in rows

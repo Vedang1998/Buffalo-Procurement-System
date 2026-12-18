@@ -13,12 +13,12 @@ from .storage import StorageAdapter
 
 def prepare(
     conn: Any, *, business_date: date, idempotency_key: str,
-    variant_ids: Iterable[str], actor: str,
+    variant_ids: Iterable[str], actor: str, picked_products: frozenset[str] | None = None,
 ) -> dict[str, Any]:
     """Prepare recommendations and stop at AWAITING_REVIEW."""
     return prepare_monday_run(
         conn,business_date=business_date,idempotency_key=idempotency_key,
-        variant_ids=variant_ids,actor=actor,
+        variant_ids=variant_ids,actor=actor,picked_products=picked_products,
     )
 
 

@@ -634,12 +634,23 @@ async function audit(client) {
     check((await body()).includes("Status: FAILED"), "stale V1 date claim is retired by confirmed browser action");
 
     await navigate(`${BASE}/monday-runs`);
+    const picked = await evaluate(`(() => {
+      const form = document.querySelector("form.prepare");
+      const expected = ["1001", "4001", "4002", "4003", "4004", "4005"];
+      const boxes = [...form.querySelectorAll("input[name='picked_product']")];
+      if (boxes.some(box => box.checked) || form.elements.variant_ids.value) return [];
+      const chosen = boxes.filter(box => expected.includes(box.dataset.variantId));
+      for (const box of chosen) box.click();
+      if (new Set(new FormData(form).getAll("picked_product")).size !== expected.length) return [];
+      return chosen.map(box => box.dataset.variantId).sort();
+    })()`);
+    check(picked.join(",") === "1001,4001,4002,4003,4004,4005",
+      "six distinct products chosen from a clear list without typing Variant IDs");
     transitionMark = ledgerMark();
     await submit(
       formScript("document.querySelector('form[action=\"monday-runs/prepare\"]')", {
         business_date: "2026-10-05",
         idempotency_key: "browser-multivendor-20261005-v1",
-        variant_ids: "1001,4001,4002,4003,4004,4005",
         actor: SPOOF_ACTOR,
         review_token: REVIEW_TOKEN,
       }),

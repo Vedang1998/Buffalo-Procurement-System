@@ -2658,6 +2658,82 @@ class MondayWorkflowPostgresTests(unittest.TestCase):
             self.assertEqual(page.headers["cache-control"], "no-store")
             self.assertEqual(self.conn.execute("SELECT count(*) FROM review_decisions").fetchone()[0], 0)
 
+    def test_picker_checks_identity_excludes_unavailable_items_and_preserves_manual_entry(self):
+        client = authenticated_test_client(self, api.app)
+        self.conn.execute(
+            "UPDATE variants SET product_title=%s WHERE variant_id=%s",
+            ("Bottle <one> & 'two'", self.variant_a),
+        )
+        self.conn.commit()
+        fields = dict(business_date=str(BUSINESS_DATE), idempotency_key="picker",
+                      actor="ignored", review_token="picker-test")
+        with patch.dict(os.environ, {"RECONCILIATION_REVIEW_TOKEN": "picker-test"}), patch.object(
+            api, "_db_conn", side_effect=lambda: nullcontext(self.conn)
+        ), patch("procurement_os.recommendations.selected_mode_requested", return_value=True), patch(
+            "procurement_os.recommendations.require_attested_selected_mode"
+        ) as attest:
+            listing = client.get("/monday-runs")
+            self.assertEqual(listing.status_code, 200)
+            attest.assert_called_once_with(self.conn)
+            self.assertIn("Bottle &lt;one&gt; &amp;", listing.text)
+            self.assertNotIn("<one>", listing.text)
+            self.assertNotIn("picker-test", listing.text)
+            self.assertNotIn(" checked", listing.text)
+            picks = re.findall("name='picked_product' value='([0-9a-f]{64})'", listing.text)
+            self.assertEqual(len(set(picks)), 2)
+            self.assertEqual(len(picks), 2)
+            self.assertIn("name='variant_ids'", listing.text)
+            with patch("procurement_os.recommendations.PICKER_LIMIT", 1):
+                bounded = client.get("/monday-runs")
+                self.assertEqual(bounded.status_code, 200)
+                self.assertNotIn("name='picked_product'", bounded.text)
+                self.assertIn("name='variant_ids'", bounded.text)
+            for extra, expected in (
+                (dict(picked_product=picks, review_token="bad"), 403),
+                (dict(picked_product=picks, variant_ids=self.variant_b), 400),
+                (dict(picked_product=[picks[0], picks[0]]), 400),
+                (dict(picked_product="f" * 64), 409),
+                ({}, 400),
+            ):
+                with self.subTest(expected=expected):
+                    res = client.post("/monday-runs/prepare", data=fields | extra)
+                    self.assertEqual(res.status_code, expected)
+                    self.assertNotIn("picker-test", res.text)
+            for statement in (
+                "UPDATE variants SET product_title='Renamed' WHERE variant_id=%s",
+                "UPDATE variants SET active=false WHERE variant_id=%s",
+            ):
+                self.conn.execute(statement, (self.variant_a,))
+                response = client.post("/monday-runs/prepare", data=fields | dict(picked_product=picks))
+                self.assertEqual(response.status_code, 409)
+                self.assertEqual(self.conn.execute("SELECT count(*) FROM runs").fetchone()[0], 0)
+                self.conn.rollback()
+            # Exercise the two choices as a normal URL-encoded repeated field.
+            # The real selected-offer mode and database are tested separately.
+            with patch.object(api, "prepare_monday_run", return_value={"run_id": str(uuid.uuid4())}) as prepare:
+                response = client.post("/monday-runs/prepare", data=fields | dict(picked_product=picks),
+                                       follow_redirects=False)
+                self.assertEqual(response.status_code, 303)
+                self.assertCountEqual(prepare.call_args.kwargs["variant_ids"], [self.variant_a, self.variant_b])
+
+    def test_picker_cannot_read_catalog_or_prepare_without_synthetic_attestation(self):
+        client = authenticated_test_client(self, api.app)
+        with patch.dict(os.environ, {"RECONCILIATION_REVIEW_TOKEN": "picker-test",
+                                     "BUFFALO_ENABLE_SYNTHETIC_SELECTED_OFFER_INPUTS": ""}), patch.object(
+            api, "_db_conn", side_effect=lambda: nullcontext(self.conn)
+        ), patch.object(api, "prepare_monday_run", side_effect=AssertionError("unexpected preparation")):
+            listing = client.get("/monday-runs")
+            self.assertEqual(listing.status_code, 200)
+            self.assertNotIn("name='picked_product'", listing.text)
+            self.assertNotIn("Synthetic 1001", listing.text)
+            self.assertIn("name='variant_ids'", listing.text)
+            result = client.post("/monday-runs/prepare", data=dict(
+                business_date=str(BUSINESS_DATE), idempotency_key="blocked",
+                actor="ignored", review_token="picker-test", picked_product="0" * 64,
+            ))
+            self.assertEqual(result.status_code, 409)
+            self.assertNotIn("picker-test", result.text)
+
     def test_desk_keeps_blockers_separate_from_reviewed_items(self):
         self.conn.execute(
             "UPDATE vendor_operating_rules SET loose_unit_fee=3,rules_version=rules_version+1,"
@@ -2674,6 +2750,7 @@ class MondayWorkflowPostgresTests(unittest.TestCase):
                 get_vendor_drafts(self.conn, run["run_id"]), [],
             )
         before = render()
+        self.assertEqual(api.list_monday_runs(self.conn)[0]["open_blockers"], 1)
         self.assertIn("1 open blocker", before)
         self.assertIn("0 left to review", before)
         self.assertIn("LOOSE_UNIT_FEE_SEMANTICS_UNCONFIRMED", before)
@@ -2685,6 +2762,8 @@ class MondayWorkflowPostgresTests(unittest.TestCase):
             expected_input_fingerprint=run["input_fingerprint"],
         )
         after = render()
+        summary, = api.list_monday_runs(self.conn)
+        self.assertEqual((summary["open_blockers"], summary["exception_count"]), (0, 1))
         self.assertIn("0 open blockers", after)
         self.assertIn("hold for &lt;fee&gt; review", after)
         self.assertIn("/build'", after)
@@ -2706,6 +2785,8 @@ class MondayWorkflowPostgresTests(unittest.TestCase):
         self.assertIn("Synthetic 1001", rendered)
         self.assertIn("Synthetic 2002", rendered)
         self.assertIn("internal DRAFT total $155.01", rendered)
+        self.assertIn("1 case × $10.0100", rendered)
+        self.assertIn("2 loose × $10.0000", rendered)
         self.assertIn(preview["preview_fingerprint"], rendered)
         for field, wrong in (("decision_id", -1), ("vendor_id", "foreign"),
                              ("variant_id", "other"), ("recommendation_id", -1),

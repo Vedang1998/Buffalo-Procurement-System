@@ -85,6 +85,9 @@ from .recommendations import (
     confirm_monday_stale_forecast_retirement,
     get_monday_run,
     list_monday_runs,
+    monday_product_choices,
+    PICKER_LIMIT,
+    STALE_PRODUCT,
     preview_monday_stale_forecast_retirement,
 )
 from .development_forecast import (
@@ -2098,7 +2101,7 @@ def historical_sales_review_decide(
             f'<p>{html.escape(str(decision), quote=True)} recorded. Returning to the review queue…</p>')
 
 
-def _monday_runs_html(runs: list[dict]) -> str:
+def _monday_runs_html(runs: list[dict], products: dict | None = None) -> str:
     rows = "".join(
         "<tr>"
         f"<td data-label='Run'><a href='monday-runs/{_html_escape(run['run_id'])}'>{_html_escape(run['run_id'])}</a></td>"
@@ -2112,7 +2115,7 @@ def _monday_runs_html(runs: list[dict]) -> str:
         )
         + "</td>"
         f"<td data-label='Stage'>{_html_escape(run['workflow_stage'])}</td>"
-        f"<td data-label='Blockers'>{_html_escape(run['exception_count'])}</td>"
+        f"<td data-label='Open blockers'>{_html_escape(run['open_blockers'])}</td>"
         "</tr>"
         for run in runs
     ) or "<tr><td colspan='6'>No emergency Monday runs exist.</td></tr>"
@@ -2127,8 +2130,7 @@ def _monday_runs_html(runs: list[dict]) -> str:
 <label>Business date <input type='date' name='business_date' value='{_form_value(inventory_business_date())}' required></label>
 <label>Run key <small>Use the same key to retry these inputs.</small>
 <input name='idempotency_key' autocomplete='off' required></label>
-<label class="wide">Shopify Variant IDs <small>Separate IDs with commas. Use the exact catalog IDs.</small>
-<input name='variant_ids' autocomplete='off' required></label>
+{desk.product_picker(products or {})}
 <input type='hidden' name='actor' value='browser-value-ignored'>
 <label>Review token <input type='password' name='review_token' autocomplete='current-password' required></label>
 <button type='submit'>Prepare recommendations and stop for review</button></form></section>
@@ -2331,7 +2333,7 @@ def _monday_run_html(
                 f"{_html_escape(item['approved_cases'])} case(s) + "
                 f"{_html_escape(item['approved_loose_units'])} loose; "
                 f"{_html_escape(item['approved_units'])} unit(s) "
-                f"@ ${_html_escape(item['approved_unit_cost'])}; "
+                f"· {desk.price_basis(item['approved_cases'], item['approved_loose_units'], item['approved_units'], item['approved_case_price'], item['approved_unit_cost'])}<br>"
                 f"merchandise ${_html_escape(item['approved_merchandise_total'])}; "
                 f"loose-order fee ${_html_escape(item['approved_loose_order_fee'])}; "
                 f"reviewed line total ${_html_escape(item['approved_line_total'])}; "
@@ -2363,7 +2365,7 @@ def _monday_run_html(
             f"<strong class='product'>{_html_escape(item['product_title'])} · {_html_escape(item['variant_title'])}</strong></td>"
             f"<td class='supplier'>{_html_escape(item['vendor_name'])} · Supplier SKU {_html_escape(item['supplier_sku'])}</td>"
             f"<td><p class='suggestion'><strong>{_html_escape(item['recommended_cases'])} case(s) + {_html_escape(item['recommended_loose_units'])} loose</strong>"
-            f" · {_html_escape(item['recommended_units'])} unit(s) @ ${_html_escape(item['unit_cost'])}</p>"
+            f" · {_html_escape(item['recommended_units'])} unit(s)</p><small>Quoted unit cost ${_html_escape(item['unit_cost'])}. Preview confirms case pricing.</small><br>"
             f"<small>{_html_escape(item['recommendation_status'])} · {minimum_evidence}</small>"
             f"{desk.item_metrics(item)}"
             f"<details><summary>Structured frozen calculation evidence</summary>{evidence_table}<details><summary>Canonical evidence object</summary><pre>{_html_escape(item['metrics'])}</pre></details></details></td>"
@@ -2376,6 +2378,7 @@ def _monday_run_html(
             f"<td>{_html_escape(line['variant_id'])}</td><td>{_html_escape(line['supplier_sku'])}</td>"
             f"<td>{_html_escape(line['cases'])}</td><td>{_html_escape(line['loose_units'])}</td>"
             f"<td>{_html_escape(line['ordered_units'])}</td><td>${_html_escape(line['unit_cost'])}</td>"
+            f"<td>{desk.price_basis(line['cases'], line['loose_units'], line['ordered_units'], line['case_price'], line['unit_cost'])}</td>"
             f"<td>{_html_escape(line.get('captured_available_quantity'))}</td>"
             f"<td>{_html_escape(line.get('inventory_captured_at'))}</td>"
             f"<td>${_html_escape(line['merchandise_total'])}</td>"
@@ -2402,7 +2405,7 @@ def _monday_run_html(
             f"{_html_escape(draft.get('economics_confirmed_by'))}</p>"
             "<div class='data' role='region' aria-label='Draft line details' tabindex='0'>"
             "<table><thead><tr><th>Variant</th><th>Supplier SKU</th><th>Cases</th><th>Loose</th>"
-            "<th>Units</th><th>Unit cost</th><th>Captured Available</th><th>Captured at</th><th>Merchandise</th><th>Loose fee</th>"
+            "<th>Units</th><th>Unit cost</th><th>Price basis</th><th>Captured Available</th><th>Captured at</th><th>Merchandise</th><th>Loose fee</th>"
             f"<th>Line total</th></tr></thead><tbody>{line_rows}</tbody></table></div></section>"
         )
     names = {d["vendor_id"]: d["vendor_name"] for d in drafts["drafts"]}
@@ -2683,32 +2686,48 @@ supersede an existing DRAFT.</p>
 
 @app.get("/monday-runs")
 def monday_runs_page():
-    with _db_conn() as conn:
-        runs = list_monday_runs(conn)
-    return HTMLResponse(_monday_runs_html(runs), headers={"Cache-Control": "no-store"})
+    try:
+        with _db_conn() as conn:
+            runs = list_monday_runs(conn)
+            products = monday_product_choices(conn)
+    except MondayRecommendationError as exc:
+        raise HTTPException(status_code=409, detail=str(exc)) from exc
+    return HTMLResponse(_monday_runs_html(runs, products), headers={"Cache-Control": "no-store"})
 
 
 @app.post("/monday-runs/prepare")
 def monday_runs_prepare(
     business_date: date = Form(...),
     idempotency_key: str = Form(...),
-    variant_ids: str = Form(...),
+    variant_ids: str = Form(""),
+    picked_product: list[str] | None = Form(None),
     actor: str = Form(...),
     review_token: str = _review_token_form(),
 ):
     _require_review_token(review_token)
     actor = _server_audit_actor(actor)
     canonical_ids = tuple(value.strip() for value in variant_ids.split(",") if value.strip())
-    if not canonical_ids:
-        raise HTTPException(status_code=400, detail="At least one canonical Variant ID is required")
+    choices = frozenset(picked_product or ())
+    if picked_product and (
+        variant_ids.strip() or len(choices) != len(picked_product) or len(choices) > PICKER_LIMIT
+    ):
+        raise HTTPException(status_code=400, detail="Use the product list or enter exact IDs, once per product.")
+    if not canonical_ids and not choices:
+        raise HTTPException(status_code=400, detail="Select at least one product or enter a Variant ID.")
     try:
         with _db_conn() as conn:
+            if choices:
+                catalog = monday_product_choices(conn)
+                if not choices.issubset(catalog):
+                    raise MondayRecommendationError(STALE_PRODUCT)
+                canonical_ids = tuple(catalog[key][0] for key in sorted(choices))
             result = prepare_monday_run(
                 conn,
                 business_date=business_date,
                 idempotency_key=idempotency_key,
                 variant_ids=canonical_ids,
                 actor=actor,
+                picked_products=choices or None,
             )
     except MondayRecommendationError as exc:
         raise HTTPException(status_code=409, detail=str(exc)) from exc
