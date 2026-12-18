@@ -51,7 +51,18 @@ const CHILD_CAPABLE_TARGET_TYPES = new Set(GUARDED_TARGET_TYPES);
 const INERT_TARGET_TYPES = new Set(["browser", "tab"]);
 const SOCKET_GUARD_BINDING = "__buffaloPrivateBrowserSocketAttempt";
 const PAGE_LOAD_TIMEOUT_MS = 120000;
-const SOCKET_GUARD_SOURCE = `(() => {
+// Chromium can run the opener's document script in a popup before its
+// paused target attaches. Keep the original function in a per-audit lexical
+// binding, outside window properties. Only that exact object may be reused.
+const guardName = "__buffaloSocketGuard" + crypto.randomBytes(16).toString("hex");
+const SOCKET_GUARD_CHECK = `(() => {
+  if (typeof ${guardName} === "undefined") return "missing";
+  const property = Object.getOwnPropertyDescriptor(globalThis, "WebSocket");
+  return typeof ${guardName} === "function" && globalThis.WebSocket === ${guardName} &&
+    property?.value === ${guardName} &&
+    property.writable === false && property.configurable === false;
+})()`;
+const SOCKET_GUARD_SOURCE = `const ${guardName} = (() => {
   const report = globalThis[${JSON.stringify(SOCKET_GUARD_BINDING)}];
   if (typeof report !== "function") return false;
   const BlockedWebSocket = function(rawUrl) {
@@ -64,8 +75,9 @@ const SOCKET_GUARD_SOURCE = `(() => {
   Object.defineProperty(globalThis, "WebSocket", {
     value: BlockedWebSocket, configurable: false, writable: false
   });
-  return globalThis.WebSocket === BlockedWebSocket;
-})()`;
+  return BlockedWebSocket;
+})();
+${SOCKET_GUARD_CHECK}`;
 const ARTIFACT_NAMES = [
   "owner-preview.html",
   "owner-worksheet.csv",
@@ -459,11 +471,13 @@ class BrowserCdpClient {
             sessionId,
           );
         }
-        const installed = await this.send(
-          "Runtime.evaluate",
-          {expression: SOCKET_GUARD_SOURCE, returnByValue: true},
-          sessionId,
+        const evaluateGuard = (expression) => this.send(
+          "Runtime.evaluate", {expression, returnByValue: true}, sessionId,
         );
+        let installed = await evaluateGuard(SOCKET_GUARD_CHECK);
+        if (!installed.exceptionDetails && installed.result?.value === "missing") {
+          installed = await evaluateGuard(SOCKET_GUARD_SOURCE);
+        }
         if (installed.exceptionDetails || installed.result?.value !== true) {
           throw new Error("WebSocket pre-network guard installation failed");
         }
@@ -1045,15 +1059,26 @@ async function audit(client) {
     if (popupUrl.origin !== ALLOWED_ORIGIN) {
       throw new Error("adversarial popup path left the allowed origin");
     }
-    // Browser-level creation returns before waitForDebuggerOnStart resumes the
-    // target. Runtime.evaluate(window.open(...)) would wait on that paused
-    // target and deadlock the acceptance phase.
+    // Loading the fixture during target creation can stall Network.enable
+    // on a paused renderer. Navigate only after the new blank page has its
+    // own active guard, independently of any popup opened by the page.
     const opened = await client.send("Target.createTarget", {
-      url: popupUrl.href,
+      url: "about:blank",
       newWindow: true,
     });
     if (!opened?.targetId) throw new Error("adversarial popup could not be created");
     await client.settleTargets(150, 5000);
+    const popup = client.targets.get(opened.targetId);
+    if (!popup || popup.type !== "page" || popup.destroyed ||
+        !client.targetHasActiveGuard(popup) || popup.activeSessionIds.size !== 1) {
+      throw new Error("adversarial popup guard is unavailable");
+    }
+    const [popupSession] = popup.activeSessionIds;
+    const loaded = client.waitEvent("Page.loadEventFired", popupSession, PAGE_LOAD_TIMEOUT_MS);
+    void loaded.catch(() => {});
+    const navigation = await client.send("Page.navigate", {url: popupUrl.href}, popupSession);
+    if (navigation.errorText) throw new Error("adversarial popup navigation failed");
+    await loaded;
     await sleep(500);
     await client.settleTargets(150, 5000);
   }

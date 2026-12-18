@@ -1,3 +1,22 @@
+## December 18, 2026 · Browser audit on the local order desk candidate
+
+Codex is the only writer for this Level 3 validation repair from
+`371a2c4575627f9115539b2407363e255b9e967d`. The separate private research
+browser check in the authoritative suite timed out. A synthetic trace showed
+duplicate socket guard installation and a new target stalled on Network.enable.
+Make the existing popup proof executable without trusting an arbitrary blocker
+or resuming an unguarded target. Preserve the timeout, authorization rules,
+allowed origin, target ledger, worker and output contracts. No private inputs
+or runtime changes. Work in an isolated clone while the app validation runs.
+
+Test the actual nested worker, popup, timers, socket attempts and empty second
+listener. Require the deliberate live detachment to fail the audit. Also check
+the ordinary authenticated and disabled-auth browser paths and startup. Keep
+the original authoritative failure tied to the app source. Only claim checks
+actually run on the repair. Use existing synthetic fixtures, dependency lock
+and local resource limits. Freeze the repair for independent Claude review
+alongside the open app review. No change to the phase, host or release gates.
+
 ## December 18, 2026 · Product selection and accurate order summaries
 
 Codex alone owns this Level 3 offline order desk delta from

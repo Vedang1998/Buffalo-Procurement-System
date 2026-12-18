@@ -1810,6 +1810,12 @@ print(json.dumps(sorted(forbidden & set(sys.modules))))
                 self.assertGreaterEqual(summary["destroyed"], 1)
                 self.assertTrue(
                     any(
+                        item["targetType"] == "page" and item["url"].endswith("/popup-timer")
+                        for item in failed["blocked_external_requests"]
+                    )
+                )
+                self.assertTrue(
+                    any(
                         item["url"].endswith("/nested-worker-timer")
                         for item in failed["external_requests"]
                     )
