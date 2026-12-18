@@ -1,6 +1,6 @@
 # Buffalo Procurement OS — Codex Handoff
 
-**Updated:** 2026-11-03 (UTC)
+**Updated:** 2026-12-18 (UTC)
 
 **Phase numbering:** This handoff follows `procurement/docs/authority/03_REPLIT_BUILD_EXECUTION_PROMPT_v2_1.md`: Phase 3 is catalog reconciliation and Phase 4 is historical ShopifyQL sales backfill/reconciliation.
 
@@ -9,6 +9,52 @@ This is an operational checkpoint, not a replacement for the canonical specifica
 **Operating process:** every coding/review/release session must follow `docs/PROJECT_GOVERNANCE.md`. At each meaningful milestone, this handoff must be refreshed with verified state, tests, readiness gates, material counts/control totals, open risks/decisions, Git reference, and exact next authorization boundary.
 
 ## Verified current state
+
+### 2026-12-18 · Storage identity verified, retention still incomplete
+
+Isolated documentation checkpoint on `docs/retention-checkpoint-20261218` from
+`c26c3364e15e3a808379d723006ab1a3ee70f2c3`, tree
+`b46bbe544029deb9d27596db72750aeb50c2d8bc`. Codex is the sole writer of this
+checkpoint. The active writer must reconcile it. No application, workflow,
+phase, environment policy or accepted input changed. The five process files
+from `1f4ac6da5fea108d48d8c746ac06e0d3ac586c1a` match the active tree
+through adoption commit `d2c22ad617e32dca56d932d56bd84cdcaeb543f5`.
+
+The immediate gate is durable storage and independent download of the frozen
+runtime evidence. See the [read-only inventory](review/2026-10-27-runtime-control-lifecycle/dec18-retention-inventory.json).
+Authenticated Railway reads matched the approved IDs and bucket name.
+The authorized prefix and its SHA-256 folder each returned zero files and
+zero subfolders with no further page. This observation supersedes the prior
+access limitation for listing only. No credentials were retrieved, no
+objects were uploaded and no remote bytes were verified.
+
+The original manifest still binds 82 objects totaling 179,277,768 bytes.
+Ten objects including the manifest matched directly from Git, and two
+original clear payloads matched by size and hash. This is no new signature
+verdict. This workspace lacks 70 objects, including the exact November 3
+replacement release and index. Historical receipts cannot supply those bytes.
+The available connector cannot conditionally upload objects. No second login
+was started. The prior cache was absent. No service or persistent resource
+was started for this check.
+
+Next, use the existing approved transfer environment. First recover the fixed
+November 3 release and index and check their exact pins. Do not substitute a
+newer index. Verify all 82 objects locally, recheck the destination, create
+only absent keys with no overwrite, refuse conflicting bytes, and independently
+download and verify the full set. The 200 MiB limit and storage approval stand.
+
+The [narrow Claude Code review](review/2026-10-27-runtime-control-lifecycle/nov3-signature-status-candidate.md)
+of `216169bf..fb2dc86` is still pending. No reviewer was invoked.
+The frozen material target and its historical validation are unchanged.
+No authoritative suite, startup, hosted acceptance or live purchase gate ran
+on this documentation branch. Present the existing combined decision only
+after both prerequisites pass. No installation, activation, credential release,
+deployment, merge or purchasing authority follows.
+
+A separate offline design preview used only synthetic values. Checks covered
+729 decision combinations and browser review through three vendor drafts.
+Those checks apply only to the mockup. No product data, preview assets or
+application changes are included here.
 
 ### 2026-11-03 strict signature-status repair; retention access boundary
 

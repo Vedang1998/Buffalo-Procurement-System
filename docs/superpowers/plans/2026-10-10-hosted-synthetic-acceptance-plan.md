@@ -1,3 +1,13 @@
+## December 18, 2026 · Read-only retention checkpoint
+
+Codex checked the existing storage prerequisite within the current limit.
+[The inventory](../../review/2026-10-27-runtime-control-lifecycle/dec18-retention-inventory.json)
+records a verified destination, empty authorized folders, 12 of 82 objects
+matched locally and no transfer. Recover the exact 70 missing objects before
+conditional transfer and fresh readback. The independent signature-status
+review and the later installation decision remain separate. This isolated
+documentation update does not change the authorized runtime plan or gates.
+
 ## October31 continuation checkpoint — no canonical milestone change
 
 Current2026-11-03 continuation: signature-status repair `fb2dc86a43330f13376369c59db815dd03eb4d70`

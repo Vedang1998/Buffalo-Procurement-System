@@ -1,0 +1,99 @@
+{
+  "observed_utc_date": "2026-12-18",
+  "scope": "Read-only storage inventory and repository availability. No transfer, credential read, signature verdict or installation.",
+  "source": {
+    "commit": "c26c3364e15e3a808379d723006ab1a3ee70f2c3",
+    "tree": "b46bbe544029deb9d27596db72750aeb50c2d8bc"
+  },
+  "manifest": {
+    "path": "docs/review/2026-10-27-runtime-control-lifecycle/nov3-retention-package.json",
+    "sha256": "d8ce40daf1d41cc472aa78fb5dfaa6428887a1bd9d9249658badcebce57dfbe1",
+    "manifest_bytes": 20682,
+    "payload_count": 81,
+    "payload_bytes": 179257086,
+    "unique_including_manifest": 82,
+    "bytes_including_manifest": 179277768,
+    "max_bytes": 209715200,
+    "headroom_bytes": 30437432
+  },
+  "railway": {
+    "identity_source": "Exact target fields in the existing manifest. No endpoint, credential or signed URL recorded.",
+    "project_environment_ids_match": true,
+    "bucket_id_name_match": true,
+    "bucket_state": "live",
+    "staged_bucket_changes": 0,
+    "folder_listings": [
+      {
+        "folder": "native-runtime-evidence/",
+        "direct_keys": 0,
+        "folders": 0,
+        "has_more": false
+      },
+      {
+        "folder": "native-runtime-evidence/sha256/",
+        "direct_keys": 0,
+        "folders": 0,
+        "has_more": false
+      }
+    ],
+    "uploads": 0,
+    "bytes_written": 0,
+    "independent_remote_verified_objects": 0,
+    "independent_remote_verified_bytes": 0,
+    "fresh_download": "NOT_RUN",
+    "retention": "INCOMPLETE"
+  },
+  "local_evidence": {
+    "procedure": "Bound Git blobs by path and blob identity on the observed source. Compared their decoded bytes against the pinned SHA-256 and size for each object. For the two original InRelease files, also compared the clear body between the armor header and signature to the two pinned payloads. No new signature verification.",
+    "github_files_including_manifest": [
+      "noble-2a6a199e-Packages.xz",
+      "nov3-retention-package.json",
+      "native-python-publisher-hashes.txt",
+      "oct29-native-noble-InRelease",
+      "oct29-native-noble-updates-InRelease",
+      "nov3-artifact-recovery.json",
+      "nov3-candidate-route-record-verification.json",
+      "nov3-candidate-signature-verification.json",
+      "nov3-original-release-signature-verification.json",
+      "nov3-replacement-metadata-candidate.json"
+    ],
+    "github_direct_count": 10,
+    "github_direct_bytes": 1890161,
+    "original_clear_body_count": 2,
+    "original_clear_body_bytes": 380211,
+    "matched_count": 12,
+    "matched_bytes": 2270372,
+    "unavailable_count": 70,
+    "unavailable_bytes": 177007396,
+    "unavailable_groups": [
+      {
+        "what": "66 runtime artifacts and publisher keyring",
+        "count": 67,
+        "bytes": 175348416,
+        "record": "nov3-artifact-recovery.json identifies the 67 hashes and lengths. Historical receipts are not object bytes."
+      },
+      {
+        "what": "Unadopted November 3 replacement Packages.xz, signed InRelease and corresponding clear payload",
+        "count": 3,
+        "bytes": 1658980,
+        "record": "nov3-replacement-metadata-candidate.json"
+      }
+    ],
+    "earlier_tmp_directories": "NOT_PRESENT_IN_THIS_WORKSPACE",
+    "complete_local_validation": "NOT_RUN_MISSING_OBJECTS"
+  },
+  "status": {
+    "blocker": "This connection can inspect the target but exposes no conditional object upload. The current workspace lacks the complete source and the approved publisher and storage network paths. No additional login started.",
+    "next": "In the trusted transfer environment, recover the exact missing bytes, starting with the fixed replacement signature and index. Revalidate every object. Confirm the exact destination again, create absent keys conditionally, refuse conflicts and independently download and hash every byte into an empty location. No substitution, deletion, new storage or policy change.",
+    "claude_delta": "PENDING",
+    "review_base": "216169bfe82a4275ac78fcb54a716d400fe564c8",
+    "review_target": "fb2dc86a43330f13376369c59db815dd03eb4d70",
+    "review_target_tree": "4fd42f3c33ccd5abcb923239bbee6d2a02ae6373",
+    "review_evidence": "docs/review/2026-10-27-runtime-control-lifecycle/nov3-status-evidence.json",
+    "review_evidence_sha256": "e99d124ae4aad300562051489a47ac37597cb4cb2c15b63cbe458b1bf0c8037c",
+    "metadata_adoption": "NOT_GRANTED",
+    "installation": "NOT_AUTHORIZED",
+    "hosted_acceptance": "NOT_RUN",
+    "phase_change": false
+  }
+}
