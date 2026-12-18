@@ -890,6 +890,38 @@ def reconcile_unpublished_research_staging(
     return len(candidates)
 
 
+def _discard_staging_directory(path: Path, created: os.stat_result) -> None:
+    """Remove only our own directory. Even a recovered failure stops publication."""
+
+    def check(current: os.stat_result) -> None:
+        if (
+            not stat.S_ISDIR(current.st_mode)
+            or not os.path.samestat(current, created)
+            or current.st_uid != os.geteuid()
+            or path.resolve(strict=True) != path
+        ):
+            raise ResearchReleaseError("staging directory identity differs")
+
+    # Keep the inode pinned across the retry. A new directory with the same
+    # name must not acquire the old identity after a partial removal.
+    fd = os.open(path, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW | os.O_CLOEXEC)
+    try:
+        check(os.fstat(fd))
+        try:
+            source_bundle._remove_private_tree(path)
+        except OSError:
+            try:
+                remaining = path.lstat()
+            except FileNotFoundError:
+                pass
+            else:
+                check(remaining)
+                source_bundle._remove_private_tree(path)
+            raise
+    finally:
+        os.close(fd)
+
+
 def _stage_release_with_contract(
     inventory: DeploymentInventory,
     *,
@@ -933,10 +965,12 @@ def _stage_release_with_contract(
     if final.exists() or final.is_symlink():
         raise ResearchReleaseError("release destination already exists")
     temporary = Path(tempfile.mkdtemp(prefix=".research-release.", dir=staging))
-    control = Path(tempfile.mkdtemp(prefix=".research-control.", dir=staging))
+    temporary_info = temporary.lstat()
     promoted = False
-    control_removed = False
+    control_info = None
     try:
+        control = Path(tempfile.mkdtemp(prefix=".research-control.", dir=staging))
+        control_info = control.lstat()
         os.chmod(temporary, 0o700)
         os.chmod(control, 0o700)
         payload = temporary / "payload"
@@ -1044,8 +1078,10 @@ def _stage_release_with_contract(
         bundle_recheck.unlink()
         if pre_publish_validator is not None:
             pre_publish_validator()
-        source_bundle._remove_private_tree(control)
-        control_removed = True
+        # Disarm the fallback first. The helper owns the bounded cleanup
+        # and a failure must never proceed to the irreversible rename.
+        captured_control, control_info = control_info, None
+        _discard_staging_directory(control, captured_control)
         _fsync_directory(staging)
         _rename_noreplace(temporary, final)
         promoted = True
@@ -1060,10 +1096,12 @@ def _stage_release_with_contract(
     except (ResearchTransferError, source_bundle.SourceBundleError) as exc:
         raise ResearchReleaseError(str(exc)) from exc
     finally:
-        if not control_removed and control.exists():
-            source_bundle._remove_private_tree(control)
-        if not promoted and temporary.exists():
-            source_bundle._remove_private_tree(temporary)
+        try:
+            if control_info is not None:
+                _discard_staging_directory(control, control_info)
+        finally:
+            if not promoted:
+                _discard_staging_directory(temporary, temporary_info)
 
 
 def _read_release_manifest(

@@ -260,6 +260,107 @@ class StagingResearchReleaseTests(unittest.TestCase):
         self.assertFalse((self.destination / "accepted-release").exists())
         self.assertEqual(list(self.staging.iterdir()), [])
 
+    def test_second_directory_failure_removes_only_the_first_allocation(self) -> None:
+        original = tempfile.mkdtemp
+        sibling = self.staging / "unrelated"
+        sibling.mkdir()
+
+        def allocate(*args, **kwargs):
+            if kwargs.get("prefix") == ".research-control.":
+                raise OSError("control allocation refused")
+            return original(*args, **kwargs)
+
+        with self.closure.accepted_inventory() as inventory:
+            with mock.patch.object(release.tempfile, "mkdtemp", allocate):
+                with self.assertRaisesRegex(OSError, "control allocation refused"):
+                    self._stage(inventory)
+        self.assertEqual(list(self.staging.iterdir()), [sibling])
+        self.assertEqual(list(self.destination.iterdir()), [])
+
+    def test_early_refusal_and_one_cleanup_failure_remove_both_roots(self) -> None:
+        remove = release.source_bundle._remove_private_tree
+        for kind in (".research-control.", ".research-release."):
+            with self.subTest(kind=kind):
+                calls = []
+
+                def fail_once(path: Path) -> None:
+                    if path.name.startswith(kind):
+                        calls.append(path)
+                        if len(calls) == 1:
+                            raise OSError("transient cleanup refusal")
+                    remove(path)
+
+                with (
+                    self.closure.accepted_inventory() as inventory,
+                    mock.patch.object(
+                        release, "_copy_member", side_effect=ResearchReleaseError("early refusal")
+                    ),
+                    mock.patch.object(release.source_bundle, "_remove_private_tree", fail_once),
+                    self.assertRaisesRegex(OSError, "transient cleanup refusal") as error,
+                ):
+                    self._stage(inventory)
+                self.assertIsInstance(error.exception.__context__, ResearchReleaseError)
+                self.assertEqual(len(calls), 2)
+                self.assertEqual(calls[0], calls[1])
+                self.assertEqual(list(self.staging.iterdir()), [])
+                self.assertEqual(list(self.destination.iterdir()), [])
+
+    def test_persistent_control_failure_still_removes_unpublished_payload(self) -> None:
+        remove = release.source_bundle._remove_private_tree
+        attempts = []
+
+        def fail_control(path: Path) -> None:
+            if path.name.startswith(".research-control."):
+                attempts.append(path)
+                raise OSError("persistent cleanup refusal")
+            remove(path)
+
+        with (
+            self.closure.accepted_inventory() as inventory,
+            mock.patch.object(
+                release, "_copy_member", side_effect=ResearchReleaseError("early refusal")
+            ),
+            mock.patch.object(release.source_bundle, "_remove_private_tree", fail_control),
+            self.assertRaisesRegex(OSError, "persistent cleanup refusal"),
+        ):
+            self._stage(inventory)
+        self.assertEqual(len(attempts), 2)
+        self.assertEqual(attempts[0], attempts[1])
+        self.assertEqual(list(self.staging.iterdir()), [attempts[0]])
+        self.assertEqual(list(self.destination.iterdir()), [])
+
+    def test_cleanup_retry_refuses_replaced_directory_and_preserves_sibling(self) -> None:
+        remove = release.source_bundle._remove_private_tree
+        calls = []
+        backup = self.staging / "moved-control"
+        published = self.destination / "other-release"
+        published.mkdir()
+        (published / "marker").write_bytes(b"unchanged")
+
+        def replace_control(path: Path) -> None:
+            if path.name.startswith(".research-control."):
+                calls.append(path)
+                path.rename(backup)
+                path.mkdir(mode=0o700)
+                (path / "marker").write_bytes(b"replacement")
+                raise OSError("cleanup interrupted")
+            remove(path)
+
+        with (
+            self.closure.accepted_inventory() as inventory,
+            mock.patch.object(
+                release, "_copy_member", side_effect=ResearchReleaseError("early refusal")
+            ),
+            mock.patch.object(release.source_bundle, "_remove_private_tree", replace_control),
+            self.assertRaisesRegex(ResearchReleaseError, "staging directory identity"),
+        ):
+            self._stage(inventory)
+        self.assertEqual(len(calls), 1)
+        self.assertEqual(set(self.staging.iterdir()), {backup, calls[0]})
+        self.assertEqual((calls[0] / "marker").read_bytes(), b"replacement")
+        self.assertEqual(list(self.destination.iterdir()), [published])
+        self.assertEqual((published / "marker").read_bytes(), b"unchanged")
+
     def test_post_commit_durability_error_reports_published_state(self) -> None:
         real_fsync = release._fsync_directory
 

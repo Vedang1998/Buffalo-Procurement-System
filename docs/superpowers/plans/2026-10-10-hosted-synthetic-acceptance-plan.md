@@ -1,3 +1,23 @@
+## December 18, 2026 · Failed staging must clean up both private directories
+
+Codex owns this Level 3 repair from
+`c48f8d3f8583556c91c327febb1d2e1f586a4332`. Both full runs exposed a compound failure in the
+existing staging research release test. An early source refusal followed by
+a transient cleanup error left the unpublished payload and control directories
+in the disposable staging fixture. A failed second allocation can also leave
+the first directory behind. This blocks safe cleanup in the synthetic staging
+proof. Limit the change to owned temporary directories in this function.
+
+Keep the supervisor-private parent, immutable source checks, no-replace publish,
+durability, crash recovery policy and host permissions unchanged. Never clean
+a published path or a substituted directory. Allow a bounded second attempt
+only for a failed cleanup, with the original failure still visible and no
+promotion. Ensure one failure cannot skip the other cleanup. Check transient,
+permanent, swapped and allocation failures with disposable synthetic fixtures.
+Use the same locked tools and local resource limits. Run focused, startup and
+full checks. Freeze for independent review. No privileged action, runtime
+configuration, host installation, phase, deployment or purchasing authority.
+
 ## December 18, 2026 · Browser audit on the local order desk candidate
 
 Codex is the only writer for this Level 3 validation repair from
