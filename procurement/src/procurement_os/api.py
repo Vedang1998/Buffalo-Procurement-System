@@ -11,6 +11,7 @@ from fastapi import FastAPI, File, Form, HTTPException, Request, UploadFile
 from fastapi.responses import HTMLResponse, RedirectResponse, Response
 from pydantic import BaseModel
 
+from . import order_desk as desk
 from .catalog import (
     approve_recreated_variant, recompute_catalog_gate, reject_recreation_candidate,
     retire_missing_variant,
@@ -2100,43 +2101,47 @@ def historical_sales_review_decide(
 def _monday_runs_html(runs: list[dict]) -> str:
     rows = "".join(
         "<tr>"
-        f"<td><a href='monday-runs/{_html_escape(run['run_id'])}'>{_html_escape(run['run_id'])}</a></td>"
-        f"<td>{_html_escape(run['business_date'])}</td>"
-        f"<td>{_html_escape(run['status'])}</td>"
-        f"<td>{_html_escape(run['model_version'])}"
+        f"<td data-label='Run'><a href='monday-runs/{_html_escape(run['run_id'])}'>{_html_escape(run['run_id'])}</a></td>"
+        f"<td data-label='Date'>{_html_escape(run['business_date'])}</td>"
+        f"<td data-label='Status'>{_html_escape(run['status'])}</td>"
+        f"<td data-label='Method'>{_html_escape(run['model_version'])}"
         + (
             "<br><strong>SYNTHETIC SELECTED OFFER — TEST DATA / NO REAL AUTHORITY</strong>"
             if run.get("synthetic_selected_offer_inputs")
             else ""
         )
         + "</td>"
-        f"<td>{_html_escape(run['workflow_stage'])}</td>"
-        f"<td>{_html_escape(run['exception_count'])}</td>"
+        f"<td data-label='Stage'>{_html_escape(run['workflow_stage'])}</td>"
+        f"<td data-label='Blockers'>{_html_escape(run['exception_count'])}</td>"
         "</tr>"
         for run in runs
     ) or "<tr><td colspan='6'>No emergency Monday runs exist.</td></tr>"
-    return f"""<!doctype html><html><head><title>Monday Procurement Runs</title>
-<style>body{{font-family:system-ui,sans-serif;max-width:1120px;margin:2rem auto;padding:0 1rem;color:#1f2328}}
-.warning{{border:2px solid #b42318;background:#ffebe9;padding:12px;font-weight:700}}table{{border-collapse:collapse;width:100%;margin:16px 0}}th,td{{border:1px solid #d1d9e0;padding:7px;text-align:left}}form{{display:grid;gap:9px;max-width:700px}}input,button{{padding:7px}}</style></head><body>
-{_operational_nav('', current='Monday Procurement')}
+    header = desk.header("Monday Procurement Runs", home="monday-runs",
+                         nav=_operational_nav("", current="Monday Procurement"))
+    return f"""{header}
 <p class='warning'>TEST DATA — NOT FOR ORDERING. Internal DRAFT review only. No release or Shopify action is available.</p>
 <h1>Monday Procurement Runs</h1>
-<form method='post' action='monday-runs/prepare'>
+<p>Open an existing run to resume review. Each business date can have only one active run.</p>
+<section class="panel"><h2>Prepare a run</h2>
+<form class='prepare' method='post' action='monday-runs/prepare'>
 <label>Business date <input type='date' name='business_date' value='{_form_value(inventory_business_date())}' required></label>
-<label>Idempotency key <input name='idempotency_key' required></label>
-<label>Canonical Shopify Variant IDs (comma separated) <input name='variant_ids' required></label>
+<label>Run key <small>Use the same key to retry these inputs.</small>
+<input name='idempotency_key' autocomplete='off' required></label>
+<label class="wide">Shopify Variant IDs <small>Separate IDs with commas. Use the exact catalog IDs.</small>
+<input name='variant_ids' autocomplete='off' required></label>
 <input type='hidden' name='actor' value='browser-value-ignored'>
-<p>The immutable audit actor comes from the authenticated local session.</p>
 <label>Review token <input type='password' name='review_token' autocomplete='current-password' required></label>
-<button type='submit'>Prepare recommendations and stop for review</button></form>
-<h2>Frozen runs</h2><table><thead><tr><th>Run</th><th>Business date</th><th>Status</th><th>Method</th><th>Stage</th><th>Open blockers</th></tr></thead>
-<tbody>{rows}</tbody></table></body></html>"""
+<button type='submit'>Prepare recommendations and stop for review</button></form></section>
+<h2>Frozen runs</h2><div class="run-list"><table><thead><tr><th>Run</th><th>Business date</th><th>Status</th><th>Method</th><th>Stage</th><th>Open blockers</th></tr></thead>
+<tbody>{rows}</tbody></table></div>{desk.END}"""
 
 
 def _monday_run_html(
     run: dict, review: dict, drafts: dict, artifacts: list[dict]
 ) -> str:
     run_id = _html_escape(run["run_id"])
+    header = desk.header("Monday run " + str(run["run_id"]), home="../monday-runs",
+                         nav=_operational_nav("../", current="Monday Procurement"))
     current_v2 = (
         run.get("model_version")
         in {
@@ -2184,7 +2189,7 @@ def _monday_run_html(
         elif can_review:
             control = f"""<form method='post' action='{run_id}/blockers/{item['exception_id']}/exclude'>
 	<input type='hidden' name='expected_input_fingerprint' value='{_form_value(run['input_fingerprint'])}'>
-	<label>Exclusion reason <input name='reason' required></label>
+	<label>Exclusion reason for Variant {_html_escape(item['variant_id'])} <input name='reason' required></label>
 	<input type='hidden' name='actor' value='browser-value-ignored'>
 <label>Review token <input type='password' name='review_token' autocomplete='current-password' required></label>
 <button type='submit'>Acknowledge and exclude from this run only</button></form>"""
@@ -2198,14 +2203,18 @@ def _monday_run_html(
         else:
             control = "Not excluded before review completion."
         blocker_rows.append(
-            "<tr>"
-            f"<td>{_html_escape(item['variant_id'])}</td>"
-            f"<td>{_html_escape(item['vendor_id'])}</td>"
-            f"<td>{_html_escape(item['message'])}</td>"
+            f"<tr id='block-{int(item['exception_id'])}'>"
+            f"<td class='id'>{_html_escape(item['variant_id'])}</td>"
+            f"<td>Vendor {_html_escape(item['vendor_id'])}</td>"
+            f"<td><strong>{_html_escape(item['message'])}</strong></td>"
             f"<td>{control}</td></tr>"
         )
-    blockers = "".join(blocker_rows) or (
-        "<tr><td colspan='4'>No original run blockers.</td></tr>"
+    blockers = (
+        "<h2 id='blockers'>Blockers</h2><table class='card-table'><thead class='sr'>"
+        "<tr><th>Variant</th><th>Vendor</th><th>Original reason</th>"
+        "<th>RUN_ONLY disposition</th></tr></thead><tbody>"
+        + "".join(blocker_rows) + "</tbody></table>"
+        if blocker_rows else "<p class='detail' id='blockers'>No original run blockers.</p>"
     )
     review_rows = []
     for item in review["items"]:
@@ -2315,9 +2324,10 @@ def _monday_run_html(
             f"{_html_escape(frozen_terms.get('minimum_value'))}; below-minimum fee "
             f"${_html_escape(frozen_terms.get('below_minimum_fee'))}."
         )
-        if item["decision_id"] is not None:
+        reviewed = item["decision_id"] is not None
+        if reviewed:
             decision = (
-                f"<b>{_html_escape(item['action'])}</b>: "
+                f"<span class='marker'>Recorded · {_html_escape(item['action'])}</span><br>"
                 f"{_html_escape(item['approved_cases'])} case(s) + "
                 f"{_html_escape(item['approved_loose_units'])} loose; "
                 f"{_html_escape(item['approved_units'])} unit(s) "
@@ -2336,15 +2346,10 @@ def _monday_run_html(
                     else ""
                 )
             )
+            if item.get("comment"):
+                decision += f"<p class='note'>{_html_escape(item['comment'])}</p>"
         elif can_review:
-            decision = f"""<form method='post' action='{run_id}/recommendations/{item['recommendation_id']}/review'>
-<input type='hidden' name='expected_input_fingerprint' value='{_form_value(run['input_fingerprint'])}'>
-<label>Decision <select name='action'><option>ACCEPT</option><option>EDIT_QUANTITY</option><option>REJECT</option></select></label>
-<label>Cases <input type='number' min='0' step='1' name='approved_cases' value='{_form_value(item['recommended_cases'])}'></label>
-<label>Loose units <input type='number' min='0' step='1' name='approved_loose_units' value='{_form_value(item['recommended_loose_units'])}'></label>
-	<label>Comment <input name='comment'></label><input type='hidden' name='actor' value='browser-value-ignored'>
-<label>Review token <input type='password' name='review_token' autocomplete='current-password' required></label>
-<button type='submit'>Record immutable decision</button></form>"""
+            decision = desk.decision_form(run["run_id"], run["input_fingerprint"], item)
         elif retired_v1:
             decision = (
                 "FORECAST_METHOD_RETIRED_REPREPARATION_REQUIRED — no new V1 review "
@@ -2353,12 +2358,14 @@ def _monday_run_html(
         else:
             decision = "No review action is available at this workflow stage."
         review_rows.append(
-            "<tr>"
-            f"<td>{_html_escape(item['variant_id'])}<br><small>{_html_escape(item['product_title'])} / {_html_escape(item['variant_title'])}</small></td>"
-            f"<td>{_html_escape(item['vendor_name'])}</td>"
-            f"<td>{_html_escape(item['recommended_cases'])} case(s) + {_html_escape(item['recommended_loose_units'])} loose<br>"
-            f"{_html_escape(item['recommended_units'])} unit(s) @ ${_html_escape(item['unit_cost'])}"
-            f"<br><small>{minimum_evidence}</small>"
+            f"<tr id='item-{int(item['recommendation_id'])}' class='{'recorded' if reviewed else 'pending'}'>"
+            f"<td class='id'>{_html_escape(item['variant_id'])}<br>"
+            f"<strong class='product'>{_html_escape(item['product_title'])} · {_html_escape(item['variant_title'])}</strong></td>"
+            f"<td class='supplier'>{_html_escape(item['vendor_name'])} · Supplier SKU {_html_escape(item['supplier_sku'])}</td>"
+            f"<td><p class='suggestion'><strong>{_html_escape(item['recommended_cases'])} case(s) + {_html_escape(item['recommended_loose_units'])} loose</strong>"
+            f" · {_html_escape(item['recommended_units'])} unit(s) @ ${_html_escape(item['unit_cost'])}</p>"
+            f"<small>{_html_escape(item['recommendation_status'])} · {minimum_evidence}</small>"
+            f"{desk.item_metrics(item)}"
             f"<details><summary>Structured frozen calculation evidence</summary>{evidence_table}<details><summary>Canonical evidence object</summary><pre>{_html_escape(item['metrics'])}</pre></details></details></td>"
             f"<td>{decision}</td></tr>"
         )
@@ -2385,7 +2392,7 @@ def _monday_run_html(
             for line in draft["lines"]
         )
         draft_sections.append(
-            f"<h3>{_html_escape(draft['vendor_name'])} — DRAFT</h3>"
+            f"<section class='vendor-card'><h3>{_html_escape(draft['vendor_name'])} — DRAFT</h3>"
             f"<p>PO {_html_escape(draft['po_id'])}; merchandise ${_html_escape(draft['merchandise_total'])}; "
             f"loose-order fees ${_html_escape(draft['loose_order_fee_total'])}; "
             f"below-minimum fee ${_html_escape(draft['below_minimum_fee'])}; "
@@ -2393,17 +2400,25 @@ def _monday_run_html(
             f"minimum shortfall {_html_escape(draft.get('minimum_shortfall'))}; "
             f"disposition {_html_escape(draft.get('minimum_disposition'))}; confirmed by "
             f"{_html_escape(draft.get('economics_confirmed_by'))}</p>"
+            "<div class='data' role='region' aria-label='Draft line details' tabindex='0'>"
             "<table><thead><tr><th>Variant</th><th>Supplier SKU</th><th>Cases</th><th>Loose</th>"
             "<th>Units</th><th>Unit cost</th><th>Captured Available</th><th>Captured at</th><th>Merchandise</th><th>Loose fee</th>"
-            f"<th>Line total</th></tr></thead><tbody>{line_rows}</tbody></table>"
+            f"<th>Line total</th></tr></thead><tbody>{line_rows}</tbody></table></div></section>"
         )
-    artifact_rows = "".join(
-        "<tr>"
-        f"<td>{_html_escape(item['artifact_type'])}</td><td>{_html_escape(item['vendor_id'])}</td>"
-        f"<td>{_html_escape(item['size_bytes'])}</td>"
-        f"<td><a href='{run_id}/artifacts/{item['artifact_id']}'>Download hash-checked artifact</a></td></tr>"
-        for item in artifacts
-    ) or "<tr><td colspan='4'>No artifacts built.</td></tr>"
+    names = {d["vendor_id"]: d["vendor_name"] for d in drafts["drafts"]}
+    artifact_rows = []
+    for artifact in artifacts:
+        vendor = artifact["vendor_id"]
+        label = (f"Download {_html_escape(names.get(vendor, vendor))} CSV"
+                 if vendor else "Download review packet")
+        artifact_rows.append(
+            "<tr>"
+            f"<td data-label='Type'>{_html_escape(artifact['artifact_type'])}</td>"
+            f"<td data-label='Vendor'>{_html_escape(vendor)}</td>"
+            f"<td data-label='Bytes'>{_html_escape(artifact['size_bytes'])}</td>"
+            f"<td data-label='File'><a href='{run_id}/artifacts/{int(artifact['artifact_id'])}'>{label}</a></td></tr>"
+        )
+    files = "".join(artifact_rows) or "<tr><td colspan='4'>No artifacts built.</td></tr>"
     merchandise_grand = sum(
         (Decimal(str(draft["merchandise_total"])) for draft in drafts["drafts"]),
         Decimal("0"),
@@ -2417,18 +2432,22 @@ def _monday_run_html(
         Decimal("0"),
     )
     grand_summary = (
-        f"<p><b>Grand totals:</b> merchandise ${_html_escape(merchandise_grand)}; "
+        f"<p class='grand'><b>Grand totals:</b> merchandise ${_html_escape(merchandise_grand)}; "
         f"fees ${_html_escape(fee_grand)}; internal DRAFT total ${_html_escape(total_grand)}.</p>"
         if drafts["drafts"]
         else "<p>No vendor or grand total exists until reviewed quantities are built.</p>"
     )
+    if not drafts["drafts"] and run["workflow_stage"] == "PACKET_BUILT":
+        grand_summary = "<p>No-order run. The review packet records all decisions.</p>"
     build_form = ""
     if can_build:
-        build_form = f"""<form method='post' action='{run_id}/build'>
+        build_label = ("Preview vendor drafts and fees" if run["workflow_stage"] == "REVIEWED"
+                       else "Build/replay internal DRAFTs and review packet")
+        build_form = f"""<section class='confirm' id='build'><form method='post' action='{run_id}/build'>
 	<input type='hidden' name='actor' value='browser-value-ignored'>
 	<p>Builder identity comes from the authenticated local session.</p>
 <label>Review token <input type='password' name='review_token' autocomplete='current-password' required></label>
-<button type='submit'>Build/replay internal DRAFTs and review packet</button></form>"""
+<button type='submit'>{build_label}</button></form></section>"""
     retirement_form = ""
     if can_retire:
         retirement_form = f"""<section class='warning'>
@@ -2441,25 +2460,40 @@ and performs no PO release or Shopify action.</p>
 <label>Required retirement reason <input name='reason' required></label>
 <label>Review token <input type='password' name='review_token' autocomplete='current-password' required></label>
 <button type='submit'>Preview exact V1 retirement</button></form></section>"""
-    return f"""<!doctype html><html><head><title>Monday Run {run_id}</title>
-<style>body{{font-family:system-ui,sans-serif;max-width:1240px;margin:2rem auto;padding:0 1rem;color:#1f2328}}.warning{{border:2px solid #b42318;background:#ffebe9;padding:12px;font-weight:700}}
-	table{{border-collapse:collapse;width:100%;margin:12px 0}}th,td{{border:1px solid #d1d9e0;padding:7px;vertical-align:top;text-align:left}}table.facts th:first-child{{width:180px}}form{{display:grid;gap:6px}}input,select,button{{padding:6px}}</style></head><body>
-{_operational_nav('../', current='Monday Procurement')}<p><a href='../monday-runs'>Back to Monday runs</a></p>
+    progress = desk.progress(run, review, drafts, can_review=can_review, can_build=can_build)
+    toggle = ""
+    if can_review and any(i["decision_id"] is None for i in review["items"]) and any(
+        i["decision_id"] is not None for i in review["items"]
+    ):
+        toggle = "<label class='toggle'><input type='checkbox'> Hide recorded decisions</label>"
+    guidance = (
+        "<p class='detail'>Accept and edit show a price preview first. Reject immediately records "
+        "zero units. Record immutable decisions for this run only.</p>"
+        if can_review else ""
+    )
+    return f"""{header}
 <p class='warning'>TEST DATA — NOT FOR ORDERING. SHOPIFY_PO_CSV_FORMAT_NOT_LIVE_VALIDATED. DRAFT output only.</p>
-{selected_banner}
-<h1>Monday run {run_id}</h1><p>Status: <b>{_html_escape(run['status'])}</b>; stage: <b>{_html_escape(run['workflow_stage'])}</b>; method: <b>{_html_escape(run['model_version'])}</b>; business date: {_html_escape(run['business_date'])}; fingerprint: <code>{_html_escape(run['input_fingerprint'])}</code></p>
+{selected_banner}{progress}
+<h1 class='run-id'>Monday run {run_id}</h1>
+<div class='run-meta'>Status: <b>{_html_escape(run['status'])}</b> · stage: <b>{_html_escape(run['workflow_stage'])}</b> · business date: {_html_escape(run['business_date'])}
+<div class='split'><details><summary>Run details</summary>
+Method <b>{_html_escape(run['model_version'])}</b><br>Input fingerprint <code>{_html_escape(run['input_fingerprint'])}</code>
+</details><a href='../monday-runs'>Back to Monday runs</a></div></div>
 {retirement_form}
-<h2>Blockers</h2><table><thead><tr><th>Variant</th><th>Vendor</th><th>Original reason</th><th>RUN_ONLY disposition</th></tr></thead><tbody>{blockers}</tbody></table>
-<h2>Human review</h2><table><thead><tr><th>Item</th><th>Vendor</th><th>Recommendation</th><th>Decision</th></tr></thead><tbody>{''.join(review_rows) or '<tr><td colspan="4">No eligible recommendations.</td></tr>'}</tbody></table>
-	{build_form}<h2>Vendor DRAFT POs</h2>{''.join(draft_sections) or '<p>No DRAFTs built.</p>'}{grand_summary}
-<h2>Internal artifacts</h2><table><thead><tr><th>Type</th><th>Vendor</th><th>Bytes</th><th>Download</th></tr></thead><tbody>{artifact_rows}</tbody></table>
-    </body></html>"""
+{blockers}
+<h2 id="decisions">Human review</h2>{guidance}{toggle}
+<table class='card-table'><thead class='sr'><tr><th>Item</th><th>Vendor</th><th>Recommendation</th><th>Decision</th></tr></thead><tbody>{''.join(review_rows) or '<tr><td colspan="4">No eligible recommendations.</td></tr>'}</tbody></table>
+<h2 id="drafts">Vendor DRAFT POs</h2>{build_form}{grand_summary}{''.join(draft_sections) or '<p>No DRAFTs built.</p>'}
+<h2 id="files">Internal artifacts</h2><p class="detail">Each download is hash-checked. No files are sent to suppliers.</p>
+<div class='data files'><table><thead><tr><th>Type</th><th>Vendor</th><th>Bytes</th><th>Download</th></tr></thead><tbody>{files}</tbody></table></div>
+{desk.END}"""
 
 
 def _monday_review_preview_html(
     *,
     run_id: UUID,
     recommendation_id: int,
+    item: dict,
     preview: dict,
     actor: str,
     comment: str,
@@ -2498,10 +2532,16 @@ def _monday_review_preview_html(
         material_confirmation = (
             f"<button type='submit'>Confirm immutable {_html_escape(preview['action'])} decision</button>"
         )
-    return f"""<!doctype html><html><head><title>Confirm edited recommendation</title>
-<style>body{{font-family:system-ui,sans-serif;max-width:760px;margin:2rem auto;padding:0 1rem;color:#1f2328}}.warning{{border:2px solid #b42318;background:#ffebe9;padding:12px;font-weight:700}}dl{{display:grid;grid-template-columns:max-content 1fr;gap:8px 16px}}dt{{font-weight:700}}form{{display:grid;gap:9px}}input,button{{padding:7px}}</style></head><body>
+    if item["recommendation_id"] != recommendation_id or str(run_id) != preview["run_id"]:
+        raise ProcurementReviewError("Preview does not belong to this recommendation.")
+    header = desk.header("Confirm recommendation", home="../../../../monday-runs")
+    identity = desk.decision_identity(item, comment, preview["action"])
+    return f"""{header}<div class='compact'>
 <p class='warning'>TEST DATA — NOT FOR ORDERING. Review these exact calculations before creating an immutable RUN_ONLY decision.</p>
 <h1>Confirm recommendation economics</h1>
+{identity}
+<p class='grand'>Recalculated line total <strong>${_html_escape(preview["approved_line_total"])}</strong>
+ · {_html_escape(preview["approved_units"])} units</p>
 <dl><dt>Cases</dt><dd>{_html_escape(preview['approved_cases'])}</dd>
 <dt>Loose units</dt><dd>{_html_escape(preview['approved_loose_units'])}</dd>
 <dt>Ordered units</dt><dd>{_html_escape(preview['approved_units'])}</dd>
@@ -2524,7 +2564,7 @@ def _monday_review_preview_html(
 <dt>Vendor minimum</dt><dd>{_html_escape(terms.get('minimum_type'))} {_html_escape(terms.get('minimum_value'))}</dd>
 <dt>Below-minimum fee</dt><dd>${_html_escape(terms.get('below_minimum_fee'))}</dd></dl>
 <p>Vendor-level minimum and fee are rechecked across all accepted lines when DRAFTs are built.</p>
-<form method='post'>
+<div class="confirm"><form method='post'>
 <input type='hidden' name='action' value='{_form_value(preview['action'])}'>
 <input type='hidden' name='actor' value='{_form_value(actor)}'>
 <input type='hidden' name='expected_input_fingerprint' value='{_form_value(preview['input_fingerprint'])}'>
@@ -2533,12 +2573,13 @@ def _monday_review_preview_html(
 <input type='hidden' name='comment' value='{_form_value(comment)}'>
 <input type='hidden' name='review_preview_fingerprint' value='{_form_value(preview['preview_fingerprint'])}'>
 <label>Review token <input type='password' name='review_token' autocomplete='current-password' required></label>
-{material_confirmation}</form>
-<p><a href='../../../{_html_escape(run_id)}'>Cancel and return without recording a decision</a></p>
-</body></html>"""
+{material_confirmation}</form></div>
+<p><a href='../../../{_html_escape(run_id)}#item-{int(recommendation_id)}'>Cancel and return without recording a decision</a></p>
+</div>{desk.END}"""
 
 
-def _monday_draft_preview_html(*, run_id: UUID, preview: dict) -> str:
+def _monday_draft_preview_html(*, run_id: UUID, preview: dict, queue: dict) -> str:
+    breakdown = desk.draft_breakdown(run_id, preview, queue)
     vendor_row_items = []
     for item in preview["vendors"]:
         selected_lines = [
@@ -2588,28 +2629,32 @@ def _monday_draft_preview_html(*, run_id: UUID, preview: dict) -> str:
         (Decimal(str(item["po_total"])) for item in preview["vendors"]),
         Decimal("0"),
     )
-    return f"""<!doctype html><html><head><title>Confirm vendor DRAFT economics</title>
-<style>body{{font-family:system-ui,sans-serif;max-width:1040px;margin:2rem auto;padding:0 1rem;color:#1f2328}}.warning{{border:2px solid #b42318;background:#ffebe9;padding:12px;font-weight:700}}table{{border-collapse:collapse;width:100%;margin:16px 0}}th,td{{border:1px solid #d1d9e0;padding:7px;text-align:left}}form{{display:grid;gap:9px;max-width:700px}}input,button{{padding:7px}}</style></head><body>
+    header = desk.header("Confirm vendor DRAFT economics", home="../../monday-runs")
+    return f"""{header}
 <p class='warning'>TEST DATA — NOT FOR ORDERING. Confirm exact vendor totals and fee disposition before DRAFT persistence.</p>
 <h1>Confirm vendor DRAFT economics</h1>
+<p class='grand'><b>Preview grand totals:</b> merchandise ${_html_escape(merchandise_grand)}; fees ${_html_escape(fee_grand)}; internal DRAFT total ${_html_escape(total_grand)}.</p>
+{breakdown}
+<h2>Fees and minimums</h2>
+<div class="data" role="region" aria-label="Vendor minimums" tabindex="0">
 <table><thead><tr><th>Vendor ID</th><th>Merchandise</th><th>Cases</th><th>Minimum</th><th>Shortfall</th><th>Loose-order fees</th><th>Below-minimum fee</th><th>Total fees</th><th>DRAFT total</th></tr></thead><tbody>{vendor_rows}</tbody></table>
-<p><b>Preview grand totals:</b> merchandise ${_html_escape(merchandise_grand)}; fees ${_html_escape(fee_grand)}; internal DRAFT total ${_html_escape(total_grand)}.</p>
-<p><b>Minimum disposition:</b> {_html_escape(disposition_text)}. DELAY or ADD_LEGITIMATE_NEED requires cancelling and changing the reviewed run; the system never adds filler.</p>
-<form method='post'>
+</div>
+<p><b>Minimum disposition:</b> {_html_escape(disposition_text)}. Cancel if you need to change the order. No filler is added.</p>
+<div class="confirm"><form method='post'>
 <input type='hidden' name='actor' value='{_form_value(preview['actor'])}'>
 <input type='hidden' name='draft_preview_fingerprint' value='{_form_value(preview['preview_fingerprint'])}'>
 <input type='hidden' name='minimum_disposition' value='{_form_value(preview['minimum_disposition'])}'>
 <label>Review token <input type='password' name='review_token' autocomplete='current-password' required></label>
-<button type='submit'>Confirm reviewed economics and build internal DRAFTs</button></form>
+<button type='submit'>Confirm reviewed economics and build internal DRAFTs</button></form></div>
 <p><a href='../{_html_escape(run_id)}'>Cancel without building DRAFTs</a></p>
-</body></html>"""
+{desk.END}"""
 
 
 def _monday_stale_forecast_retirement_preview_html(
     *, run_id: UUID, preview: dict
 ) -> str:
-    return f"""<!doctype html><html><head><title>Confirm retired forecast run</title>
-<style>body{{font-family:system-ui,sans-serif;max-width:780px;margin:2rem auto;padding:0 1rem;color:#1f2328}}.warning{{border:2px solid #b42318;background:#ffebe9;padding:12px;font-weight:700}}dl{{display:grid;grid-template-columns:max-content 1fr;gap:8px 16px}}dt{{font-weight:700}}form{{display:grid;gap:9px}}input,button{{padding:7px}}</style></head><body>
+    header = desk.header("Confirm retired forecast run", home="../../monday-runs")
+    return f"""{header}<div class="compact">
 <p class='warning'>TEST DATA — NOT FOR ORDERING. This action does not create, release, or transmit a PO.</p>
 <h1>Confirm exact V1 retirement</h1>
 <p>The frozen run and all evidence remain immutable. Confirmation changes only
@@ -2632,8 +2677,8 @@ supersede an existing DRAFT.</p>
 <input type='hidden' name='expected_confirmation_sha256' value='{_form_value(preview['confirmation_sha256'])}'>
 <label>Review token <input type='password' name='review_token' autocomplete='current-password' required></label>
 <button type='submit'>Confirm immutable V1 retirement</button></form>
-<p><a href='/monday-runs/{_html_escape(run_id)}'>Cancel without changing the run</a></p>
-</body></html>"""
+<p><a href='../{_html_escape(run_id)}'>Cancel without changing the run</a></p>
+</div>{desk.END}"""
 
 
 @app.get("/monday-runs")
@@ -2776,7 +2821,9 @@ def monday_recommendation_review(
     try:
         with _db_conn() as conn:
             queue = list_review_queue(conn, str(run_id))
-            if recommendation_id not in {item["recommendation_id"] for item in queue["items"]}:
+            item = next((entry for entry in queue["items"]
+                         if entry["recommendation_id"] == recommendation_id), None)
+            if item is None:
                 raise ProcurementReviewError("recommendation does not belong to this Monday run")
             if (
                 action.strip().upper() in {"ACCEPT", "EDIT_QUANTITY"}
@@ -2796,6 +2843,7 @@ def monday_recommendation_review(
                     _monday_review_preview_html(
                         run_id=run_id,
                         recommendation_id=recommendation_id,
+                        item=item,
                         preview=preview,
                         actor=actor,
                         comment=comment,
@@ -2828,7 +2876,7 @@ def monday_recommendation_review(
                     return HTMLResponse(
                         _monday_review_preview_html(
                             run_id=run_id,recommendation_id=recommendation_id,
-                            preview=preview,actor=actor,comment=comment,
+                            preview=preview,item=item,actor=actor,comment=comment,
                             material_edit_confirmation_id=confirmation[
                                 "material_edit_confirmation_id"
                             ],
@@ -2870,7 +2918,10 @@ def monday_run_build(
                 preview = preview_after_review(conn, run_id=str(run_id), actor=actor)
                 if not preview.get("already_built"):
                     return HTMLResponse(
-                        _monday_draft_preview_html(run_id=run_id, preview=preview),
+                        _monday_draft_preview_html(
+                            run_id=run_id, preview=preview,
+                            queue=list_review_queue(conn, str(run_id)),
+                        ),
                         headers={"Cache-Control": "no-store"},
                     )
             build_after_review(

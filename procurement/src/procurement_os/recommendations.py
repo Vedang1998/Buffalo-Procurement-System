@@ -1440,11 +1440,18 @@ def _prepare_monday_run_impl(
                 "an active Monday Procurement run already exists for this business date; "
                 "same-day replacement/supersession is not implemented"
             )
-        evaluation_at = (
-            existing[5]
-            if existing is not None
-            else _database_evaluation_at(conn)
-        )
+        if existing is not None:
+            evaluation_at = existing[5]
+        else:
+            # A registered clock can be UTC while PostgreSQL reads started_at
+            # in the session zone. Freeze the exact timestamptz representation
+            # replay will read. Never reinterpret an existing run or its hash.
+            instant = _database_evaluation_at(conn)
+            if instant.utcoffset() is None:
+                raise MondayRecommendationError("run evaluation requires a timezone")
+            evaluation_at = conn.execute(
+                "SELECT %s::timestamptz", (instant,)
+            ).fetchone()[0]
         contexts = [
             _load_context(
                 conn,

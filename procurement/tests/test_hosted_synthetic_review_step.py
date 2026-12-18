@@ -51,7 +51,8 @@ class HostedReviewStepTests(unittest.TestCase):
         api=ast.parse((ROOT/'procurement/src/procurement_os/api.py').read_text())
         names={'_monday_review_preview_html','_monday_draft_preview_html','_html_escape','_form_value'}
         functions=[n for n in api.body if isinstance(n,ast.FunctionDef) and n.name in names]
-        ns={'UUID':UUID,'Decimal':Decimal,'json':json,'html':html,'re':re}
+        from procurement_os import order_desk
+        ns={'desk':order_desk,'UUID':UUID,'Decimal':Decimal,'json':json,'html':html,'re':re}
         exec(compile(ast.Module(body=functions,type_ignores=[]),'actual-api-renderers','exec'),ns)
         gateway=ast.parse((ROOT/'procurement/src/procurement_os/staging_gateway.py').read_text())
         constants={'_REVIEW_TOKEN_LABEL','_REVIEW_TOKEN_INPUT','_POST_FORM','_CSRF_FORM_FIELD','_MAX_HTML_FORMS'}
@@ -67,16 +68,20 @@ class HostedReviewStepTests(unittest.TestCase):
             def handle_starttag(self,tag,attrs):
                 if tag=='form':self.forms.append(dict(attrs))
                 elif tag=='input':self.fields.append(dict(attrs)['name'])
-        preview={'metrics':{},'materiality':{},'action':'ACCEPT','approved_cases':6,'approved_loose_units':0,
+        run_id='aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee'
+        item={'recommendation_id':1,'variant_id':'1001','vendor_name':'Test Vendor',
+              'supplier_sku':'SUP-001','product_title':'Product','variant_title':'750ML'}
+        preview={'run_id':run_id,'metrics':{},'materiality':{},'action':'ACCEPT','approved_cases':6,'approved_loose_units':0,
                  'approved_units':36,'approved_unit_cost':'5.0000','approved_case_price':'30.0000',
                  'approved_merchandise_total':'180.00','approved_loose_order_fee':'0.00','approved_line_total':'180.00',
                  'resulting_inventory_units':36,'resulting_days_supply':18,'days_supply_status':'CALCULATED',
                  'input_fingerprint':'a'*64,'preview_fingerprint':'b'*64}
         pages=[(ns['_monday_review_preview_html'](run_id=UUID('aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee'),recommendation_id=1,
-                  preview=preview,actor='owner:staging:01',comment=''),
+                  item=item,preview=preview,actor='owner:staging:01',comment=''),
                 {'action','actor','expected_input_fingerprint','approved_cases','approved_loose_units','comment','review_preview_fingerprint'}),
                (ns['_monday_draft_preview_html'](run_id=UUID('aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee'),
-                  preview={'vendors':[],'minimum_disposition':'PAY_FEE','actor':'owner:staging:01','preview_fingerprint':'b'*64}),
+                  queue={'run_id':run_id,'input_fingerprint':'a'*64,'workflow_stage':'REVIEWED','items':[]},
+                  preview={'run_id':run_id,'input_fingerprint':'a'*64,'vendors':[],'minimum_disposition':'PAY_FEE','actor':'owner:staging:01','preview_fingerprint':'b'*64}),
                 {'actor','draft_preview_fingerprint','minimum_disposition'})]
         for raw,expected in pages:
             raw=ns['_strip_legacy_review_token_fields'](raw.encode())

@@ -1,3 +1,31 @@
+## December 18, 2026 · Monday order desk, isolated offline application work
+
+Codex is the sole writer on `codex/order-desk-review-20261218`, based on
+`c24fba8c9e9938964391b18eae123e765b9ec9fc`. This incorporates the isolated
+retention inventory above the hosted candidate without moving either branch.
+The goal is to review the frozen item, supplier and quantity together, catch
+unintended changes before a decision, then check every vendor's actual DRAFT
+lines, fees and downloads on a phone or desktop. The existing offline workflow
+is independent of the installation gate. No change to the hosted task sequence.
+
+- Level 3. Keep existing authentication, evidence, database constraints, routes,
+  fingerprints, thresholds, clocks, pricing, eligibility and run-only decisions.
+  Baseline diagnosis found one instant represented in UTC and New York time
+  caused false input drift. Preserve that instant on initial database round trip
+  and prove true changes still block review. Do not relax equality checks.
+  No new service, private inputs, privileged provisioning, release or deployment.
+- Use the existing Python lock, disposable PostgreSQL 16 loopback fixtures and
+  local browser only. No increased limits, paid resources or external dispatch.
+- Require explicit choice, refuse conflicting ACCEPT quantities on preview and
+  commit, show escaped item identity and notes, keep exclusions and material
+  confirmation distinct. Verify GET purity, two vendors, one case at $10.01,
+  another line at $140, $5 minimum fee, total $155.01, rejection/no-order,
+  hash-checked downloads and replay. Check narrow screens and the gateway contract.
+- Run focused regressions, authoritative wrapper and startup on the frozen source.
+  Record failures and the exact review target in the existing evidence directory.
+  Independent Claude review and owner acceptance remain required. The separate
+  November signature delta, retention and hosting decisions stay open until proven.
+
 ## December 18, 2026 · Read-only retention checkpoint
 
 Codex checked the existing storage prerequisite within the current limit.

@@ -277,6 +277,20 @@ def _calculate_review(
     if selected_action == "ACCEPT":
         cases = int(row[2])
         loose = int(row[3])
+        # ACCEPT has no quantity discretion. Validate supplied fields both
+        # before preview and before insert/replay, even with a valid preview.
+        for value, expected in ((approved_cases, cases), (approved_loose_units, loose)):
+            if value is None:
+                continue  # Service callers may accept the frozen values by ID.
+            try:
+                submitted = Decimal(str(value))
+            except InvalidOperation as exc:
+                raise ProcurementReviewError("Invalid ACCEPT quantity") from exc
+            if not submitted.is_finite() or submitted != expected:
+                raise ProcurementReviewError(
+                    "ACCEPT requires the recommended cases and loose units. "
+                    "Choose EDIT_QUANTITY to change them."
+                )
     elif selected_action == "REJECT":
         if not note:
             raise ProcurementReviewError("REJECT requires a comment")
@@ -913,7 +927,8 @@ def list_review_queue(conn: Any, run_id: str) -> dict[str, Any]:
                       COALESCE(r.metrics->>'frozen_vendor_name',ve.vendor_name),r.recommended_cases,r.recommended_loose_units,r.recommended_units,
                       r.recommended_unit_cost,r.metrics,d.decision_id,d.action,d.approved_cases,
                       d.approved_loose_units,d.comment,d.approved_units,
-                      d.approved_unit_cost,d.approved_line_total,d.evidence_json
+                      d.approved_unit_cost,d.approved_line_total,d.evidence_json,
+                      r.vendor_id,r.frozen_supplier_sku,r.recommendation_status
                  FROM procurement_recommendations r JOIN variants v ON v.variant_id=r.variant_id
                  JOIN vendors ve ON ve.vendor_id=r.vendor_id
                  LEFT JOIN review_decisions d ON d.recommendation_id=r.recommendation_id
@@ -931,7 +946,8 @@ def list_review_queue(conn: Any, run_id: str) -> dict[str, Any]:
                 "unit_cost": Decimal(row[8]),"metrics": row[9],"decision_id": int(row[10]) if row[10] else None,
                 "action": row[11],"approved_cases": int(row[12]) if row[12] is not None else None,
                 "approved_loose_units": int(row[13]) if row[13] is not None else None,
-                "comment": row[14],
+                "vendor_id": str(row[19]), "supplier_sku": row[20],
+                "recommendation_status": row[21], "comment": row[14],
                 "approved_units": int(row[15]) if row[15] is not None else None,
                 "approved_unit_cost": Decimal(row[16]) if row[16] is not None else None,
                 "approved_line_total": Decimal(row[17]) if row[17] is not None else None,

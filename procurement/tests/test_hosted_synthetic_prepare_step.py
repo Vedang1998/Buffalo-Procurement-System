@@ -47,7 +47,8 @@ class HostedPrepareStepTests(unittest.TestCase):
     def test_actual_retirement_renderer_has_only_bound_confirmation_fields(self):
         module=ast.parse((ROOT/'procurement/src/procurement_os/api.py').read_text())
         names={'_monday_stale_forecast_retirement_preview_html','_html_escape','_form_value'}
-        ns={'UUID':UUID}
+        from procurement_os import order_desk
+        ns={'desk':order_desk,'UUID':UUID}
         functions=[n for n in module.body if isinstance(n,ast.FunctionDef) and n.name in names]
         exec(compile(ast.Module(body=functions,type_ignores=[]),'actual-retirement-renderer','exec'),ns)
         preview={'run_id':'00000000-0000-4000-8000-000000000901','business_date':'2026-10-05','input_fingerprint':'a'*64,

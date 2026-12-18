@@ -2455,6 +2455,147 @@ class MondayWorkflowPostgresTests(unittest.TestCase):
                 if parsed < 1:
                     raise MondayRecommendationError("pack must be positive")
 
+    def test_desk_clock_round_trip_preserves_the_instant_and_refuses_real_drift(self):
+        self.conn.execute("SET TIME ZONE 'America/New_York'")
+        self.conn.commit()
+        run = self._prepare("desk-clock")
+        instant, manifest = self.conn.execute(
+            "SELECT started_at,procurement_input_manifest FROM runs WHERE run_id=%s",
+            (run["run_id"],),
+        ).fetchone()
+        self.assertEqual(instant, self.evaluation_at)
+        self.assertEqual(json.loads(manifest)["evaluation_at"], str(instant))
+        self.assertTrue(monday_run_inputs_match(self.conn, run["run_id"], run["input_fingerprint"]))
+        self.conn.commit()
+        replay = self._prepare("desk-clock")
+        self.assertTrue(replay["idempotent_replay"])
+        self.assertEqual(replay["input_fingerprint"], run["input_fingerprint"])
+        self.conn.execute(
+            "UPDATE variants SET retail_price=22.99 WHERE variant_id=%s", (self.variant_a,)
+        )
+        self.assertFalse(monday_run_inputs_match(self.conn, run["run_id"], run["input_fingerprint"]))
+
+    def test_desk_accept_cannot_discard_a_quantity_change_on_preview_or_commit(self):
+        run = self._prepare()
+        item = next(r for r in run["recommendations"] if r["variant_id"] == self.variant_a)
+        inputs = dict(
+            recommendation_id=item["recommendation_id"], actor="test-reviewer",
+            expected_input_fingerprint=run["input_fingerprint"], action="ACCEPT",
+        )
+        preview = preview_recommendation_review(self.conn, **inputs)
+        fingerprint = preview["preview_fingerprint"]
+        for cases, loose in [(2, 0), (1, 1), (0, 6), (1, "NaN")]:
+            with self.subTest(cases=cases, loose=loose):
+                data = dict(inputs, approved_cases=cases, approved_loose_units=loose)
+                with self.assertRaises(ProcurementReviewError):
+                    preview_recommendation_review(self.conn, **data)
+                with self.assertRaises(ProcurementReviewError):
+                    record_recommendation_review(
+                        self.conn, **data, expected_review_preview_fingerprint=fingerprint
+                    )
+        self.assertEqual(self.conn.execute("SELECT count(*) FROM review_decisions").fetchone()[0], 0)
+        self.conn.commit()
+        saved = record_recommendation_review(
+            self.conn, **inputs, approved_cases="1", approved_loose_units="0",
+            expected_review_preview_fingerprint=fingerprint,
+        )
+        self.assertEqual(saved["approved_line_total"], Decimal("10.01"))
+
+    def test_desk_preview_identifies_the_item_and_escapes_display_labels_and_comment(self):
+        self.conn.execute(
+            "UPDATE variants SET product_title=%s WHERE variant_id=%s",
+            ("Amber <sample> & Co.", self.variant_b),
+        )
+        self.conn.commit()
+        run = self._prepare()
+        item = next(r for r in run["recommendations"] if r["variant_id"] == self.variant_b)
+        client = authenticated_test_client(self, api.app)
+        token = uuid.uuid4().hex
+        path = f"/monday-runs/{run['run_id']}/recommendations/{item['recommendation_id']}/review"
+        data = dict(action="EDIT_QUANTITY", approved_cases="1", approved_loose_units="2",
+                    comment="Add two <units> & review", actor="untrusted-client",
+                    expected_input_fingerprint=run["input_fingerprint"], review_token=token)
+        with patch.dict(os.environ, {"RECONCILIATION_REVIEW_TOKEN": token}), patch.object(
+            api, "_db_conn", side_effect=lambda: nullcontext(self.conn)
+        ):
+            detail = client.get(f"/monday-runs/{run['run_id']}")
+            self.assertIn("2 left to review", detail.text)
+            self.assertIn("<option value='' selected>Choose a decision</option>", detail.text)
+            self.assertNotIn("<sample>", detail.text)
+            page = client.post(path, data=data)
+            self.assertEqual(page.status_code, 200)
+            for text in ("Amber &lt;sample&gt; &amp; Co.", "750ML", "Beta Test Vendor",
+                         "BETA-2002", "Variant 2002", "Add two &lt;units&gt; &amp; review",
+                         "Record distinct MATERIAL-risk confirmation", "$140.00"):
+                self.assertIn(text, page.text)
+            for raw in ("<sample>", "<units>", "untrusted-client", token, "ALPHA-1001"):
+                self.assertNotIn(raw, page.text)
+            self.assertEqual(page.headers["cache-control"], "no-store")
+            self.assertEqual(self.conn.execute("SELECT count(*) FROM review_decisions").fetchone()[0], 0)
+
+    def test_desk_keeps_blockers_separate_from_reviewed_items(self):
+        self.conn.execute(
+            "UPDATE vendor_operating_rules SET loose_unit_fee=3,rules_version=rules_version+1,"
+            "updated_at=now() WHERE vendor_id=%s", (self.vendor_b,),
+        )
+        recompute_vendor_rules_gates(self.conn)
+        self.conn.commit()
+        run = self._prepare()
+        self._review_all(run)
+        def render():
+            return api._monday_run_html(
+                api.get_monday_run(self.conn, run["run_id"]),
+                api.list_review_queue(self.conn, run["run_id"]),
+                get_vendor_drafts(self.conn, run["run_id"]), [],
+            )
+        before = render()
+        self.assertIn("1 open blocker", before)
+        self.assertIn("0 left to review", before)
+        self.assertIn("LOOSE_UNIT_FEE_SEMANTICS_UNCONFIRMED", before)
+        self.assertNotIn("/build'", before)
+        self.conn.commit()
+        acknowledge_and_exclude_blocked_item(
+            self.conn, run_id=run["run_id"], exception_id=run["blockers"][0]["exception_id"],
+            actor="test-owner", reason="hold for <fee> review",
+            expected_input_fingerprint=run["input_fingerprint"],
+        )
+        after = render()
+        self.assertIn("0 open blockers", after)
+        self.assertIn("hold for &lt;fee&gt; review", after)
+        self.assertIn("/build'", after)
+        self.assertNotIn("/exclude'", after)
+
+    def test_desk_draft_preview_binds_display_lines_to_vendor_and_decision(self):
+        run = self._prepare()
+        self._review_all(run)
+        preview = preview_vendor_drafts(self.conn, run_id=run["run_id"], actor="test-builder")
+        queue = api.list_review_queue(self.conn, run["run_id"])
+        original = copy.deepcopy(preview)
+        queue["items"].reverse()
+        rendered = api._monday_draft_preview_html(
+            run_id=uuid.UUID(run["run_id"]), preview=preview, queue=queue
+        )
+        self.assertEqual(preview, original)
+        self.assertIn("Alpha Test Vendor", rendered)
+        self.assertIn("Beta Test Vendor", rendered)
+        self.assertIn("Synthetic 1001", rendered)
+        self.assertIn("Synthetic 2002", rendered)
+        self.assertIn("internal DRAFT total $155.01", rendered)
+        self.assertIn(preview["preview_fingerprint"], rendered)
+        for field, wrong in (("decision_id", -1), ("vendor_id", "foreign"),
+                             ("variant_id", "other"), ("recommendation_id", -1),
+                             ("approved_unit_cost", Decimal("0.01")),
+                             ("approved_case_price", Decimal("0.01")),
+                             ("approved_merchandise_total", Decimal("0.01")),
+                             ("approved_loose_order_fee", Decimal("0.01")),
+                             ("approved_line_total", Decimal("0.01"))):
+            changed = copy.deepcopy(queue)
+            changed["items"][0][field] = wrong
+            with self.subTest(field=field), self.assertRaises(DraftPoError):
+                api._monday_draft_preview_html(
+                    run_id=uuid.UUID(run["run_id"]), preview=preview, queue=changed
+                )
+
     def test_monday_http_surface_is_draft_only(self):
         route_methods = {
             route.path: sorted(route.methods)
