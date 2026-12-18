@@ -46,6 +46,7 @@ from procurement_os.emergency_packet import (
     read_monday_artifact,
 )
 from procurement_os.inventory import (
+    matches_frozen_capture_time,
     capture_daily_inventory,
     recompute_inventory_history_gate,
     validate_frozen_inventory_capture_projection,
@@ -2464,7 +2465,9 @@ class MondayWorkflowPostgresTests(unittest.TestCase):
             (run["run_id"],),
         ).fetchone()
         self.assertEqual(instant, self.evaluation_at)
-        self.assertEqual(json.loads(manifest)["evaluation_at"], str(instant))
+        self.assertEqual(json.loads(manifest)["evaluation_at"], str(instant.astimezone(timezone.utc)))
+        self.assertEqual(json.loads(manifest)["evidence_timezone"], "UTC")
+        self.assertEqual(self.conn.execute("SHOW TIME ZONE").fetchone()[0], "America/New_York")
         self.assertTrue(monday_run_inputs_match(self.conn, run["run_id"], run["input_fingerprint"]))
         self.conn.commit()
         replay = self._prepare("desk-clock")
@@ -2474,6 +2477,126 @@ class MondayWorkflowPostgresTests(unittest.TestCase):
             "UPDATE variants SET retail_price=22.99 WHERE variant_id=%s", (self.variant_a,)
         )
         self.assertFalse(monday_run_inputs_match(self.conn, run["run_id"], run["input_fingerprint"]))
+
+    def test_utc_evidence_does_not_move_the_vendor_cutoff(self):
+        # Monday 12:00 local in New York equals 16:00 UTC in September.
+        self.conn.execute("SET TIME ZONE 'Pacific/Auckland'")
+        self.conn.commit()
+        with patch("procurement_os.recommendations._database_evaluation_at",
+                   return_value=self.evaluation_at.replace(hour=16)):
+            run = self._prepare("desk-cutoff")
+        self.assertFalse(run["recommendations"])
+        self.assertEqual(len(run["blockers"]), 2)
+        for item in run["blockers"]:
+            self.assertIn("VENDOR_ORDER_CALENDAR_NOT_OPEN_FOR_RUN", item["message"])
+        self.assertEqual(self.conn.execute("SHOW TIME ZONE").fetchone()[0], "Pacific/Auckland")
+
+    def test_capture_comparison_rejects_a_different_instant_in_a_repeated_hour(self):
+        self.conn.execute("SET TIME ZONE 'America/New_York'")
+        first, second = self.conn.execute(
+            """SELECT TIMESTAMPTZ '2026-11-01 05:30:00.000001+00',
+                      TIMESTAMPTZ '2026-11-01 06:30:00.000001+00'"""
+        ).fetchone()
+        self.assertEqual(first.replace(tzinfo=None), second.replace(tzinfo=None))
+        for value in (first, second):
+            frozen = str(value.astimezone(timezone.utc))
+            self.assertTrue(matches_frozen_capture_time(frozen, value))
+            self.assertTrue(matches_frozen_capture_time(str(value), value))
+            self.assertFalse(matches_frozen_capture_time(frozen, value.replace(tzinfo=None)))
+            self.assertFalse(matches_frozen_capture_time(frozen, value.replace(microsecond=2)))
+        self.assertFalse(matches_frozen_capture_time(str(first), second))
+        self.assertFalse(matches_frozen_capture_time(str(second.astimezone(timezone.utc)), first))
+
+    def test_zone_change_replays_review_build_and_packet_without_rewriting_history(self):
+        self.conn.execute("SET TIME ZONE 'America/New_York'")
+        self.conn.commit()
+        run = self._prepare("desk-reconnect")
+        run_id = run["run_id"]
+        digest = run["input_fingerprint"]
+        original = self.conn.execute(
+            "SELECT procurement_input_manifest FROM runs WHERE run_id=%s", (run_id,)
+        ).fetchone()[0]
+        self.assertEqual(hashlib.sha256(original.encode()).hexdigest(), digest)
+
+        # A separate connection must reproduce the complete manifest byte for byte.
+        other, _, _ = validated_test_connection()
+        with other:
+            other.execute(sql.SQL("SET search_path TO {}, public").format(sql.Identifier(self.schema)))
+            other.execute("SET TIME ZONE 'Asia/Kathmandu'")
+            other.commit()
+            replay = prepare_monday_run(
+                other, business_date=BUSINESS_DATE, idempotency_key="desk-reconnect",
+                variant_ids=(self.variant_a, self.variant_b), actor="test-owner",
+            )
+            self.assertTrue(replay["idempotent_replay"])
+            self.assertEqual((replay["run_id"], replay["input_fingerprint"]), (run_id, digest))
+            self.assertTrue(monday_run_inputs_match(other, run_id, digest))
+            self.assertEqual(other.execute("SHOW TIME ZONE").fetchone()[0], "Asia/Kathmandu")
+
+        self.conn.execute("SET TIME ZONE 'UTC'")
+        self.conn.commit()
+        self._review_all(run)
+        estimate = preview_vendor_drafts(self.conn, run_id=run_id, actor="builder")
+        self.conn.execute("SET TIME ZONE 'America/Los_Angeles'")
+        self.conn.commit()
+        built = build_vendor_drafts(
+            self.conn, run_id=run_id, actor="builder",
+            expected_preview_fingerprint=estimate["preview_fingerprint"],
+            minimum_disposition=estimate["minimum_disposition"],
+        )
+        self.assertEqual(len(built["drafts"]), 2)
+        self.assertEqual(sum(d["po_total"] for d in built["drafts"]), Decimal("155.01"))
+        self.assertEqual(self.conn.execute("SHOW TIME ZONE").fetchone()[0], "America/Los_Angeles")
+        self.conn.execute("SET TIME ZONE 'Pacific/Auckland'")
+        self.conn.commit()
+        packet_args = dict(storage=self.storage, run_id=run_id, actor="packet-builder")
+        packet = build_emergency_review_packet(self.conn, **packet_args)
+        self.conn.execute("SET TIME ZONE 'America/New_York'")
+        self.conn.commit()
+        repeated = build_emergency_review_packet(self.conn, **packet_args)
+        self.assertTrue(repeated["idempotent_replay"])
+        self.assertEqual(repeated["sha256"], packet["sha256"])
+        self.assertEqual(len(list_monday_artifacts(self.conn, run_id)), 3)
+        self.assertEqual(self.conn.execute(
+            "SELECT procurement_input_manifest,input_fingerprint FROM runs WHERE run_id=%s",
+            (run_id,),
+        ).fetchone(), (original, digest))
+
+    def test_new_capture_after_reconnect_still_blocks_review(self):
+        run = self._prepare("desk-reconnect-fresh-stock")
+        self.conn.execute("SET TIME ZONE 'Asia/Kathmandu'")
+        self.assertTrue(monday_run_inputs_match(self.conn, run["run_id"], run["input_fingerprint"]))
+        self.conn.commit()
+        capture_daily_inventory(
+            self.conn, business_date=BUSINESS_DATE,
+            captured_at=datetime(2026, 9, 7, 12, 0, 0, 1, tzinfo=timezone.utc),
+            source="SYNTHETIC_LATER_CAPTURE",
+            rows=tuple(dict(variant_id=v, location_gid="location-test",
+                            available_quantity=qty, incoming_quantity=0)
+                       for v, qty in [(self.variant_a, 5), (self.variant_b, 0)]),
+        )
+        self.conn.commit()
+        self.assertFalse(monday_run_inputs_match(self.conn, run["run_id"], run["input_fingerprint"]))
+        self.conn.commit()
+        with self.assertRaisesRegex(MondayRecommendationError, "different frozen inputs"):
+            self._prepare("desk-reconnect-fresh-stock")
+        with self.assertRaises(ProcurementReviewError):
+            self._review_all(run)
+        self.assertEqual(self.conn.execute("SELECT count(*) FROM review_decisions").fetchone()[0], 0)
+
+    def test_failed_clock_read_restores_the_session_and_leaves_no_run(self):
+        self.conn.execute("SET TIME ZONE 'America/New_York'")
+        self.conn.commit()
+
+        def fail_during_read(conn, **kwargs):
+            self.assertEqual(conn.execute("SHOW TIME ZONE").fetchone()[0], "UTC")
+            raise MondayRecommendationError("synthetic failed evidence read")
+
+        with patch("procurement_os.recommendations._load_context", side_effect=fail_during_read):
+            with self.assertRaisesRegex(MondayRecommendationError, "failed evidence read"):
+                self._prepare("desk-clock-rollback")
+        self.assertEqual(self.conn.execute("SHOW TIME ZONE").fetchone()[0], "America/New_York")
+        self.assertEqual(self.conn.execute("SELECT count(*) FROM runs").fetchone()[0], 0)
 
     def test_desk_accept_cannot_discard_a_quantity_change_on_preview_or_commit(self):
         run = self._prepare()

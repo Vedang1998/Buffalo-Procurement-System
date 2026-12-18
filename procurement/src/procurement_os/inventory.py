@@ -192,6 +192,17 @@ def _load_verified_inventory_capture(
     return run, {key: tuple(value) for key, value in by_variant.items()}
 
 
+def matches_frozen_capture_time(frozen: Any, persisted: Any) -> bool:
+    """Accept only exact database text or its exact UTC rendering.
+
+    Old manifests used the reader's zone. Do not parse user strings as
+    timestamps, drop precision, assume a time zone or use wall-clock equality.
+    """
+    if not isinstance(persisted, datetime) or persisted.utcoffset() is None:
+        return False
+    return str(frozen) in {str(persisted), str(persisted.astimezone(timezone.utc))}
+
+
 def _projection_matches_verified_capture(
     *,
     variant_id: str,
@@ -212,7 +223,7 @@ def _projection_matches_verified_capture(
         if (
             str(capture[0]) != str(run[0])
             or str(capture[1]) != str(run[1])
-            or str(capture[2]) != str(run[2])
+            or not matches_frozen_capture_time(capture[2], run[2])
             or capture[3] != run[4]
             or capture[4] != run[5]
             or any(type(value) is not int for value in capture[5:9])

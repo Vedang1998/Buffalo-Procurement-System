@@ -8,7 +8,7 @@ manifest and fingerprint.
 from __future__ import annotations
 
 from contextlib import contextmanager
-from datetime import date, datetime
+from datetime import date, datetime, timezone
 from decimal import Decimal, InvalidOperation
 import hashlib
 import json
@@ -857,7 +857,7 @@ def classify_frozen_manifest(raw: Any) -> tuple[str | None, tuple[str, ...]]:
         business_date = str(manifest["business_date"])
         evaluation_at = str(manifest["evaluation_at"])
         business_day = date.fromisoformat(business_date)
-        datetime.fromisoformat(evaluation_at)
+        instant = datetime.fromisoformat(evaluation_at)
     except (
         AttributeError,
         json.JSONDecodeError,
@@ -870,6 +870,14 @@ def classify_frozen_manifest(raw: Any) -> tuple[str | None, tuple[str, ...]]:
         ) from exc
     if (
         not isinstance(manifest, dict)
+        or (
+            "evidence_timezone" in manifest
+            and (
+                manifest["evidence_timezone"] != "UTC"
+                or instant.tzinfo is not timezone.utc
+                or str(instant) != evaluation_at
+            )
+        )
         or not isinstance(contexts, list)
         or not isinstance(raw_variant_ids, list)
         or any(not isinstance(value, str) for value in raw_variant_ids)

@@ -87,7 +87,7 @@ REQUIRED_MODULE_MINIMUMS = {
     "test_local_purchasing_candidate.py": 15,
     "test_matching.py": 3,
     "test_monday_forecast_retirement_postgres.py": 9,
-    "test_monday_workflow.py": 66,
+    "test_monday_workflow.py": 71,
     "test_phase4_historical_sales.py": 33,
     "test_phase4_identity_manifest.py": 16,
     "test_phase4_identity_manifest_postgres.py": 24,

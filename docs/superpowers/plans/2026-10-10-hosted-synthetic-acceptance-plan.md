@@ -1,3 +1,20 @@
+## December 18, 2026 · Resume the same internal order after reconnecting
+
+On the same isolated order desk branch, Codex alone owns this Level 3 delta
+from `1e4a76aa95076cab1035fddafc4741db38d92555`. The stock probe recorded
+a false refusal when a subsequent connection returned the same instant in a
+different time zone. New runs must freeze one exact UTC rendering of database
+timestamps, including nested selection evidence. Preserve the actual instant,
+vendor-local calendar, caller's session, hash comparison and old run bytes.
+
+Use the same lock, disposable local PostgreSQL 16 and browser limits below.
+Prove preparation, selection, review, two vendor DRAFTs, packet and downloads
+survive time zone changes. Verify the existing $155.01 fixture, honest refusal
+of price and inventory changes, rollback on failure and exact legacy replay.
+Run focused, startup and authoritative checks with the known host limitations.
+Freeze the delta for separate Claude review and business checks. No schema,
+threshold, provider, hosted policy, spending, phase or operational changes.
+
 ## December 18, 2026 · Monday order desk, isolated offline application work
 
 Codex is the sole writer on `codex/order-desk-review-20261218`, based on

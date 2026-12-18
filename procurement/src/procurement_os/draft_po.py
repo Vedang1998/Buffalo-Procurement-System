@@ -8,6 +8,7 @@ import hashlib
 import json
 from typing import Any
 
+from .inventory import matches_frozen_capture_time
 from .readiness import po_readiness
 from .recommendations import (
     MondayRunInputValidationState,
@@ -345,7 +346,7 @@ def _frozen_stock_line_evidence(
     ):
         raise DraftPoError("frozen captured-stock evidence is incomplete")
     source_run = str(source_inventory_snapshot_run_id)
-    if str(capture[0]) != source_run or str(capture[2]) != str(captured_at):
+    if str(capture[0]) != source_run or not matches_frozen_capture_time(capture[2], captured_at):
         raise DraftPoError("frozen captured-stock source differs from its run snapshot")
     normalized_locations: list[dict[str, Any]] = []
     location_total = Decimal("0")

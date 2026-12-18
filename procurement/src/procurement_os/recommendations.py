@@ -50,7 +50,7 @@ from .monday_forecast_retirement import (
     verify_monday_forecast_v2_retirement_contract,
 )
 from .po_ledger import open_po_position
-from .inventory import validate_frozen_inventory_capture_projections
+from .inventory import matches_frozen_capture_time, validate_frozen_inventory_capture_projections
 from .replenishment import (
     calculate_baseline_need,
     calculate_development_baseline_need,
@@ -1294,6 +1294,72 @@ def _load_context(
     return context
 
 
+@contextmanager
+def _evidence_zone(conn: Any, *, utc: bool):
+    """Scope SQL timestamp formatting to reading one manifest, including to_jsonb.
+
+    SET LOCAL is transaction-scoped. The savepoint restores the caller's
+    settings even if a statement fails inside a larger transaction.
+    """
+    if not utc:
+        yield
+        return
+    original = conn.execute("SHOW TIME ZONE").fetchone()[0]
+    if original == "UTC":
+        yield
+        return
+    with conn.transaction():
+        conn.execute("SET LOCAL TIME ZONE 'UTC'")
+        yield
+        conn.execute("SELECT pg_catalog.set_config('TimeZone', %s, true)", (original,))
+
+
+def _read_input_manifest(
+    conn: Any,
+    *,
+    business_date: date,
+    variant_ids: tuple[str, ...],
+    evaluation_at: datetime,
+    method_version: str,
+    material_edit_policy: Mapping[str, Any],
+    offer_resolution_contract: str | None,
+    development_forecast_contract: str | None,
+    utc_evidence: bool,
+) -> dict[str, Any]:
+    """Freeze and revalidate with the same serialization and vendor-local cutoff."""
+    if evaluation_at.utcoffset() is None:
+        raise MondayRecommendationError("run evaluation requires a timezone")
+    if utc_evidence:
+        evaluation_at = evaluation_at.astimezone(timezone.utc)
+    with _evidence_zone(conn, utc=utc_evidence):
+        contexts = [
+            _load_context(
+                conn,
+                business_date=business_date,
+                variant_id=variant_id,
+                evaluation_at=evaluation_at,
+                offer_resolution_contract=offer_resolution_contract,
+                development_forecast_contract=development_forecast_contract,
+            )
+            for variant_id in variant_ids
+        ]
+    manifest = {
+        "business_date": business_date,
+        "variant_ids": variant_ids,
+        "method_version": method_version,
+        "evaluation_at": evaluation_at,
+        "material_edit_policy": material_edit_policy,
+        "contexts": contexts,
+    }
+    if utc_evidence:
+        manifest["evidence_timezone"] = "UTC"
+    if offer_resolution_contract is not None:
+        manifest["offer_resolution_contract"] = offer_resolution_contract
+    if development_forecast_contract is not None:
+        manifest["development_forecast_contract"] = development_forecast_contract
+    return manifest
+
+
 def _prepare_monday_run_impl(
     conn: Any,
     *,
@@ -1440,48 +1506,26 @@ def _prepare_monday_run_impl(
                 "an active Monday Procurement run already exists for this business date; "
                 "same-day replacement/supersession is not implemented"
             )
-        if existing is not None:
-            evaluation_at = existing[5]
-        else:
-            # A registered clock can be UTC while PostgreSQL reads started_at
-            # in the session zone. Freeze the exact timestamptz representation
-            # replay will read. Never reinterpret an existing run or its hash.
-            instant = _database_evaluation_at(conn)
-            if instant.utcoffset() is None:
-                raise MondayRecommendationError("run evaluation requires a timezone")
-            evaluation_at = conn.execute(
-                "SELECT %s::timestamptz", (instant,)
-            ).fetchone()[0]
-        contexts = [
-            _load_context(
-                conn,
-                business_date=business_date,
-                variant_id=variant_id,
-                evaluation_at=evaluation_at,
-                offer_resolution_contract=offer_resolution_contract,
-                development_forecast_contract=development_forecast_contract,
-            )
-            for variant_id in normalized_ids
-        ]
+        # Unmarked historical manifests retain the exact original read path.
+        # Never try a second serialization when a fingerprint fails.
         run_method_version = (
             development_forecast_definition_value.method_version
             if development_forecast_definition_value is not None
             else METHOD_VERSION
         )
-        frozen_manifest = {
-            "business_date": business_date,
-            "variant_ids": normalized_ids,
-            "method_version": run_method_version,
-            "evaluation_at": evaluation_at,
-            "material_edit_policy": material_edit_policy,
-            "contexts": contexts,
-        }
-        if offer_resolution_contract is not None:
-            frozen_manifest["offer_resolution_contract"] = offer_resolution_contract
-        if development_forecast_contract is not None:
-            frozen_manifest["development_forecast_contract"] = (
-                development_forecast_contract
-            )
+        frozen_manifest = _read_input_manifest(
+            conn,
+            business_date=business_date,
+            variant_ids=normalized_ids,
+            evaluation_at=existing[5] if existing is not None else _database_evaluation_at(conn),
+            method_version=run_method_version,
+            material_edit_policy=material_edit_policy,
+            offer_resolution_contract=offer_resolution_contract,
+            development_forecast_contract=development_forecast_contract,
+            utc_evidence=existing is None or stored_manifest.get("evidence_timezone") == "UTC",
+        )
+        contexts = frozen_manifest["contexts"]
+        evaluation_at = frozen_manifest["evaluation_at"]
         if not validate_frozen_manifest_inventory_sources(conn, frozen_manifest):
             raise MondayRecommendationError(
                 "frozen inventory evidence differs from its immutable capture"
@@ -2071,7 +2115,7 @@ def validate_frozen_run_inventory_evidence(
                 != Decimal(str(context.get("available_units")))
                 or Decimal(str(row[2]))
                 != Decimal(str(context.get("trusted_incoming_units")))
-                or str(row[3]) != str(context.get("inventory_capture")[2])
+                or not matches_frozen_capture_time(context.get("inventory_capture")[2], row[3])
                 or str(row[4]) != str(context.get("inventory_capture")[0])
             ):
                 return False
@@ -2122,7 +2166,11 @@ def validate_monday_run_inputs(
             str(run[7]),
             str(run[3]),
         )
-    if run[3] != expected_fingerprint:
+    if (
+        run[3] != expected_fingerprint
+        or not isinstance(run[5], str)
+        or hashlib.sha256(run[5].encode("utf-8")).hexdigest() != expected_fingerprint
+    ):
         return base
     try:
         manifest = json.loads(run[5])
@@ -2136,6 +2184,7 @@ def validate_monday_run_inputs(
         or variant_ids != tuple(sorted(set(variant_ids)))
         or any(not value.strip() for value in variant_ids)
         or manifest.get("material_edit_policy") != material_edit_policy
+        or manifest.get("evidence_timezone", "UTC") != "UTC"
     ):
         return base
     offer_resolution_contract = manifest.get("offer_resolution_contract")
@@ -2200,31 +2249,17 @@ def validate_monday_run_inputs(
         manifest=manifest,
     ):
         return base
-    contexts = [
-        _load_context(
-            conn,
-            business_date=run[0],
-            variant_id=variant_id,
-            evaluation_at=run[4],
-            offer_resolution_contract=offer_resolution_contract,
-            development_forecast_contract=development_forecast_contract,
-        )
-        for variant_id in variant_ids
-    ]
-    current_manifest = {
-        "business_date": run[0],
-        "variant_ids": variant_ids,
-        "method_version": expected_method_version,
-        "evaluation_at": run[4],
-        "material_edit_policy": material_edit_policy,
-        "contexts": contexts,
-    }
-    if offer_resolution_contract is not None:
-        current_manifest["offer_resolution_contract"] = offer_resolution_contract
-    if development_forecast_contract is not None:
-        current_manifest["development_forecast_contract"] = (
-            development_forecast_contract
-        )
+    current_manifest = _read_input_manifest(
+        conn,
+        business_date=run[0],
+        variant_ids=variant_ids,
+        evaluation_at=run[4],
+        method_version=expected_method_version,
+        material_edit_policy=material_edit_policy,
+        offer_resolution_contract=offer_resolution_contract,
+        development_forecast_contract=development_forecast_contract,
+        utc_evidence=manifest.get("evidence_timezone") == "UTC",
+    )
     current = _fingerprint(current_manifest)
     return MondayRunInputValidation(
         (

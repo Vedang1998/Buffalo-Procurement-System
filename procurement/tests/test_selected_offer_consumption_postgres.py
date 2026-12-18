@@ -615,6 +615,8 @@ class SelectedOfferConsumptionPostgresTests(unittest.TestCase):
                 recommendations, "_database_evaluation_at", return_value=evaluation_at
             ):
                 with psycopg.connect(self.fixture.mapping_url) as conn:
+                    conn.execute("SET TIME ZONE 'America/New_York'")
+                    conn.commit()
                     run = recommendations.prepare_monday_run(
                         conn,
                         business_date=mapping_matrix.BUSINESS_DATE,
@@ -622,6 +624,17 @@ class SelectedOfferConsumptionPostgresTests(unittest.TestCase):
                         variant_ids=("1001",),
                         actor="synthetic:matrix-owner:01",
                     )
+                with psycopg.connect(self.fixture.mapping_url) as other:
+                    other.execute("SET TIME ZONE 'Asia/Kathmandu'")
+                    other.commit()
+                    replay = recommendations.prepare_monday_run(
+                        other, business_date=mapping_matrix.BUSINESS_DATE,
+                        idempotency_key="selected-offer-discriminating-alternative",
+                        variant_ids=("1001",), actor="synthetic:matrix-owner:01",
+                    )
+                    self.assertTrue(replay["idempotent_replay"])
+                    self.assertEqual(replay["input_fingerprint"], run["input_fingerprint"])
+                    self.assertEqual(other.execute("SHOW TIME ZONE").fetchone()[0], "Asia/Kathmandu")
         self.assertEqual(run["blockers"], [])
         self.assertEqual(len(run["recommendations"]), 1)
         recommendation = run["recommendations"][0]
@@ -997,6 +1010,19 @@ class SelectedOfferPureContractTests(unittest.TestCase):
             classify_frozen_manifest(raw),
             (SELECTED_CONTRACT, ("1001",)),
         )
+        marked = dict(json.loads(raw), evidence_timezone="UTC")
+        self.assertEqual(
+            classify_frozen_manifest(json.dumps(marked)),
+            (SELECTED_CONTRACT, ("1001",)),
+        )
+        for change in (
+            {"evidence_timezone": "America/New_York"}, {"evidence_timezone": None},
+            {"evaluation_at": "2026-09-13 12:00:00"},
+            {"evaluation_at": "2026-09-13 08:00:00-04:00"},
+        ):
+            broken = {**marked, **change}
+            with self.subTest(change=change), self.assertRaises(SyntheticSelectedOfferError):
+                classify_frozen_manifest(json.dumps(broken))
         malformed = json.loads(raw)
         malformed["evaluation_at"] = "not-a-timestamp"
         with self.assertRaisesRegex(
